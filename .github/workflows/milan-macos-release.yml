@@ -1,0 +1,120 @@
+name: Milan macOS Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing v<semver> tag to build and publish (e.g. v0.6.6)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: milan-macos-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build-macos:
+    name: Build and publish macOS arm64 DMG
+    runs-on: macos-latest
+    timeout-minutes: 240
+    steps:
+      - name: Resolve release tag
+        id: release
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_TAG: ${{ github.ref_name }}
+          DISPATCH_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            TAG="$PUSH_TAG"
+          else
+            TAG="$DISPATCH_TAG"
+          fi
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Expected a v<semver> tag; got '$TAG'"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Check out tagged source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ steps.release.outputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Activate Hermit
+        uses: cashapp/activate-hermit@cea9af7913204a965fd488637a8d1811bba2e616 # v1
+
+      - name: Build macOS arm64 app and DMG
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          BUILD_KIND: official
+          BERD_RELEASE_CHANNEL: disabled
+          # GitHub's macos-latest runner ships OpenSSL 4, whose const-correct
+          # X509 API breaks llama.cpp's vendored cpp-httplib. Goose's embedded
+          # llama helper does not require OpenSSL.
+          CMAKE_DISABLE_FIND_PACKAGE_OpenSSL: "TRUE"
+        run: |
+          set -euo pipefail
+          scripts/release/build-macos.sh
+          codesign --force --deep --sign - release/macos/Milan.app
+          codesign --verify --deep --strict --verbose=2 release/macos/Milan.app
+
+          DMG_NAME="Milan_${VERSION}_darwin-aarch64.dmg"
+          scripts/package-macos-dmg.sh release/macos/Milan.app "release/macos/${DMG_NAME}"
+          hdiutil verify "release/macos/${DMG_NAME}"
+          (cd release/macos && shasum -a 256 "${DMG_NAME}" > "${DMG_NAME}.sha256")
+          echo "dmg_name=${DMG_NAME}" >> "$GITHUB_ENV"
+
+      - name: Publish macOS DMG to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+          DMG_NAME: ${{ env.dmg_name }}
+        run: |
+          set -euo pipefail
+          NOTES_FILE="$(mktemp)"
+          cat > "$NOTES_FILE" <<EOF
+          ## Milan ${TAG} (macOS Apple Silicon)
+
+          Native macOS desktop app for [Venice.ai](https://venice.ai) users, forked from [Berd](https://github.com/block/berd) (Apache-2.0).
+
+          ### Highlights
+          - **Venice.ai first-class & only model provider:** paste your Venice API key on first launch and Milan discovers available Venice models automatically.
+          - **Simple onboarding:** single Venice API key input plus a direct link to create a Venice account.
+          - **Milan branding** throughout the app.
+
+          ### Installing (unsigned build)
+          This release is ad-hoc signed (not yet Apple notarized). After dragging **Milan.app** into `/Applications`, if macOS Gatekeeper blocks it on first launch:
+          1. Run in Terminal: \`xattr -cr /Applications/Milan.app\`
+          2. Or open **System Settings → Privacy & Security** and click **Open Anyway**.
+
+          ### Checksum
+          \`\`\`
+          $(cat "release/macos/${DMG_NAME}.sha256")
+          \`\`\`
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "Milan ${TAG}" --notes-file "$NOTES_FILE"
+            gh release upload "$TAG" \
+              "release/macos/${DMG_NAME}" \
+              "release/macos/${DMG_NAME}.sha256" \
+              --clobber
+          else
+            gh release create "$TAG" \
+              "release/macos/${DMG_NAME}" \
+              "release/macos/${DMG_NAME}.sha256" \
+              --title "Milan ${TAG}" \
+              --notes-file "$NOTES_FILE"
+          fi

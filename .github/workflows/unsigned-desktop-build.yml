@@ -70,6 +70,7 @@ jobs:
           VERSION: 0.0.0-unsigned
           BUILD_KIND: official
           BERD_RELEASE_CHANNEL: disabled
+          CMAKE_DISABLE_FIND_PACKAGE_OpenSSL: "TRUE"
         run: |
           set -euo pipefail
           scripts/release/build-macos.sh
