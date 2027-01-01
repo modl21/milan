@@ -80,6 +80,19 @@ in dev builds and off in production builds. Use
 `.agents/skills/experimental-features/SKILL.md` for the current workflow,
 registry contract, storage rules, Tauri guardrails, and test coverage.
 
+## Verifying releases
+
+Milan releases are signed with PGP (Ed25519 key fingerprint
+`7DD6E6D90F3F1DBA6C441F35437B1F2EBD0DE191`). The public key is committed at
+[`KEYS.asc`](KEYS.asc). Each release includes `SHA256SUMS` and a detached
+signature `SHA256SUMS.asc`:
+
+```bash
+gpg --import KEYS.asc
+gpg --verify SHA256SUMS.asc SHA256SUMS
+shasum -a 256 --ignore-missing -c SHA256SUMS
+```
+
 ## Participating
 
 Milan is an open-source fork maintained by [modl21](https://github.com/modl21).
