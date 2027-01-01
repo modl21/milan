@@ -59,6 +59,7 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
           BUILD_KIND: official
           BERD_RELEASE_CHANNEL: disabled
+          NODE_OPTIONS: --max-old-space-size=4096
           # GitHub's macos-latest runner ships OpenSSL 4, whose const-correct
           # X509 API breaks llama.cpp's vendored cpp-httplib. Goose's embedded
           # llama helper does not require OpenSSL.
