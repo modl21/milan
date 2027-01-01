@@ -182,6 +182,10 @@ jobs:
       BERD_RELEASE_CHANNEL: public
       BERD_UPDATER_ENDPOINT: https://github.com/${{ needs.setup.outputs.repository }}/releases/download/${{ needs.setup.outputs.rolling_tag }}/latest.json
       BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
+      # The macOS runner now provides OpenSSL 4, whose const-correct X509 API
+      # breaks llama.cpp's vendored cpp-httplib. Goose's embedded llama helper
+      # does not require HTTPS, so skip llama.cpp's optional OpenSSL detection.
+      CMAKE_DISABLE_FIND_PACKAGE_OpenSSL: "TRUE"
     steps:
       - name: Check out verified source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
