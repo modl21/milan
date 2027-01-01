@@ -90,7 +90,7 @@ If you want to point at a local Goose binary instead of the pinned checkout, set
 
 Milan is maintained in the open by [modl21](https://github.com/modl21). Issues and pull requests are welcome.
 
-Please review the [Code of Conduct](CODE_OF_CONDUCT.md) and [Security Policy](SECURITY.md) — never report a security vulnerability in a public issue.
+For security vulnerabilities, see [SECURITY.md](SECURITY.md) — never report a security issue publicly.
 
 ## Attribution & License
 

@@ -218,6 +218,5 @@ Building it locally is also the best way to write a great bug report.
 Contribution setup, review expectations, and the Block-wide baseline:
 
 - [Block General Contribution Guidelines](https://github.com/block/.github/blob/main/CONTRIBUTING.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md) — applies to everyone, in issues and PRs alike
 - [AGENTS.md](AGENTS.md) and [LAWS](LAWS) — architecture rules the codebase is held to
 - [DESIGN.md](DESIGN.md) — design system and token usage
