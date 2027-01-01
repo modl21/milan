@@ -1,12 +1,23 @@
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Milan architectural "M" silhouette (pure white on transparent for mask / Liquid Glass) -->
+  <!-- Medieval Classical Milanese Gothic-Arch "M" silhouette (pure white on transparent for mask / Liquid Glass) -->
+  <!-- Stepped classical plinth -->
+  <path d="M188 834 H836 L822 802 H202 Z" fill="white"/>
+  <!-- Outer Gothic pointed crown spire -->
+  <path d="M512 96 L536 164 L512 214 L488 164 Z" fill="white"/>
+  <!-- Flanking pinnacles -->
+  <path d="M346 196 L360 244 L346 272 L332 244 Z" fill="white"/>
+  <path d="M678 196 L692 244 L678 272 L664 244 Z" fill="white"/>
+  <!-- Twin pointed lancet-arch M with classical column capitals -->
   <path
-    d="M210 800V356C210 272 274 220 352 220C426 220 482 272 494 348L512 486L530 348C542 272 598 220 672 220C750 220 814 272 814 356V800H718V360C718 326 696 306 668 306C638 306 618 328 612 364L554 704H470L412 364C406 328 386 306 356 306C328 306 306 326 306 360V800H210Z"
+    d="M224 786 V362 C224 294 274 244 348 224 C418 244 470 294 484 372 L512 542 L540 372 C554 294 606 244 676 224 C750 244 800 294 800 362 V786 H708 V384 C708 346 690 318 660 308 C628 318 608 348 600 390 L548 708 H476 L424 390 C416 348 396 318 364 308 C334 318 316 346 316 384 V786 H224 Z"
     fill="white"
   />
+  <!-- Column capitals -->
+  <rect x="208" y="378" width="124" height="22" rx="4" fill="white"/>
+  <rect x="692" y="378" width="124" height="22" rx="4" fill="white"/>
+  <!-- Central rose quatrefoil -->
   <path
-    d="M512 146L548 182L512 218L476 182L512 146Z"
+    d="M512 260 C524 260 530 270 522 278 C530 270 540 276 540 288 C540 300 530 306 522 298 C530 306 524 316 512 316 C500 316 494 306 502 298 C494 306 484 300 484 288 C484 276 494 270 502 278 C494 270 500 260 512 260 Z"
     fill="white"
   />
-  <circle cx="512" cy="778" r="24" fill="white"/>
 </svg>
