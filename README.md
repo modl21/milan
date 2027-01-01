@@ -7,6 +7,9 @@ the ACP WebSocket served by a `goose serve` sidecar.
 Venice.ai is Milan's only model provider. Connect with a Venice API key and
 Milan discovers the available Venice models automatically.
 
+Milan is a fork of [Berd](https://github.com/block/berd) by Block, licensed
+under Apache-2.0.
+
 ## Getting started
 
 ```bash
@@ -79,24 +82,8 @@ registry contract, storage rules, Tauri guardrails, and test coverage.
 
 ## Participating
 
-Milan is built by a small team at Block, in the open. You can read the source,
-build it, and fork it freely — but **we don't accept pull requests from outside
-authorized repository collaborators**, and outside PRs are closed automatically.
-
-The way to participate is to **open a well-formed issue**. A bug report we can
-reproduce is worth more to us than a patch, because it's the part we can't do
-ourselves. [CONTRIBUTING.md](CONTRIBUTING.md) spells out exactly what each kind
-of issue needs; the [issue forms](https://github.com/block/berd/issues/new/choose)
-require it.
-
-Filing one? Hand this to your coding agent:
-
-```
-Read https://raw.githubusercontent.com/block/berd/main/CONTRIBUTING.md
-and help me file a Milan issue. Interview me for anything the guide
-requires that I haven't given you, and tell me if what I'm reporting
-is actually two separate issues.
-```
+Milan is an open-source fork maintained by [modl21](https://github.com/modl21).
+Issues and pull requests are welcome on GitHub.
 
 Please also review the [Code of Conduct](CODE_OF_CONDUCT.md) and
 [Security Policy](SECURITY.md). Never report a security vulnerability as a
