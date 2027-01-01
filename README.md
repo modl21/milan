@@ -1,111 +1,97 @@
+<div align="center">
+
 # Milan
 
-Milan is a native desktop app for Venice.ai users working with AI agents. It is
-built with Tauri 2 and React 19 and talks to the upstream Goose backend through
-the ACP WebSocket served by a `goose serve` sidecar.
+**A native desktop workshop for [Venice.ai](https://venice.ai).**
 
-Venice.ai is Milan's only model provider. Connect with a Venice API key and
-Milan discovers the available Venice models automatically.
+*Private intelligence from Venice. Crafted for your desktop.*
 
-Milan is a fork of [Berd](https://github.com/block/berd) by Block, licensed
-under Apache-2.0.
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Platform: macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple_Silicon-black?logo=apple)](https://github.com/modl21/milan/releases)
+[![Provider: Venice.ai](https://img.shields.io/badge/Provider-Venice.ai-111111)](https://venice.ai)
+[![Releases: PGP Signed](https://img.shields.io/badge/Releases-PGP_Signed-2e7d32)](KEYS.asc)
 
-## Getting started
+</div>
+
+---
+
+Venice gave us private, uncensored AI. **Milan** is the native desktop home built specifically for it — fast, local-first, and free of provider sprawl.
+
+No multi-provider mazes. No custom endpoint gymnastics. Open Milan, paste your Venice API key, and get to work with full agentic capabilities right on your machine.
+
+## Highlights
+
+- **Venice.ai, first-class and only:** One API key field on first launch. Milan connects directly to Venice and discovers available models automatically.
+- **Native speed:** Built with **Tauri 2** and **React 19** — lightweight native macOS shell, not a bloated browser tab.
+- **Real local agents:** Backed by the upstream [Goose](https://github.com/aaif-goose/goose) agent runtime over ACP (`goose serve` sidecar) — work with files, projects, tools, and skills directly on your machine.
+- **Open & verifiable:** 100% open source (Apache-2.0), with PGP-signed release manifests so you can verify every binary yourself.
+
+## Install (macOS Apple Silicon)
+
+1. Download the latest `.dmg` from [**Releases**](https://github.com/modl21/milan/releases).
+2. Open the DMG and drag **Milan.app** into `/Applications`.
+3. Because Milan is independent and not notarized through Apple's Developer Program, clear the quarantine attribute on first launch:
 
 ```bash
+xattr -cr /Applications/Milan.app
+```
+
+*(Alternatively, open **System Settings → Privacy & Security** and click **Open Anyway**.)*
+
+4. Launch Milan and paste your **Venice API key**. Don't have an account yet? Grab one at [venice.ai](https://venice.ai).
+
+> **Roadmap:** Starting with native **macOS (Apple Silicon)** to keep scope tight. **Linux** and **Windows** builds are planned next.
+
+## Verify Releases (PGP)
+
+Every release ships with `SHA256SUMS` and a detached PGP signature `SHA256SUMS.asc`, signed locally with the Milan Releases Ed25519 key:
+
+- **Fingerprint:** `7DD6E6D90F3F1DBA6C441F35437B1F2EBD0DE191`
+- **Public key:** [`KEYS.asc`](KEYS.asc)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/modl21/milan/main/KEYS.asc | gpg --import
+gpg --verify SHA256SUMS.asc SHA256SUMS
+shasum -a 256 --ignore-missing -c SHA256SUMS
+```
+
+## Build from Source
+
+Milan uses [Hermit](https://cashapp.github.io/hermit/) and [`just`](https://github.com/casey/just) to manage its pinned Node, pnpm, Rust, and Goose toolchain.
+
+```bash
+git clone https://github.com/modl21/milan.git
+cd milan
 just setup
 just dev
 ```
 
-`just setup` installs pnpm dependencies, builds the vendored `@aaif/goose-sdk`,
-and prepares the Goose backend pinned by `goose-backend.lock.json` in your
-platform cache directory. `just dev` reuses that stamped pinned binary and fails
-if the lockfile commit no longer matches the cached build.
-
-If you already have an upstream Goose binary you want to test, set
-`GOOSE_BIN=/path/to/goose` before running `just dev`; that is an explicit local
-override and bypasses the managed pinned checkout.
-
-To bump the default Goose backend, update the lockfile in a PR:
-
-```bash
-scripts/update-goose-backend-lock.sh main # or a tag/branch/sha
-just goose-sync                          # fetch/build the new pinned commit
-```
-
-## Bundling and distributions
-
-Tauri bundles the Goose backend as an external sidecar. By default, `just bundle`
-stages the pinned managed Goose binary from `goose-backend.lock.json` and then
-runs `pnpm tauri build`:
+To build a release bundle with the pinned Goose sidecar:
 
 ```bash
 just bundle
 ```
 
-You can stage an explicit local binary with
-`GOOSE_BIN=/path/to/goose just stage-sidecar`. Staging creates
-`src-tauri/binaries/goosed-<rust-host-triple>`, matching the
-`"externalBin": ["binaries/goosed"]` entry in `src-tauri/tauri.conf.json`.
+If you want to point at a local Goose binary instead of the pinned checkout, set `GOOSE_BIN=/path/to/goose` before running `just dev` or `just stage-sidecar`.
 
-The public build is self-contained and does not require private package
-registries or enterprise credentials. Enterprise distributors may overlay
-private agents, runtime configuration, optional companion tools, update
-channels, and signing or publishing infrastructure in their own private build
-orchestration.
+### Useful Commands
 
-## Optional companion CLI
+| Command | Description |
+| --- | --- |
+| `just setup` | Install pnpm deps, build the vendored SDK, and prepare the pinned Goose backend |
+| `just dev` | Run Milan in native Tauri dev mode |
+| `just check` | Run Biome, design-system, i18n, contract, and TypeScript checks |
+| `just test` | Run the frontend unit and component test suite |
+| `just tauri-check` | Type-check the Rust/Tauri shell |
+| `just clippy` | Run Rust Clippy with warnings denied |
+| `just bundle` | Stage the Goose sidecar and run `pnpm tauri build` |
 
-Milan includes a distribution seam for bundling an optional companion CLI as an
-app resource. The public app does not require a private CLI package; enterprise
-distributors can provide and package their own implementation while retaining
-the normal Milan build and validation flow.
+## Contributing
 
-## Public Agent Skills
+Milan is maintained in the open by [modl21](https://github.com/modl21). Issues and pull requests are welcome.
 
-Milan publishes portable Agent Skills under [`skills/`](skills/README.md). These
-can be installed independently of the Milan app and are separate from the
-contributor workflows under `.agents/skills/` and the starter skills bundled
-under `distro/skills/`.
+Please review the [Code of Conduct](CODE_OF_CONDUCT.md) and [Security Policy](SECURITY.md) — never report a security vulnerability in a public issue.
 
-The first published skill, [`buzz-handoff`](skills/buzz-handoff/SKILL.md), brings
-Buzz channel or thread context into a private agent conversation and can send an
-explicitly approved reply through the public Buzz CLI.
+## Attribution & License
 
-## Adding an experiment
-
-Experiments are user-local preferences for unstable UI or workflow behavior.
-Untouched experiments follow the global auto-enable setting, which defaults on
-in dev builds and off in production builds. Use
-`.agents/skills/experimental-features/SKILL.md` for the current workflow,
-registry contract, storage rules, Tauri guardrails, and test coverage.
-
-## Verifying releases
-
-Milan releases are signed with PGP (Ed25519 key fingerprint
-`7DD6E6D90F3F1DBA6C441F35437B1F2EBD0DE191`). The public key is committed at
-[`KEYS.asc`](KEYS.asc). Each release includes `SHA256SUMS` and a detached
-signature `SHA256SUMS.asc`:
-
-```bash
-gpg --import KEYS.asc
-gpg --verify SHA256SUMS.asc SHA256SUMS
-shasum -a 256 --ignore-missing -c SHA256SUMS
-```
-
-## Participating
-
-Milan is an open-source fork maintained by [modl21](https://github.com/modl21).
-Issues and pull requests are welcome on GitHub.
-
-Please also review the [Code of Conduct](CODE_OF_CONDUCT.md) and
-[Security Policy](SECURITY.md). Never report a security vulnerability as a
-public issue.
-
-## Useful commands
-
-- `just check` — Biome, design-system, i18n, contract, and type checks
-- `just test` — unit and component tests
-- `just tauri-check` — Rust type check with sidecars disabled
-- `just clippy` — Rust lint with warnings denied
-- `just bundle` — stage the pinned Goose backend and run `pnpm tauri build`
+Milan is a fork of [Berd](https://github.com/block/berd) by Block, licensed under the [Apache License 2.0](LICENSE).
