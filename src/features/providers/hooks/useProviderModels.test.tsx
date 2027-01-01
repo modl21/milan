@@ -119,11 +119,9 @@ describe("useProviderModels", () => {
   it("recomputes configured and refreshable model providers when the catalog changes", () => {
     const { result } = renderHook(() => useProviderModels());
 
-    expect(result.current.configuredModelProviderIds).toEqual([
-      "custom_venice",
-    ]);
+    expect(result.current.configuredModelProviderIds).toEqual(["venice"]);
     expect(result.current.modelCacheRefreshProviderIds).toEqual([
-      "custom_venice",
+      "venice",
       "claude-acp",
       "codex-acp",
       "copilot-acp",
@@ -144,11 +142,9 @@ describe("useProviderModels", () => {
       ]);
     });
 
-    expect(result.current.configuredModelProviderIds).toEqual([
-      "custom_venice",
-    ]);
+    expect(result.current.configuredModelProviderIds).toEqual(["venice"]);
     expect(result.current.modelCacheRefreshProviderIds).toEqual([
-      "custom_venice",
+      "venice",
       "claude-acp",
       "codex-acp",
       "copilot-acp",
@@ -167,9 +163,7 @@ describe("useProviderModels", () => {
       ]);
     });
 
-    expect(result.current.configuredModelProviderIds).toEqual([
-      "custom_venice",
-    ]);
+    expect(result.current.configuredModelProviderIds).toEqual(["venice"]);
     expect(result.current.modelCacheRefreshProviderIds).not.toContain(
       "custom-openrouter",
     );
@@ -185,6 +179,7 @@ describe("useProviderModels", () => {
     });
 
     expect(result.current.configuredModelProviderIds).toEqual([
+      "venice",
       "custom_venice",
     ]);
     expect(result.current.modelCacheRefreshProviderIds).toContain(

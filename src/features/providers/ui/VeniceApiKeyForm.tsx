@@ -3,25 +3,18 @@ import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { IconCheck } from "@tabler/icons-react";
 import {
-  createCustomProvider,
-  listCustomProviders,
-  readCustomProvider,
-  updateCustomProvider,
-  type CustomProviderSummary,
-} from "@/features/providers/api/customProviders";
+  checkAllProviderStatus,
+  saveProviderConfig,
+} from "@/features/providers/api/credentials";
 import { saveDefaultProviderSelection } from "@/features/providers/defaultProviderConfig";
 import {
-  customProviderDraftToUpsertRequest,
-  readToCustomProviderDraft,
-} from "@/features/providers/lib/customProviderDraft";
-import {
-  findVeniceCustomProvider,
   VENICE_ACCOUNT_URL,
-  VENICE_API_URL,
-  VENICE_PROVIDER_DISPLAY_NAME,
-  veniceCustomProviderToCatalogEntry,
+  VENICE_API_KEY_FIELD,
+  VENICE_PROVIDER_CATALOG_ENTRY,
+  VENICE_PROVIDER_ID,
 } from "@/features/providers/lib/veniceProvider";
 import { useProviderCatalogStore } from "@/features/providers/stores/providerCatalogStore";
+import { useProviderModelCacheStore } from "@/features/providers/stores/providerModelCacheStore";
 import { formatAcpErrorMessage } from "@/shared/api/acpErrors";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
@@ -40,21 +33,23 @@ export function VeniceApiKeyForm({
 }: VeniceApiKeyFormProps) {
   const { t } = useTranslation("settings");
   const [apiKey, setApiKey] = useState("");
-  const [existingProvider, setExistingProvider] =
-    useState<CustomProviderSummary | null>(null);
+  const [connected, setConnected] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
-    void listCustomProviders()
-      .then((providers) => {
+    void checkAllProviderStatus({ coalesce: true })
+      .then((statuses) => {
         if (!cancelled) {
-          setExistingProvider(findVeniceCustomProvider(providers) ?? null);
+          const veniceStatus = statuses.find(
+            (status) => status.providerId === VENICE_PROVIDER_ID,
+          );
+          setConnected(Boolean(veniceStatus?.isConfigured));
         }
       })
       .catch(() => {
-        // The form can still create Venice when the existing-provider read fails.
+        // The form can still configure Venice when the status probe fails.
       });
     return () => {
       cancelled = true;
@@ -72,50 +67,19 @@ export function VeniceApiKeyForm({
     setSaving(true);
     setError("");
     try {
-      let providerId: string;
-      if (existingProvider) {
-        const current = await readCustomProvider(existingProvider.providerId);
-        const draft = readToCustomProviderDraft(current);
-        const request = {
-          ...customProviderDraftToUpsertRequest(draft),
-          displayName: VENICE_PROVIDER_DISPLAY_NAME,
-          engine: "openai_compatible" as const,
-          apiUrl: VENICE_API_URL,
-          apiKey: trimmedKey,
-          requiresAuth: true,
-          supportsStreaming: true,
-        };
-        await updateCustomProvider(existingProvider.providerId, request);
-        providerId = existingProvider.providerId;
-      } else {
-        const created = await createCustomProvider({
-          displayName: VENICE_PROVIDER_DISPLAY_NAME,
-          engine: "openai_compatible",
-          apiUrl: VENICE_API_URL,
-          models: [],
-          apiKey: trimmedKey,
-          requiresAuth: true,
-          supportsStreaming: true,
-          headers: {},
-        });
-        providerId = created.providerId;
-      }
-
-      const connectedProvider = {
-        providerId,
-        displayName: VENICE_PROVIDER_DISPLAY_NAME,
-        configured: true,
-        modelCount: 0,
-      };
+      await saveProviderConfig(VENICE_PROVIDER_ID, [
+        { key: VENICE_API_KEY_FIELD, value: trimmedKey },
+      ]);
       useProviderCatalogStore
         .getState()
-        .mergeEntries([veniceCustomProviderToCatalogEntry(connectedProvider)]);
-      // Remember a successful create/update even if model discovery fails so
-      // retrying updates the same Venice provider instead of creating another.
-      setExistingProvider(connectedProvider);
-      await saveDefaultProviderSelection(providerId);
+        .mergeEntries([VENICE_PROVIDER_CATALOG_ENTRY]);
+      useProviderModelCacheStore
+        .getState()
+        .invalidateProvider(VENICE_PROVIDER_ID);
+      await saveDefaultProviderSelection(VENICE_PROVIDER_ID);
+      setConnected(true);
       setApiKey("");
-      onConnected?.(providerId);
+      onConnected?.(VENICE_PROVIDER_ID);
     } catch (nextError) {
       setError(
         formatAcpErrorMessage(
@@ -146,7 +110,7 @@ export function VeniceApiKeyForm({
           >
             {t("providers.venice.title")}
           </h2>
-          {existingProvider?.configured ? (
+          {connected ? (
             <IconCheck
               aria-label={t("providers.venice.connected")}
               className="size-4 text-success"

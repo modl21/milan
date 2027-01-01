@@ -68,7 +68,7 @@ describe("provider catalog selectors", () => {
   });
 
   it("returns the curated providers by default", () => {
-    expect(getCatalogEntry("custom_venice")?.displayName).toBe("Venice.ai");
+    expect(getCatalogEntry("venice")?.displayName).toBe("Venice.ai");
     expect(getAgentProviders().map((provider) => provider.id)).toEqual([
       "goose",
       "claude-acp",
@@ -80,7 +80,7 @@ describe("provider catalog selectors", () => {
     ]);
     expect(getModelProviders().map((provider) => provider.id)).toEqual([
       "databricks_v2",
-      "custom_venice",
+      "venice",
     ]);
   });
 

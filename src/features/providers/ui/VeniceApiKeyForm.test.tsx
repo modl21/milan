@@ -4,25 +4,21 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { VeniceApiKeyForm } from "./VeniceApiKeyForm";
 
 const mocks = vi.hoisted(() => ({
-  listCustomProviders: vi.fn(),
-  createCustomProvider: vi.fn(),
-  readCustomProvider: vi.fn(),
-  updateCustomProvider: vi.fn(),
+  checkAllProviderStatus: vi.fn(),
+  saveProviderConfig: vi.fn(),
   saveDefaultProviderSelection: vi.fn(),
   openUrl: vi.fn(),
 }));
 
-vi.mock("@/features/providers/api/customProviders", async (importOriginal) => {
+vi.mock("@/features/providers/api/credentials", async (importOriginal) => {
   const actual =
     await importOriginal<
-      typeof import("@/features/providers/api/customProviders")
+      typeof import("@/features/providers/api/credentials")
     >();
   return {
     ...actual,
-    listCustomProviders: mocks.listCustomProviders,
-    createCustomProvider: mocks.createCustomProvider,
-    readCustomProvider: mocks.readCustomProvider,
-    updateCustomProvider: mocks.updateCustomProvider,
+    checkAllProviderStatus: mocks.checkAllProviderStatus,
+    saveProviderConfig: mocks.saveProviderConfig,
   };
 });
 
@@ -37,17 +33,18 @@ vi.mock("@tauri-apps/plugin-opener", () => ({
 describe("VeniceApiKeyForm", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.listCustomProviders.mockResolvedValue([]);
-    mocks.createCustomProvider.mockResolvedValue({
-      providerId: "custom_venice",
+    mocks.checkAllProviderStatus.mockResolvedValue([]);
+    mocks.saveProviderConfig.mockResolvedValue({
+      status: { providerId: "venice", isConfigured: true },
+      refresh: { started: ["venice"] },
     });
     mocks.saveDefaultProviderSelection.mockResolvedValue({
-      providerId: "custom_venice",
+      providerId: "venice",
       modelId: "venice-model",
     });
   });
 
-  it("creates Venice with a fixed endpoint and refreshes its models", async () => {
+  it("saves the Venice API key to the built-in venice provider and refreshes models", async () => {
     const user = userEvent.setup();
     const onConnected = vi.fn();
     render(<VeniceApiKeyForm onConnected={onConnected} />);
@@ -60,48 +57,22 @@ describe("VeniceApiKeyForm", () => {
     await user.click(screen.getByRole("button", { name: "Connect" }));
 
     await waitFor(() => {
-      expect(mocks.createCustomProvider).toHaveBeenCalledWith({
-        displayName: "Venice.ai",
-        engine: "openai_compatible",
-        apiUrl: "https://api.venice.ai/api/v1",
-        models: [],
-        apiKey: "venice-secret",
-        requiresAuth: true,
-        supportsStreaming: true,
-        headers: {},
-      });
+      expect(mocks.saveProviderConfig).toHaveBeenCalledWith("venice", [
+        { key: "VENICE_API_KEY", value: "venice-secret" },
+      ]);
     });
-    expect(mocks.saveDefaultProviderSelection).toHaveBeenCalledWith(
-      "custom_venice",
-    );
-    expect(onConnected).toHaveBeenCalledWith("custom_venice");
+    expect(mocks.saveDefaultProviderSelection).toHaveBeenCalledWith("venice");
+    expect(onConnected).toHaveBeenCalledWith("venice");
   });
 
-  it("updates the same Venice provider when retrying after model discovery fails", async () => {
+  it("surfaces errors and allows retrying against the built-in venice provider", async () => {
     const user = userEvent.setup();
     mocks.saveDefaultProviderSelection
       .mockRejectedValueOnce(new Error("model discovery unavailable"))
       .mockResolvedValueOnce({
-        providerId: "custom_venice",
+        providerId: "venice",
         modelId: "venice-model",
       });
-    mocks.readCustomProvider.mockResolvedValue({
-      editable: true,
-      provider: {
-        providerId: "custom_venice",
-        displayName: "Venice.ai",
-        engine: "openai_compatible",
-        apiUrl: "https://api.venice.ai/api/v1",
-        apiKeySet: true,
-        models: [],
-        requiresAuth: true,
-        supportsStreaming: true,
-        headers: {},
-      },
-    });
-    mocks.updateCustomProvider.mockResolvedValue({
-      providerId: "custom_venice",
-    });
     render(<VeniceApiKeyForm />);
 
     const input = screen.getByLabelText("Venice API key");
@@ -111,9 +82,8 @@ describe("VeniceApiKeyForm", () => {
 
     await user.click(screen.getByRole("button", { name: "Connect" }));
     await waitFor(() => {
-      expect(mocks.updateCustomProvider).toHaveBeenCalledOnce();
+      expect(mocks.saveProviderConfig).toHaveBeenCalledTimes(2);
     });
-    expect(mocks.createCustomProvider).toHaveBeenCalledOnce();
     expect(mocks.saveDefaultProviderSelection).toHaveBeenCalledTimes(2);
   });
 

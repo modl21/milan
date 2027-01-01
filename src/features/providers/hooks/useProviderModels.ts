@@ -59,12 +59,12 @@ export function useProviderModels() {
       ),
     [runtimeConfig],
   );
-  const customProviderIds = useMemo(
+  const veniceProviderIds = useMemo(
     () =>
       getModelProvidersFromEntries(catalogEntries)
         .filter(
           (provider) =>
-            provider.customProvider === true && isVeniceProvider(provider),
+            isVeniceProvider(provider) && provider.nativeConnectQuery == null,
         )
         .map((provider) => provider.id),
     [catalogEntries],
@@ -78,9 +78,9 @@ export function useProviderModels() {
         // Connected first-class providers refresh at startup and immediately
         // after setup. Picker-open refreshes must not probe unconfigured OAuth
         // providers, which can launch external sign-in flows.
-        configuredProviderIds: customProviderIds,
+        configuredProviderIds: veniceProviderIds,
       }),
-    [catalogEntries, customProviderIds, runtimeConfig, runtimeConfigResult],
+    [catalogEntries, veniceProviderIds, runtimeConfig, runtimeConfigResult],
   );
 
   const getModelsForProvider = useCallback(

@@ -1,5 +1,8 @@
 import { VeniceApiKeyForm } from "@/features/providers/ui/VeniceApiKeyForm";
-import { findVeniceCustomProvider } from "@/features/providers/lib/veniceProvider";
+import {
+  findVeniceCustomProvider,
+  VENICE_PROVIDER_ID,
+} from "@/features/providers/lib/veniceProvider";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -197,9 +200,14 @@ export function ProvidersSettings({
     [configuredIds, catalogEntries, runtimeManagedIds],
   );
 
+  const [veniceConnectedOverride, setVeniceConnectedOverride] = useState(false);
   const activeCustomProviders = customProviders.filter(
     (provider) => provider.configured,
   );
+  const veniceConnected =
+    veniceConnectedOverride ||
+    configuredIds.has(VENICE_PROVIDER_ID) ||
+    activeCustomProviders.length > 0;
   const modelProviderStatusLoading = credentialStatusLoading;
   const showSetupDetourReturn =
     Boolean(onReturnToAgentDraft) && Boolean(setupDetourReadyProviderId);
@@ -209,6 +217,7 @@ export function ProvidersSettings({
   }
 
   function handleProviderConnected(providerId: string) {
+    setVeniceConnectedOverride(true);
     if (onReturnToAgentDraft) {
       setSetupDetourReadyProviderId(providerId);
     }
@@ -218,7 +227,7 @@ export function ProvidersSettings({
     <div className="flex h-6 shrink-0 items-center">
       <Spinner className="size-3.5 text-primary" />
     </div>
-  ) : activeCustomProviders.length > 0 ? (
+  ) : veniceConnected ? (
     <div className="flex h-6 shrink-0 items-center">
       <IconCheck className="size-4 text-success" />
     </div>
@@ -230,7 +239,7 @@ export function ProvidersSettings({
 
   const gooseModelProviderSummary = modelProviderStatusLoading
     ? t("providers.models.checkingStatus")
-    : activeCustomProviders.length > 0
+    : veniceConnected
       ? "Venice.ai"
       : t("providers.models.connectPrompt");
 
@@ -240,7 +249,10 @@ export function ProvidersSettings({
     <div className="px-3 py-3">
       <VeniceApiKeyForm
         variant="inline"
-        onConnected={() => void refreshCustomProviders()}
+        onConnected={(providerId) => {
+          handleProviderConnected(providerId);
+          void refreshCustomProviders();
+        }}
       />
     </div>
   );
