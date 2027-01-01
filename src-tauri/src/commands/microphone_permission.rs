@@ -35,7 +35,7 @@ fn status_from_record_permission(
 pub fn get_microphone_permission_status() -> MicrophonePermissionStatus {
     #[cfg(target_os = "macos")]
     {
-        // SAFETY: Berd's minimum macOS version is 14.0, where
+        // SAFETY: Milan's minimum macOS version is 14.0, where
         // AVAudioApplication and recordPermission are public API.
         let application = unsafe { AVAudioApplication::sharedInstance() };
         status_from_record_permission(unsafe { application.recordPermission() })

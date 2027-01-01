@@ -83,7 +83,7 @@ const EXECUTION_TARGET = {
   harnessId: "goose",
   modelProviderId: "openai",
   modelId: "gpt-6-berd",
-  modelName: "GPT-6 Berd",
+  modelName: "GPT-6 Milan",
 } as const;
 
 const PROJECT: ProjectInfo = {

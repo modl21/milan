@@ -162,7 +162,7 @@ export function AgentImageImportDialog({
         try {
           animation = decodeAvatarAnimation(imageBytes);
         } catch {
-          // Animation is an optional Berd extension; legacy test fixtures and
+          // Animation is an optional Milan extension; legacy test fixtures and
           // otherwise valid portable snapshots can import without it.
         }
       }

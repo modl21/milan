@@ -51,7 +51,7 @@ describe("OnboardingFlow", () => {
     });
     expect(
       screen.queryByRole("heading", {
-        name: "What type of work will you use Berd for?",
+        name: "What type of work will you use Milan for?",
       }),
     ).not.toBeInTheDocument();
     expect(mockUpdateTelemetryEnabled).toHaveBeenCalledWith(true);

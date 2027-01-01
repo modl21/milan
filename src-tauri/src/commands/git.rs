@@ -661,7 +661,7 @@ fn apply_captured_git_env(command: &mut TokioCommand, env: &HashMap<String, Stri
     command.envs(env);
 }
 
-/// Git transport variables Berd deliberately carries across repository
+/// Git transport variables Milan deliberately carries across repository
 /// boundaries. Every other inherited `GIT_*` variable is removed so newly
 /// introduced Git controls fail closed instead of bypassing a stale denylist.
 const PRESERVED_GIT_TRANSPORT_ENV_KEYS: &[&str] =
@@ -1276,7 +1276,7 @@ mod tests {
         run_setup_git(&["add", "tracked.txt"]);
         run_setup_git(&[
             "-c",
-            "user.name=Berd Test",
+            "user.name=Milan Test",
             "-c",
             "user.email=berd@example.test",
             "commit",
@@ -1378,7 +1378,7 @@ exit \"$?\"
         command
             .args([
                 "-c",
-                "user.name=Berd Test",
+                "user.name=Milan Test",
                 "-c",
                 "user.email=berd@example.test",
                 "commit",

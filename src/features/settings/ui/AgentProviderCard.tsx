@@ -91,6 +91,8 @@ interface AgentProviderCardProps {
   showDisclosure?: boolean;
   /** Starts installation on mount once readiness has finished loading. */
   autoStartInstall?: boolean;
+  /** Opens the expandable details on the initial render. */
+  defaultExpanded?: boolean;
   /** Hides the pre-install card action while an automatic install starts. */
   autoInstallProgressOnly?: boolean;
   /** Development-only visual setup simulation; never invokes the backend. */
@@ -117,6 +119,7 @@ export function AgentProviderCard({
   presentation = "row",
   showDisclosure = false,
   autoStartInstall = false,
+  defaultExpanded = false,
   autoInstallProgressOnly = false,
   simulateAutoInstall = false,
   className,
@@ -150,7 +153,7 @@ export function AgentProviderCard({
   // `rerunDoctorReport`, so the card doesn't flash back to "Install"/"Sign in"
   // between the backend reporting success and the doctor report repainting.
   const [finalizing, setFinalizing] = useState(false);
-  const [expandedOpen, setExpandedOpen] = useState(false);
+  const [expandedOpen, setExpandedOpen] = useState(defaultExpanded);
   const inlineDisclosureRegionId = useId();
   const reportedRef = useRef(false);
   const outputRef = useRef<HTMLDivElement>(null);
@@ -194,7 +197,7 @@ export function AgentProviderCard({
   // runnable source-aware command). Drives both the Update/Fix label and the
   // commands the setup plan carries. Bundled readouts never qualify: the
   // crate stamps them (install source "bundled") and derives no update
-  // command for them — they update with Berd itself.
+  // command for them — they update with Milan itself.
   const actionableReadouts =
     versionDisplay?.readouts.filter(
       (r) => r.updateAvailable && r.updateFixType && r.updateCommand,

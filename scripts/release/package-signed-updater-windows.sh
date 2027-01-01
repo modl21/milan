@@ -20,14 +20,14 @@ set -euo pipefail
 usage() {
   cat >&2 <<'USAGE'
 Usage: scripts/release/package-signed-updater-windows.sh \
-  --installer <Berd_..._-setup.exe> \
+  --installer <Milan_..._-setup.exe> \
   --version <semver> \
   --output-dir <directory>
 
 Produces, under <output-dir>:
-  Berd_<version>_windows-x86_64-setup.nsis.zip        Updater archive
-  Berd_<version>_windows-x86_64-setup.nsis.zip.sig    Minisign signature
-  Berd_<version>_windows-x86_64-setup.nsis.zip.sha256 Digest
+  Milan_<version>_windows-x86_64-setup.nsis.zip        Updater archive
+  Milan_<version>_windows-x86_64-setup.nsis.zip.sig    Minisign signature
+  Milan_<version>_windows-x86_64-setup.nsis.zip.sha256 Digest
 USAGE
   exit 2
 }

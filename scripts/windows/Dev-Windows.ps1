@@ -7,7 +7,7 @@ trap {
 Import-Module (Join-Path $PSScriptRoot "WindowsDev.psm1") -Force -DisableNameChecking
 
 Assert-WindowsHost
-Set-Location (Get-BerdRepoRoot)
+Set-Location (Get-MilanRepoRoot)
 Update-SessionPathFromRegistry
 Assert-MsvcEnvironment
 Initialize-FnmEnvironment | Out-Null
@@ -117,14 +117,14 @@ $berdctlArgs = @("build", "-p", "berdctl")
 if ($env:VITE_FEEDBACK -eq "1") {
     $berdctlArgs += @("--features", "block-feedback")
 }
-Invoke-CheckedCommand -FilePath "cargo" -ArgumentList $berdctlArgs -WorkingDirectory (Join-Path (Get-BerdRepoRoot) "src-tauri") -Label "cargo build berdctl"
+Invoke-CheckedCommand -FilePath "cargo" -ArgumentList $berdctlArgs -WorkingDirectory (Join-Path (Get-MilanRepoRoot) "src-tauri") -Label "cargo build berdctl"
 $env:BERDCTL_BIN = Join-Path (Join-Path $env:CARGO_TARGET_DIR "debug") "berdctl.exe"
 if (-not (Test-Path $env:BERDCTL_BIN -PathType Leaf)) {
     throw "Expected berdctl.exe at $env:BERDCTL_BIN after cargo build."
 }
 Write-WindowsDevInfo "Using berdctl CLI: $env:BERDCTL_BIN"
 
-Invoke-CheckedCommand -FilePath "cargo" -ArgumentList @("build", "-p", "berd-monitor") -WorkingDirectory (Join-Path (Get-BerdRepoRoot) "src-tauri") -Label "cargo build berd-monitor"
+Invoke-CheckedCommand -FilePath "cargo" -ArgumentList @("build", "-p", "berd-monitor") -WorkingDirectory (Join-Path (Get-MilanRepoRoot) "src-tauri") -Label "cargo build berd-monitor"
 $env:BERD_MONITOR_BIN = Join-Path (Join-Path $env:CARGO_TARGET_DIR "debug") "berd-monitor.exe"
 if (-not (Test-Path $env:BERD_MONITOR_BIN -PathType Leaf)) {
     throw "Expected berd-monitor.exe at $env:BERD_MONITOR_BIN after cargo build."
@@ -147,7 +147,7 @@ $env:CARGO_TARGET_DIR = $tauriCargoTargetDir
 # resolved on macOS (tauri.macos.conf.json + commands/cli.rs), so building it
 # here would spend minutes producing an artifact the Windows app never reads.
 
-$distroDir = Join-Path (Get-BerdRepoRoot) "distro"
+$distroDir = Join-Path (Get-MilanRepoRoot) "distro"
 if ([string]::IsNullOrWhiteSpace($env:GOOSE_DISTRO_DIR) -and (Test-Path $distroDir -PathType Container)) {
     $env:GOOSE_DISTRO_DIR = $distroDir
     Write-WindowsDevInfo "Using distro dir: $env:GOOSE_DISTRO_DIR"
@@ -182,7 +182,7 @@ $devConfig = @{
 }
 if ($E2eMode) {
     $devConfig.identifier = $e2e.Identifier
-    $devConfig.productName = "Berd E2E ($($e2e.RunId))"
+    $devConfig.productName = "Milan E2E ($($e2e.RunId))"
 }
 $devConfigPath = if ($E2eMode) {
     $e2e.ConfigPath
@@ -199,7 +199,7 @@ Write-WindowsDevInfo "Using Tauri dev config: $devConfigPath"
 $env:VITE_AUTH_GATE = if ($env:VITE_BUILDERBOT -eq "1") { "1" } else { "0" }
 $tauriArguments = @(
     "exec", "tauri", "dev",
-    "--features", (Get-BerdAppFeatures),
+    "--features", (Get-MilanAppFeatures),
     "--config", "src-tauri/tauri.dev.conf.json",
     "--config", $devConfigPath
 )

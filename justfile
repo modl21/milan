@@ -14,7 +14,7 @@ default:
 bootstrap-windows mode="check":
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/windows/Bootstrap-Windows.ps1 -Mode "{{ mode }}"
 
-# Report native Windows readiness for first-milestone Berd verification.
+# Report native Windows readiness for first-milestone Milan verification.
 doctor-windows:
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/windows/Doctor-Windows.ps1
 
@@ -51,7 +51,7 @@ test-windows-dev:
 
 # ── Dev Environment ──────────────────────────────────────────
 
-# Sync and build the pinned managed local Goose checkout used for Berd development.
+# Sync and build the pinned managed local Goose checkout used for Milan development.
 [unix]
 goose-sync:
     GOOSE_DEV_MODE=required GOOSE_BUILD_PROFILE=debug ./scripts/ensure-local-goose.sh
@@ -86,7 +86,7 @@ setup: _setup-dev-deps
     just _install-lefthook
     GOOSE_DEV_MODE=required ./scripts/ensure-local-goose.sh
 
-# Build and install a stable user-local Berd Call development command.
+# Build and install a stable user-local Milan Call development command.
 [unix]
 install-berd-call-dev:
     just _tauri-cargo-unix build -p berd-call --bin berd-call
@@ -137,7 +137,7 @@ design-system-manifest-check:
 design-system-audit:
     pnpm design-system:audit
 
-# Check that app color usage follows the shadcn + Berd token contract.
+# Check that app color usage follows the shadcn + Milan token contract.
 design-system-tokens:
     pnpm design-system:tokens
 
@@ -186,7 +186,7 @@ _tauri-cargo-windows *ARGS:
     Assert-WindowsHost
     Update-SessionPathFromRegistry
     Assert-MsvcEnvironment
-    Set-Location (Join-Path (Get-BerdRepoRoot) "src-tauri")
+    Set-Location (Join-Path (Get-MilanRepoRoot) "src-tauri")
     $env:CARGO_TARGET_DIR = Get-TauriCargoTargetDir
     $env:TAURI_CONFIG = '{"bundle":{"externalBin":[],"resources":[]}}'
     cargo {{ ARGS }}
@@ -228,7 +228,7 @@ _tauri-check-unix:
 _tauri-check-windows:
     just tauri-check-windows
 
-# Run the Rust plugin and Berd Call tests plus app-crate suites for feature-gated
+# Run the Rust plugin and Milan Call tests plus app-crate suites for feature-gated
 # modules (telemetry consent, skill marketplace) with external sidecars
 # disabled. Gated lanes pass a name filter and their enabling Cargo feature —
 # e.g. `block-telemetry-enforced` swaps in the enforced-consent tests.
@@ -391,7 +391,7 @@ _bundle-unix:
     # Derive a git-based version so non-release bundles don't ship the 0.1.0
     # placeholder. Injected via a temp --config overlay to keep the tree clean.
     eval "$(./scripts/resolve-app-version.sh)"
-    echo "Building Berd ${BERD_APP_VERSION} (${BERD_APP_VERSION_RICH})"
+    echo "Building Milan ${BERD_APP_VERSION} (${BERD_APP_VERSION_RICH})"
     VERSION_CONFIG="$(mktemp -t berd-tauri-version.XXXXXX.json)"
     trap 'rm -f "$VERSION_CONFIG"' EXIT
     jq -n \
@@ -413,7 +413,7 @@ _bundle-unix:
       "${TAURI_BUILD_ARGS[@]}"
 
     if [[ "$(uname -s)" = "Darwin" ]]; then
-      APP_PATH="$TAURI_CARGO_TARGET_DIR/release/bundle/macos/Berd.app"
+      APP_PATH="$TAURI_CARGO_TARGET_DIR/release/bundle/macos/Milan.app"
       # Local Tauri builds are ad-hoc signed before resources are sealed. Re-sign
       # after app bundling so the local DMG contains a verifiable app bundle.
       codesign --force --deep --sign - "$APP_PATH"
@@ -471,7 +471,7 @@ _bundle-debug-unix:
     # disabled, and fold in the git-derived version so the bundle doesn't ship
     # the 0.1.0 placeholder.
     eval "$(./scripts/resolve-app-version.sh)"
-    echo "Building Berd ${BERD_APP_VERSION} (${BERD_APP_VERSION_RICH})"
+    echo "Building Milan ${BERD_APP_VERSION} (${BERD_APP_VERSION_RICH})"
     DEBUG_CONFIG="$(mktemp -t berd-tauri-debug.XXXXXX.json)"
     trap 'rm -f "$DEBUG_CONFIG"' EXIT
     jq \
@@ -520,7 +520,7 @@ dev:
 
     VITE_PORT="$(python3 -c "import hashlib,os; h=int(hashlib.sha256(os.getcwd().encode()).hexdigest(),16); print(10000 + h % 55000)")"
     export VITE_PORT
-    # ACP bridges install at runtime onto the Berd-managed Node runtime, the
+    # ACP bridges install at runtime onto the Milan-managed Node runtime, the
     # same path dev and release share; set BERD_ACP_TOOLS_DIR by hand to point
     # goosed at a locally built bridge dir instead.
     export VITE_DESIGN_SYSTEM_EXPLORER=1
@@ -576,9 +576,9 @@ dev:
     DEV_APP_ICON="$ICON_DIR/icon-${DEV_ICON_SLUG}-${DEV_ICON_CACHE_KEY}.icns"
     if node scripts/generate-dev-icon.mjs src-tauri/icons/icon.icns "$DEV_ICON_PNG" "$DEV_ICON_LABEL" && \
        node scripts/generate-dev-icon.mjs src-tauri/icons/icon.icns "$DEV_APP_ICON" "$DEV_ICON_LABEL"; then
-        export BERD_DEV_APP_NAME="Berd (${DEV_ICON_LABEL})"
+        export BERD_DEV_APP_NAME="Milan (${DEV_ICON_LABEL})"
         export BERD_DEV_APP_ICON="$DEV_ICON_PNG"
-        DEV_ICON_CONFIG="$(node -e 'const [label, icns, png] = process.argv.slice(1); process.stdout.write(JSON.stringify({ productName: `Berd (${label})`, bundle: { icon: [icns, png] } }));' "$DEV_ICON_LABEL" "$DEV_APP_ICON" "$DEV_ICON_PNG")"
+        DEV_ICON_CONFIG="$(node -e 'const [label, icns, png] = process.argv.slice(1); process.stdout.write(JSON.stringify({ productName: `Milan (${label})`, bundle: { icon: [icns, png] } }));' "$DEV_ICON_LABEL" "$DEV_APP_ICON" "$DEV_ICON_PNG")"
         echo "Using badged dev icon: ${DEV_ICON_PNG} (${DEV_ICON_LABEL})"
         EXTRA_CONFIG_ARGS+=(--config "$DEV_ICON_CONFIG")
     fi

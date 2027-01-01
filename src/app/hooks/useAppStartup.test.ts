@@ -27,8 +27,8 @@ describe("filterStartupProvidersForRuntimeConfig", () => {
     expect(
       filterStartupProvidersForRuntimeConfig(
         providers,
-        new Set(["anthropic"]),
-        [{ id: "anthropic" }],
+        new Set(["custom_venice"]),
+        [{ id: "custom_venice" }],
       ),
     ).toEqual(providers);
   });

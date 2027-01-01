@@ -6,7 +6,7 @@ set -euo pipefail
 usage() {
   cat >&2 <<'USAGE'
 Usage: scripts/release/package-signed-updater-linux.sh \
-  --appimage <Berd_..._.AppImage> \
+  --appimage <Milan_..._.AppImage> \
   --version <semver> \
   --output-dir <directory>
 

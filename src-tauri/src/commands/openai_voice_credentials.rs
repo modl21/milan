@@ -1,4 +1,4 @@
-//! Berd-owned credentials for OpenAI voice services.
+//! Milan-owned credentials for OpenAI voice services.
 
 use sha2::{Digest, Sha256};
 
@@ -64,7 +64,7 @@ fn account_for_url(kind: VoiceEndpointKind, url: &str) -> String {
 
 fn entry(account: &str) -> Result<keyring::Entry, String> {
     keyring::Entry::new(KEYCHAIN_SERVICE, account)
-        .map_err(|error| format!("Could not access Berd's OpenAI voice credentials: {error}"))
+        .map_err(|error| format!("Could not access Milan's OpenAI voice credentials: {error}"))
 }
 
 fn read_account(account: &str) -> Result<Option<String>, String> {
@@ -73,7 +73,7 @@ fn read_account(account: &str) -> Result<Option<String>, String> {
         Ok(value) => Ok(Some(value)),
         Err(keyring::Error::NoEntry) => Ok(None),
         Err(error) => Err(format!(
-            "Could not read Berd's OpenAI voice credential: {error}"
+            "Could not read Milan's OpenAI voice credential: {error}"
         )),
     }
 }
@@ -83,7 +83,7 @@ fn clear_account(account: &str) -> Result<(), String> {
     match entry.delete_credential() {
         Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
         Err(error) => Err(format!(
-            "Could not remove Berd's OpenAI voice credential: {error}"
+            "Could not remove Milan's OpenAI voice credential: {error}"
         )),
     }
 }
@@ -112,7 +112,7 @@ fn is_present_account(account: &str) -> Result<bool, String> {
         {
             Ok(items) => Ok(!items.is_empty()),
             Err(error) if error.code() == -25300 => Ok(false),
-            Err(error) => Err(format!("Could not check Berd's voice credential: {error}")),
+            Err(error) => Err(format!("Could not check Milan's voice credential: {error}")),
         }
     }
     #[cfg(not(target_os = "macos"))]
@@ -125,7 +125,7 @@ pub(crate) fn store(credential: OpenAiVoiceCredential, api_key: &str) -> Result<
     let entry = entry(&account(credential)?)?;
     entry
         .set_password(api_key)
-        .map_err(|error| format!("Could not save Berd's OpenAI voice credential: {error}"))
+        .map_err(|error| format!("Could not save Milan's OpenAI voice credential: {error}"))
 }
 
 pub(crate) fn clear(credential: OpenAiVoiceCredential) -> Result<(), String> {

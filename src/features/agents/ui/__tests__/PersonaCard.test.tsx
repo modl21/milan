@@ -20,7 +20,7 @@ vi.mock("@/shared/hooks/useAvatarSrc", () => ({
 function makePersona(overrides: Partial<Persona> = {}): Persona {
   return {
     id: "p1",
-    displayName: "Berd Default",
+    displayName: "Milan Default",
     systemPrompt: "You are a helpful assistant that writes code.",
     isBuiltin: false,
     writable: true,
@@ -53,10 +53,9 @@ describe("PersonaCard", () => {
       <PersonaCard persona={makePersona({ avatar: "user-avatar:one" })} />,
     );
 
-    expect(screen.queryByRole("img", { name: "Berd Default" })).toHaveAttribute(
-      "src",
-      "asset://still.png",
-    );
+    expect(
+      screen.queryByRole("img", { name: "Milan Default" }),
+    ).toHaveAttribute("src", "asset://still.png");
     const video = container.querySelector("video");
     const still = container.querySelector('img[src="asset://still.png"]');
     expect(video).toHaveAttribute("src", "asset://animated.mp4");
@@ -206,7 +205,7 @@ describe("PersonaCard", () => {
     render(<PersonaCard persona={persona} onSelect={onSelect} />);
 
     const viewButton = screen.getByRole("button", {
-      name: /^view Berd default$/i,
+      name: /^view Milan default$/i,
     });
     expect(viewButton).toHaveClass("bg-surface-agent-tile-action-bg");
     expect(viewButton.parentElement).toHaveClass(
@@ -226,7 +225,7 @@ describe("PersonaCard", () => {
     render(<PersonaCard persona={persona} onStartChat={onStartChat} />);
 
     await user.click(
-      screen.getByRole("button", { name: /^chat with Berd default$/i }),
+      screen.getByRole("button", { name: /^chat with Milan default$/i }),
     );
     expect(onStartChat).toHaveBeenCalledWith(persona);
   });

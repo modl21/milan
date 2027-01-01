@@ -73,9 +73,9 @@ jobs:
         run: |
           set -euo pipefail
           scripts/release/build-macos.sh
-          codesign --force --deep --sign - release/macos/Berd.app
-          codesign --verify --deep --strict --verbose=2 release/macos/Berd.app
-          scripts/package-macos-dmg.sh release/macos/Berd.app release/macos/Berd-unsigned.dmg
+          codesign --force --deep --sign - release/macos/Milan.app
+          codesign --verify --deep --strict --verbose=2 release/macos/Milan.app
+          scripts/package-macos-dmg.sh release/macos/Milan.app release/macos/Milan-unsigned.dmg
 
       - name: Validate unsigned Windows packaging scripts
         if: runner.os == 'Windows'
@@ -97,7 +97,7 @@ jobs:
         with:
           name: berd-unsigned-${{ runner.os }}
           path: |
-            release/macos/Berd-unsigned.dmg
-            release/windows/Berd-unsigned-setup.exe
+            release/macos/Milan-unsigned.dmg
+            release/windows/Milan-unsigned-setup.exe
           if-no-files-found: error
           retention-days: 7

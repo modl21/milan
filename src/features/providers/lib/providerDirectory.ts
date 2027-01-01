@@ -1,12 +1,7 @@
 import type { ProviderTemplate } from "@/features/providers/ui/CustomProviderForm";
 import type { ProviderCatalogEntry } from "@/shared/types/providers";
 
-export const PROMOTED_PROVIDER_IDS = [
-  "anthropic",
-  "google",
-  "openai",
-  "openrouter",
-] as const;
+export const PROMOTED_PROVIDER_IDS = ["venice"] as const;
 
 const DISPLAY_NAME_OVERRIDES: Readonly<Record<string, string>> = {
   google: "Gemini",

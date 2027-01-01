@@ -220,7 +220,7 @@ describe("usePinToHomeWidget", () => {
     expect(toast.success).not.toHaveBeenCalled();
   });
 
-  it("treats a migrated Berd app skill as the existing legacy skill pin", () => {
+  it("treats a migrated Milan app skill as the existing legacy skill pin", () => {
     useHomeWidgetStore.setState({
       instances: [
         {

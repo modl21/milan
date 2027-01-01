@@ -6,7 +6,7 @@ edition = "2021"
 # CC-BY-4.0 and carries its attribution notice in every benchmark report.
 license = "Apache-2.0 AND CC-BY-4.0"
 repository = "https://github.com/block/berd"
-description = "Reusable voice-call runtime and CLI for Berd"
+description = "Reusable voice-call runtime and CLI for Milan"
 
 [[bin]]
 name = "berd-call"

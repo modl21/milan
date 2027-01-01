@@ -1,11 +1,11 @@
 # The normal GitHub UI does not offer a blank issue: a well-formed issue is the
-# supported way to participate in Berd, so the forms ask for what we need to act
+# supported way to participate in Milan, so the forms ask for what we need to act
 # on it. API-created issues remain subject to the same policy. See CONTRIBUTING.md.
 blank_issues_enabled: false
 contact_links:
-  - name: Questions about using Berd
+  - name: Questions about using Milan
     url: https://github.com/block/berd/blob/main/README.md
-    about: The README covers setup, building, and how Berd is put together. The issue tracker is not a support channel.
+    about: The README covers setup, building, and how Milan is put together. The issue tracker is not a support channel.
   - name: Security vulnerabilities
     url: https://github.com/block/berd/blob/main/SECURITY.md
     about: Please report privately — never as a public issue.

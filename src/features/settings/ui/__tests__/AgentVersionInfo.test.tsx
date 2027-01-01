@@ -150,13 +150,13 @@ describe("AgentVersionInfo", () => {
   });
 
   it("labels bundled readouts and renders no update marker for them", () => {
-    // The crate stamps a binary resolved from Berd's bundled ACP tools dir as
+    // The crate stamps a binary resolved from Milan's bundled ACP tools dir as
     // installSource "bundled", suppresses `updateAvailable`, and derives no
-    // update command — the bundled copy updates with Berd itself, so no nag
+    // update command — the bundled copy updates with Milan itself, so no nag
     // renders even when a newer npm release exists.
     renderInfo(
       check({
-        path: "/Applications/Berd.app/Contents/Resources/acp/bin/codex-acp",
+        path: "/Applications/Milan.app/Contents/Resources/acp/bin/codex-acp",
         installSource: "bundled",
         installedVersion: "0.142.5",
         latestVersion: "0.143.0",

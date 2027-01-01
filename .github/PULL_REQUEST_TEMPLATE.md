@@ -1,5 +1,5 @@
 <!--
-  Berd does not accept pull requests from outside authorized repository
+  Milan does not accept pull requests from outside authorized repository
   collaborators, and outside PRs are closed automatically. If that's you: please don't
   spend time on a patch. Open an issue instead — https://github.com/block/berd/blob/main/CONTRIBUTING.md
 -->

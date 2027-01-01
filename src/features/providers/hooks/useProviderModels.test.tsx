@@ -59,18 +59,18 @@ describe("useProviderModels", () => {
   it("does not refresh unconfigured first-class providers from the picker", () => {
     useProviderCatalogStore.getState().mergeEntries([
       {
-        ...modelProvider("github_copilot"),
-        nativeConnectQuery: "GitHub Copilot",
+        ...modelProvider("custom_venice"),
+        nativeConnectQuery: "Venice.ai",
       },
     ]);
 
     const { result } = renderHook(() => useProviderModels());
 
     expect(result.current.configuredModelProviderIds).toContain(
-      "github_copilot",
+      "custom_venice",
     );
     expect(result.current.modelCacheRefreshProviderIds).not.toContain(
-      "github_copilot",
+      "custom_venice",
     );
   });
 
@@ -120,9 +120,10 @@ describe("useProviderModels", () => {
     const { result } = renderHook(() => useProviderModels());
 
     expect(result.current.configuredModelProviderIds).toEqual([
-      "databricks_v2",
+      "custom_venice",
     ]);
     expect(result.current.modelCacheRefreshProviderIds).toEqual([
+      "custom_venice",
       "claude-acp",
       "codex-acp",
       "copilot-acp",
@@ -144,10 +145,10 @@ describe("useProviderModels", () => {
     });
 
     expect(result.current.configuredModelProviderIds).toEqual([
-      "databricks_v2",
-      "anthropic",
+      "custom_venice",
     ]);
     expect(result.current.modelCacheRefreshProviderIds).toEqual([
+      "custom_venice",
       "claude-acp",
       "codex-acp",
       "copilot-acp",
@@ -167,18 +168,33 @@ describe("useProviderModels", () => {
     });
 
     expect(result.current.configuredModelProviderIds).toEqual([
-      "databricks_v2",
-      "anthropic",
+      "custom_venice",
+    ]);
+    expect(result.current.modelCacheRefreshProviderIds).not.toContain(
       "custom-openrouter",
+    );
+
+    act(() => {
+      useProviderCatalogStore.getState().mergeEntries([
+        {
+          ...modelProvider("custom_venice"),
+          displayName: "Venice.ai",
+          customProvider: true,
+        },
+      ]);
+    });
+
+    expect(result.current.configuredModelProviderIds).toEqual([
+      "custom_venice",
     ]);
     expect(result.current.modelCacheRefreshProviderIds).toContain(
-      "custom-openrouter",
+      "custom_venice",
     );
   });
 
   it("keeps provider-local recommendations out of the Goose curated shortlist", () => {
     useProviderCatalogStore.getState().mergeEntries([
-      modelProvider("anthropic", [
+      modelProvider("custom_venice", [
         {
           key: "ANTHROPIC_API_KEY",
           label: "API Key",
@@ -206,15 +222,15 @@ describe("useProviderModels", () => {
           },
         ],
         [
-          "anthropic",
+          "custom_venice",
           {
-            providerId: "anthropic",
+            providerId: "custom_venice",
             fetchedAt: Date.now(),
             models: [
               {
                 id: "claude-opus-5",
                 name: "Claude Opus 5",
-                providerId: "anthropic",
+                providerId: "custom_venice",
                 recommended: true,
                 featured: true,
               },
@@ -228,17 +244,12 @@ describe("useProviderModels", () => {
 
     expect(result.current.getModelsForAgent("goose")).toEqual([
       expect.objectContaining({
-        id: "goose-gpt-5-6-sol",
-        recommended: true,
-        featured: true,
-      }),
-      expect.objectContaining({
         id: "claude-opus-5",
         recommended: false,
         featured: false,
       }),
     ]);
-    expect(result.current.getModelsForProvider("anthropic")).toEqual([
+    expect(result.current.getModelsForProvider("custom_venice")).toEqual([
       expect.objectContaining({
         id: "claude-opus-5",
         recommended: true,
@@ -255,7 +266,7 @@ describe("useProviderModels", () => {
         modelProviders: [
           ...DEFAULT_RUNTIME_CONFIG.goose.modelProviders,
           {
-            id: "openai",
+            id: "custom_venice",
             displayName: "OpenAI",
             modelInventoryMode: "refreshable" as const,
             models: [
@@ -279,26 +290,28 @@ describe("useProviderModels", () => {
         config: runtimeConfig,
       },
     });
-    useProviderCatalogStore.getState().mergeEntries([modelProvider("openai")]);
+    useProviderCatalogStore
+      .getState()
+      .mergeEntries([modelProvider("custom_venice")]);
     useProviderModelCacheStore.setState({
       providers: new Map([
         [
-          "openai",
+          "custom_venice",
           {
-            providerId: "openai",
+            providerId: "custom_venice",
             fetchedAt: Date.now(),
             models: [
               {
                 id: "gpt-curated",
                 name: "GPT Curated",
-                providerId: "openai",
+                providerId: "custom_venice",
                 recommended: true,
                 featured: true,
               },
               {
                 id: "gpt-discovered",
                 name: "GPT Discovered",
-                providerId: "openai",
+                providerId: "custom_venice",
                 recommended: true,
                 featured: true,
               },

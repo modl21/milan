@@ -602,9 +602,9 @@ function buildStreamdownComponents(
 /**
  * `rehype-harden` treats only `/`, `./`, and `../` as relative URLs. Bare
  * filesystem paths such as `wiki/report.md` are therefore replaced with a
- * `[blocked]` indicator before Berd's artifact click handler can resolve them
- * against the session working directory. It also blocks Berd's custom deep-link
- * scheme. Prefix only bare path-like destinations and parseable Berd session
+ * `[blocked]` indicator before Milan's artifact click handler can resolve them
+ * against the session working directory. It also blocks Milan's custom deep-link
+ * scheme. Prefix only bare path-like destinations and parseable Milan session
  * links for the sanitizer, then remove the prefixes afterwards so the renderer
  * and click-routing policy receive the original href. Other custom schemes and
  * malformed `berd:` links remain blocked.

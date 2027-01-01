@@ -1,5 +1,5 @@
 /**
- * Native OTLP log-record exporter for Berd telemetry.
+ * Native OTLP log-record exporter for Milan telemetry.
  *
  * Replaces the former `@squareup/cdp` dispatch + `globalThis.fetch` monkeypatch.
  * Serializes OTel `ReadableLogRecord`s to OTLP/HTTP JSON and POSTs them through

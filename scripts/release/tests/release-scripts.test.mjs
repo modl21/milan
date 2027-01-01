@@ -219,7 +219,7 @@ describe("Docker Linux build environment", () => {
     );
     await writeFile(
       join(bin, "docker"),
-      `#!/bin/sh\nprintf '%s\\n' "${dollar}@" >> "${dollar}DOCKER_CAPTURE"\ncalls=$(cat "${dollar}DOCKER_CALLS" 2>/dev/null || true)\ncalls="${dollar}calls x"\nprintf '%s' "${dollar}calls" > "${dollar}DOCKER_CALLS"\nif [ "${dollar}calls" = ' x x' ]; then mkdir -p .docker-cache/tauri-target/release/bundle; touch .docker-cache/tauri-target/release/bundle/Berd.deb; fi\n`,
+      `#!/bin/sh\nprintf '%s\\n' "${dollar}@" >> "${dollar}DOCKER_CAPTURE"\ncalls=$(cat "${dollar}DOCKER_CALLS" 2>/dev/null || true)\ncalls="${dollar}calls x"\nprintf '%s' "${dollar}calls" > "${dollar}DOCKER_CALLS"\nif [ "${dollar}calls" = ' x x' ]; then mkdir -p .docker-cache/tauri-target/release/bundle; touch .docker-cache/tauri-target/release/bundle/Milan.deb; fi\n`,
     );
     await Promise.all([
       chmod(join(bin, "npm"), 0o755),
@@ -696,16 +696,16 @@ describe("generate-latest-json", () => {
     await writeFile(linuxSignature, "linux-signature\n");
     const result = run("scripts/release/generate-latest-json.sh", [
       "1.2.3",
-      "Berd v1.2.3",
+      "Milan v1.2.3",
       "darwin-aarch64",
       macSignature,
-      "https://updates.example.test/Berd_1.2.3_darwin-aarch64.app.tar.gz",
+      "https://updates.example.test/Milan_1.2.3_darwin-aarch64.app.tar.gz",
       "windows-x86_64",
       windowsSignature,
-      "https://updates.example.test/Berd_1.2.3_windows-x86_64-setup.nsis.zip",
+      "https://updates.example.test/Milan_1.2.3_windows-x86_64-setup.nsis.zip",
       "linux-x86_64",
       linuxSignature,
-      "https://updates.example.test/Berd_1.2.3_linux-x86_64.AppImage.tar.gz",
+      "https://updates.example.test/Milan_1.2.3_linux-x86_64.AppImage.tar.gz",
     ]);
     expect(result.status, result.stderr).toBe(0);
     expect(JSON.parse(result.stdout)).toMatchObject({
@@ -728,13 +728,13 @@ describe("generate-latest-json", () => {
       "scripts/release/generate-latest-json.sh",
       [
         "1.2.3",
-        "Berd v1.2.3",
+        "Milan v1.2.3",
         "darwin-aarch64",
         macSignature,
-        "https://updates.example.test/Berd_1.2.3_darwin-aarch64.app.tar.gz",
+        "https://updates.example.test/Milan_1.2.3_darwin-aarch64.app.tar.gz",
         "windows-x86_64",
         windowsSignature,
-        "https://updates.example.test/Berd_1.2.3_windows-x86_64-setup.nsis.zip",
+        "https://updates.example.test/Milan_1.2.3_windows-x86_64-setup.nsis.zip",
       ],
       {
         BERD_RELEASE_CHANNEL_ID: "main",
@@ -781,7 +781,7 @@ describe("generate-latest-json", () => {
     const dir = await tempDir();
     const signature = join(dir, "archive.sig");
     await writeFile(signature, "signed-value\n");
-    const archive = "Berd_1.2.3_darwin-aarch64.app.tar.gz";
+    const archive = "Milan_1.2.3_darwin-aarch64.app.tar.gz";
     const invalidUrls = [
       `https://user@example.test/${archive}`,
       `https://example.test/${archive}?download=1`,
@@ -793,7 +793,7 @@ describe("generate-latest-json", () => {
     for (const url of invalidUrls) {
       const result = run("scripts/release/generate-latest-json.sh", [
         "1.2.3",
-        "Berd v1.2.3",
+        "Milan v1.2.3",
         "darwin-aarch64",
         signature,
         url,
@@ -809,10 +809,10 @@ describe("generate-latest-json", () => {
     await writeFile(signature, "signed-value\n");
     const args = [
       "1.2.3",
-      "Berd v1.2.3",
+      "Milan v1.2.3",
       "darwin-aarch64",
       signature,
-      "https://updates.example.test/Berd_1.2.3_darwin-aarch64.app.tar.gz",
+      "https://updates.example.test/Milan_1.2.3_darwin-aarch64.app.tar.gz",
     ];
     const result = run("scripts/release/generate-latest-json.sh", [
       ...args,
@@ -929,7 +929,7 @@ describe("desktop release workflow platform gate", () => {
     expect(attestationSteps).toHaveLength(3);
     const expressionStart = "$" + "{{";
     const expectedSubjectPath =
-      `${expressionStart} runner.temp }}/release-assets/Berd_` +
+      `${expressionStart} runner.temp }}/release-assets/Milan_` +
       `${expressionStart} env.VERSION }}_${expressionStart} env.PLATFORM }}.provenance.json`;
     expect(attestationSteps.map((step) => step.with["subject-path"])).toEqual(
       Array(3).fill(expectedSubjectPath),
@@ -998,7 +998,7 @@ describe("desktop release workflow platform gate", () => {
     expect(unixProvenance.status, unixProvenance.stderr).toBe(0);
     const provenance = JSON.parse(
       await readFile(
-        join(provenanceDir, "Berd_1.2.3_linux-x86_64.provenance.json"),
+        join(provenanceDir, "Milan_1.2.3_linux-x86_64.provenance.json"),
         "utf8",
       ),
     );
@@ -1049,10 +1049,10 @@ describe("desktop release workflow platform gate", () => {
     expect(workflow).toContain("node-version: 24.10.0");
     expect(workflow).toContain("corepack prepare pnpm@10.33.0 --activate");
     expect(workflow).toContain(
-      "codesign --force --deep --sign - release/macos/Berd.app",
+      "codesign --force --deep --sign - release/macos/Milan.app",
     );
     expect(workflow).toContain(
-      "codesign --verify --deep --strict --verbose=2 release/macos/Berd.app",
+      "codesign --verify --deep --strict --verbose=2 release/macos/Milan.app",
     );
     expect(workflow).toContain("just bundle-windows nsis");
     expect(workflow).not.toContain("just setup-windows");
@@ -1131,10 +1131,10 @@ printf 'fake-signature\r\n' > "$payload.sig"
 });
 
 describe("package-signed-updater", () => {
-  it("keeps Berd.app at the archive root without AppleDouble entries", async () => {
+  it("keeps Milan.app at the archive root without AppleDouble entries", async () => {
     const dir = await tempDir();
-    const app = join(dir, "Berd.app");
-    const zip = join(dir, "Berd.app.zip");
+    const app = join(dir, "Milan.app");
+    const zip = join(dir, "Milan.app.zip");
     const output = join(dir, "output");
     const fakeBin = join(dir, "bin");
     await mkdir(join(app, "Contents"), { recursive: true });
@@ -1181,12 +1181,12 @@ set -euo pipefail
       },
     );
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
-    const archive = join(output, "Berd_1.2.3_darwin-aarch64.app.tar.gz");
+    const archive = join(output, "Milan_1.2.3_darwin-aarch64.app.tar.gz");
     const listing = run("tar", ["-tzf", archive]);
     expect(listing.status, listing.stderr).toBe(0);
-    expect(listing.stdout.split("\n")[0]).toBe("Berd.app/");
+    expect(listing.stdout.split("\n")[0]).toBe("Milan.app/");
     // macOS tar hides AppleDouble entries when listing, but Tauri's Rust
-    // extractor sees them and cannot unpack the root-level ._Berd.app.
+    // extractor sees them and cannot unpack the root-level ._Milan.app.
     const tar = gunzipSync(await readFile(archive));
     const entries = [];
     for (let offset = 0; offset + 512 <= tar.length; ) {
@@ -1207,7 +1207,7 @@ set -euo pipefail
     ).toEqual([]);
     expect(await readFile(`${archive}.sig`, "utf8")).toBe("fake-signature");
     expect(await readFile(`${archive}.sha256`, "utf8")).toContain(
-      "Berd_1.2.3_darwin-aarch64.app.tar.gz",
+      "Milan_1.2.3_darwin-aarch64.app.tar.gz",
     );
   });
   it("packages the Linux AppImage as a signed single-entry updater archive", async () => {
@@ -1249,15 +1249,15 @@ set -euo pipefail
       },
     );
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
-    const archive = join(output, "Berd_1.2.3_linux-x86_64.AppImage.tar.gz");
+    const archive = join(output, "Milan_1.2.3_linux-x86_64.AppImage.tar.gz");
     expect(run("tar", ["-tzf", archive]).stdout.trim()).toBe(
-      "Berd_1.2.3_linux-x86_64.AppImage",
+      "Milan_1.2.3_linux-x86_64.AppImage",
     );
     expect(await readFile(`${archive}.sig`, "utf8")).toContain(
       "signature from minisign secret key",
     );
     expect(await readFile(`${archive}.sha256`, "utf8")).toContain(
-      "Berd_1.2.3_linux-x86_64.AppImage.tar.gz",
+      "Milan_1.2.3_linux-x86_64.AppImage.tar.gz",
     );
   });
 
@@ -1282,8 +1282,8 @@ set -euo pipefail
 describe("package-berd-call", () => {
   async function signedApp({ call = true } = {}) {
     const dir = await tempDir();
-    const macos = join(dir, "Berd.app", "Contents", "MacOS");
-    const zip = join(dir, "Berd.app.zip");
+    const macos = join(dir, "Milan.app", "Contents", "MacOS");
+    const zip = join(dir, "Milan.app.zip");
     await mkdir(macos, { recursive: true });
     await writeFile(join(macos, "berd"), "app");
     if (call) await writeFile(join(macos, "berd-call"), "signed call");
@@ -1291,7 +1291,7 @@ describe("package-berd-call", () => {
       "-c",
       "-k",
       "--keepParent",
-      join(dir, "Berd.app"),
+      join(dir, "Milan.app"),
       zip,
     ]);
     expect(zipped.status, zipped.stderr).toBe(0);
@@ -1497,30 +1497,30 @@ describe("write-provenance", () => {
     [
       "darwin-aarch64",
       [
-        "Berd_1.2.3_darwin-aarch64.app.zip",
-        "Berd_1.2.3_darwin-aarch64.dmg",
-        "Berd_1.2.3_darwin-aarch64.app.tar.gz",
-        "Berd_1.2.3_darwin-aarch64.app.tar.gz.sig",
-        "Berd_1.2.3_darwin-aarch64.app.tar.gz.sha256",
+        "Milan_1.2.3_darwin-aarch64.app.zip",
+        "Milan_1.2.3_darwin-aarch64.dmg",
+        "Milan_1.2.3_darwin-aarch64.app.tar.gz",
+        "Milan_1.2.3_darwin-aarch64.app.tar.gz.sig",
+        "Milan_1.2.3_darwin-aarch64.app.tar.gz.sha256",
       ],
     ],
     [
       "windows-x86_64",
       [
-        "Berd_1.2.3_windows-x86_64-setup.exe",
-        "Berd_1.2.3_windows-x86_64-setup.nsis.zip",
-        "Berd_1.2.3_windows-x86_64-setup.nsis.zip.sig",
-        "Berd_1.2.3_windows-x86_64-setup.nsis.zip.sha256",
+        "Milan_1.2.3_windows-x86_64-setup.exe",
+        "Milan_1.2.3_windows-x86_64-setup.nsis.zip",
+        "Milan_1.2.3_windows-x86_64-setup.nsis.zip.sig",
+        "Milan_1.2.3_windows-x86_64-setup.nsis.zip.sha256",
       ],
     ],
     [
       "linux-x86_64",
       [
-        "Berd_1.2.3_linux-x86_64.AppImage",
-        "Berd_1.2.3_linux-x86_64.deb",
-        "Berd_1.2.3_linux-x86_64.AppImage.tar.gz",
-        "Berd_1.2.3_linux-x86_64.AppImage.tar.gz.sig",
-        "Berd_1.2.3_linux-x86_64.AppImage.tar.gz.sha256",
+        "Milan_1.2.3_linux-x86_64.AppImage",
+        "Milan_1.2.3_linux-x86_64.deb",
+        "Milan_1.2.3_linux-x86_64.AppImage.tar.gz",
+        "Milan_1.2.3_linux-x86_64.AppImage.tar.gz.sig",
+        "Milan_1.2.3_linux-x86_64.AppImage.tar.gz.sha256",
       ],
     ],
   ])("writes the complete %s receipt with computed digests", async (platform, names) => {
@@ -1536,7 +1536,7 @@ describe("write-provenance", () => {
     );
     expect(result.status, result.stderr).toBe(0);
     const provenance = JSON.parse(
-      await readFile(join(dir, `Berd_1.2.3_${platform}.provenance.json`)),
+      await readFile(join(dir, `Milan_1.2.3_${platform}.provenance.json`)),
     );
     expect(provenance).toMatchObject({
       schemaVersion: 1,
@@ -1593,7 +1593,7 @@ describe("ensure-versioned-release", () => {
     releaseJson ??= JSON.stringify({
       tagName: "v1.2.3",
       isDraft: false,
-      name: "Berd v1.2.3",
+      name: "Milan v1.2.3",
       body: expectedBody,
     });
     await writeFile(
@@ -1697,7 +1697,7 @@ fi
       releaseJson: JSON.stringify({
         tagName: "v1.2.3",
         isDraft: false,
-        name: "Berd v1.2.3",
+        name: "Milan v1.2.3",
         body: "stale notes",
       }),
     });
@@ -1710,29 +1710,29 @@ fi
 describe("reconcile-staged-assets", () => {
   const platformAssets = {
     macos_ready: [
-      "Berd_1.2.3_darwin-aarch64.app.zip",
-      "Berd_1.2.3_darwin-aarch64.dmg",
+      "Milan_1.2.3_darwin-aarch64.app.zip",
+      "Milan_1.2.3_darwin-aarch64.dmg",
       "berd-call_1.2.3_darwin-aarch64.tar.gz",
       "berd-call_1.2.3_darwin-aarch64.tar.gz.sha256",
-      "Berd_1.2.3_darwin-aarch64.app.tar.gz",
-      "Berd_1.2.3_darwin-aarch64.app.tar.gz.sig",
-      "Berd_1.2.3_darwin-aarch64.app.tar.gz.sha256",
-      "Berd_1.2.3_darwin-aarch64.provenance.json",
+      "Milan_1.2.3_darwin-aarch64.app.tar.gz",
+      "Milan_1.2.3_darwin-aarch64.app.tar.gz.sig",
+      "Milan_1.2.3_darwin-aarch64.app.tar.gz.sha256",
+      "Milan_1.2.3_darwin-aarch64.provenance.json",
     ],
     windows_ready: [
-      "Berd_1.2.3_windows-x86_64-setup.exe",
-      "Berd_1.2.3_windows-x86_64-setup.nsis.zip",
-      "Berd_1.2.3_windows-x86_64-setup.nsis.zip.sig",
-      "Berd_1.2.3_windows-x86_64-setup.nsis.zip.sha256",
-      "Berd_1.2.3_windows-x86_64.provenance.json",
+      "Milan_1.2.3_windows-x86_64-setup.exe",
+      "Milan_1.2.3_windows-x86_64-setup.nsis.zip",
+      "Milan_1.2.3_windows-x86_64-setup.nsis.zip.sig",
+      "Milan_1.2.3_windows-x86_64-setup.nsis.zip.sha256",
+      "Milan_1.2.3_windows-x86_64.provenance.json",
     ],
     linux_ready: [
-      "Berd_1.2.3_linux-x86_64.AppImage",
-      "Berd_1.2.3_linux-x86_64.deb",
-      "Berd_1.2.3_linux-x86_64.AppImage.tar.gz",
-      "Berd_1.2.3_linux-x86_64.AppImage.tar.gz.sig",
-      "Berd_1.2.3_linux-x86_64.AppImage.tar.gz.sha256",
-      "Berd_1.2.3_linux-x86_64.provenance.json",
+      "Milan_1.2.3_linux-x86_64.AppImage",
+      "Milan_1.2.3_linux-x86_64.deb",
+      "Milan_1.2.3_linux-x86_64.AppImage.tar.gz",
+      "Milan_1.2.3_linux-x86_64.AppImage.tar.gz.sig",
+      "Milan_1.2.3_linux-x86_64.AppImage.tar.gz.sha256",
+      "Milan_1.2.3_linux-x86_64.provenance.json",
     ],
   };
 
@@ -1962,14 +1962,14 @@ describe("verify-versioned-release", () => {
     const bin = join(dir, "bin");
     await mkdir(bin);
     const names = [
-      "Berd_1.2.3_darwin-aarch64.app.zip",
-      "Berd_1.2.3_darwin-aarch64.dmg",
+      "Milan_1.2.3_darwin-aarch64.app.zip",
+      "Milan_1.2.3_darwin-aarch64.dmg",
       "berd-call_1.2.3_darwin-aarch64.tar.gz",
       "berd-call_1.2.3_darwin-aarch64.tar.gz.sha256",
-      "Berd_1.2.3_darwin-aarch64.app.tar.gz",
-      "Berd_1.2.3_darwin-aarch64.app.tar.gz.sig",
-      "Berd_1.2.3_darwin-aarch64.app.tar.gz.sha256",
-      "Berd_1.2.3_darwin-aarch64.provenance.json",
+      "Milan_1.2.3_darwin-aarch64.app.tar.gz",
+      "Milan_1.2.3_darwin-aarch64.app.tar.gz.sig",
+      "Milan_1.2.3_darwin-aarch64.app.tar.gz.sha256",
+      "Milan_1.2.3_darwin-aarch64.provenance.json",
     ].filter((name) => name !== missing);
     const artifactContents = Object.fromEntries(
       names
@@ -1991,7 +1991,7 @@ describe("verify-versioned-release", () => {
     const artifactContentsBase64 = Buffer.from(
       JSON.stringify({
         ...artifactContents,
-        "Berd_1.2.3_darwin-aarch64.provenance.json": provenance,
+        "Milan_1.2.3_darwin-aarch64.provenance.json": provenance,
       }),
     ).toString("base64");
     const release = join(dir, "release.json");
@@ -2077,7 +2077,7 @@ fi
 
   it("rejects an incomplete staged asset set", async () => {
     const result = verify(
-      await fixture({ missing: "Berd_1.2.3_darwin-aarch64.app.tar.gz.sig" }),
+      await fixture({ missing: "Milan_1.2.3_darwin-aarch64.app.tar.gz.sig" }),
     );
     expect(result.status).not.toBe(0);
     expect(result.stderr).toContain("exactly one non-empty asset");
@@ -2098,7 +2098,7 @@ fi
     const contents = JSON.parse(
       Buffer.from(f.artifactContentsBase64, "base64").toString("utf8"),
     );
-    contents["Berd_1.2.3_darwin-aarch64.app.tar.gz"] =
+    contents["Milan_1.2.3_darwin-aarch64.app.tar.gz"] =
       "validly-signed-archive-from-1.2.2";
     f.artifactContentsBase64 = Buffer.from(JSON.stringify(contents)).toString(
       "base64",
@@ -2130,11 +2130,11 @@ describe("promote-updater", () => {
     const staged = join(dir, "staged");
     const calls = join(dir, "calls");
     await mkdir(bin);
-    await mkdir(join(staged, "Berd.app", "Contents"), { recursive: true });
-    await writeFile(join(staged, "Berd.app", "Contents", "marker"), "signed");
-    const archive = join(dir, "Berd_1.2.3_darwin-aarch64.app.tar.gz");
+    await mkdir(join(staged, "Milan.app", "Contents"), { recursive: true });
+    await writeFile(join(staged, "Milan.app", "Contents", "marker"), "signed");
+    const archive = join(dir, "Milan_1.2.3_darwin-aarch64.app.tar.gz");
     expect(
-      spawnSync("tar", ["-C", staged, "-czf", archive, "Berd.app"]).status,
+      spawnSync("tar", ["-C", staged, "-czf", archive, "Milan.app"]).status,
     ).toBe(0);
     await writeFile(`${archive}.sig`, "signature");
     const digest = run("shasum", ["-a", "256", archive]).stdout.split(/\s+/)[0];
@@ -2142,7 +2142,7 @@ describe("promote-updater", () => {
       `${archive}.sha256`,
       `${digest}  ${archive.split("/").at(-1)}\n`,
     );
-    const dmg = join(dir, "Berd_1.2.3_darwin-aarch64.dmg");
+    const dmg = join(dir, "Milan_1.2.3_darwin-aarch64.dmg");
     await writeFile(dmg, "signed-notarized-dmg");
     await writeFile(
       join(bin, "gh"),
@@ -2156,7 +2156,7 @@ if [[ "$1 $2" == "release download" ]]; then
     case "$1" in
       --dir) dir="$2"; shift 2 ;;
       --pattern)
-        [[ "$2" != "Berd_1.2.3_darwin-aarch64.dmg" ]] || download_dmg=true
+        [[ "$2" != "Milan_1.2.3_darwin-aarch64.dmg" ]] || download_dmg=true
         shift 2
         ;;
       *) shift ;;
@@ -2222,7 +2222,7 @@ elif [[ "$output" == *rechecked-latest.json ]]; then
   if [[ "$status" == 200 ]]; then cp "$REMOTE_RECHECKED_MANIFEST" "$output"; fi
 elif [[ "$output" == *published-latest.json ]]; then
   cp "$PUBLISHED_MANIFEST" "$output"
-elif [[ "$output" == *public-Berd-latest-darwin-aarch64.dmg ]]; then
+elif [[ "$output" == *public-Milan-latest-darwin-aarch64.dmg ]]; then
   if [[ "$PUBLISHED_DMG_MATCHES" == true ]]; then
     cp "$STAGED_DMG" "$output"
   else
@@ -2297,7 +2297,7 @@ fi
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
     const calls = (await readFile(f.calls, "utf8")).trim().split("\n");
     expect(calls.at(-1)).toContain("latest.json");
-    expect(calls.join("\n")).toContain("Berd-latest-darwin-aarch64.dmg");
+    expect(calls.join("\n")).toContain("Milan-latest-darwin-aarch64.dmg");
     expect(
       JSON.parse(await readFile(f.publishedManifest, "utf8")).version,
     ).toBe("1.2.3");
@@ -2462,7 +2462,7 @@ describe("Block feature gate propagation", () => {
       readFile(join(repo, "scripts/build_linux_docker.sh"), "utf8"),
     ]);
 
-    // Windows has no guaranteed bash in the release image, so Get-BerdAppFeatures
+    // Windows has no guaranteed bash in the release image, so Get-MilanAppFeatures
     // re-implements the table for every Windows lane including bundle-windows.
     const windowsGates = windowsDev.match(
       /\$gates = @\(([\s\S]*?)\n\s*\)/,

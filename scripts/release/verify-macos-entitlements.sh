@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Fail a macOS release if the signing service dropped Berd's required entitlements.
+# Fail a macOS release if the signing service dropped Milan's required entitlements.
 
 set -euo pipefail
-[[ $# -ge 1 && $# -le 2 ]] || { echo "Usage: $0 <path-to-Berd.app> [executable-name]" >&2; exit 2; }
+[[ $# -ge 1 && $# -le 2 ]] || { echo "Usage: $0 <path-to-Milan.app> [executable-name]" >&2; exit 2; }
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 APP_PATH="$1"

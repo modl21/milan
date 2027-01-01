@@ -1,5 +1,5 @@
 /**
- * Telemetry client for Berd.
+ * Telemetry client for Milan.
  *
  * This is the product-analytics path: typed events — vendored as ordinary
  * source under `./events`, originally generated from

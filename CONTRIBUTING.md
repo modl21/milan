@@ -1,6 +1,6 @@
-# Contributing to Berd
+# Contributing to Milan
 
-Berd is developed by a small team at Block, in the open. You can read every line
+Milan is developed by a small team at Block, in the open. You can read every line
 of the source, build it yourself, fork it, and tell us when it breaks.
 
 **We do not accept pull requests from outside authorized repository
@@ -19,7 +19,7 @@ exactly what "well-formed" means.
 - [What happens next](#what-happens-next)
 - [Why we don't take outside PRs](#why-we-dont-take-outside-prs)
 - [Security issues](#security-issues)
-- [Building Berd yourself](#building-berd-yourself)
+- [Building Milan yourself](#building-berd-yourself)
 - [For maintainers](#for-maintainers)
 
 ---
@@ -33,8 +33,8 @@ we need to triage:
 
 | Kind | Use it when |
 | --- | --- |
-| **Bug report** | Berd does something other than what it says it does. |
-| **Feature request** | You want Berd to do something it doesn't, or to do something existing noticeably better. |
+| **Bug report** | Milan does something other than what it says it does. |
+| **Feature request** | You want Milan to do something it doesn't, or to do something existing noticeably better. |
 
 The normal GitHub UI does not offer a blank issue. Pick a form. Issues that
 bypass the forms through the API or other tooling are still held to the same
@@ -48,7 +48,7 @@ repro steps. Paste this to your agent of choice:
 
 ```
 Read https://raw.githubusercontent.com/block/berd/main/CONTRIBUTING.md
-and help me file a Berd issue. Interview me for anything the guide
+and help me file a Milan issue. Interview me for anything the guide
 requires that I haven't given you, and tell me if what I'm reporting
 is actually two separate issues.
 ```
@@ -87,21 +87,21 @@ issues can't be triaged, assigned, or closed cleanly.
 A bug report earns its keep by letting a maintainer reproduce the problem
 without asking you anything. That means:
 
-**Steps to reproduce** — numbered, starting from a freshly launched Berd.
+**Steps to reproduce** — numbered, starting from a freshly launched Milan.
 Include what you clicked, what you typed, which model and provider you were
 using, and whether the chat had prior history. "Send a message and it hangs" is
 not reproducible. "New chat, Claude Sonnet via Anthropic, ask it to read a file
 over 2MB, hangs at ~10s" is.
 
 **Expected vs. actual** — two separate statements. Skipping "expected" seems
-obvious to you and frequently isn't to us; sometimes the answer is that Berd is
+obvious to you and frequently isn't to us; sometimes the answer is that Milan is
 working as designed and the design is wrong, which is a different fix.
 
 **Frequency** — every time, intermittently, or once. This changes how we chase
 it more than almost anything else you can tell us.
 
-**Version and platform** — exact version and OS. In Berd:
-**Settings → About**. If Berd won't launch, say so and give us your OS.
+**Version and platform** — exact version and OS. In Milan:
+**Settings → About**. If Milan won't launch, say so and give us your OS.
 
 **Logs** — the relevant excerpt, not the whole file, and not a screenshot of
 text. The app log is `berd.log`, alongside rotated `berd_<timestamp>.log`
@@ -140,7 +140,7 @@ answer than the one you'd have asked for.
 **What you do today** — your current workaround, however ugly, or "nothing, I
 gave up". This tells us how much the gap actually costs you.
 
-**Why it belongs in Berd** — Berd is extensible on purpose. Before asking for
+**Why it belongs in Milan** — Milan is extensible on purpose. Before asking for
 core surface area, consider whether it could be a
 [skill](https://github.com/block/berd/tree/main/.agents/skills), an agent, an
 extension, or an automation. If it could and you still think it should be
@@ -157,7 +157,7 @@ the edges of your idea are.
 
 ## What happens next
 
-We triage on a best-effort basis. Berd is built by a small team with its own
+We triage on a best-effort basis. Milan is built by a small team with its own
 roadmap, and no timeline is promised.
 
 Your issue will get one of:
@@ -169,7 +169,7 @@ Your issue will get one of:
   comment with the missing details any time to request reopening.
 - **Closed as duplicate** — with a link to the original. Follow that thread.
 - **Closed as out of scope** — with a reason. This isn't a judgment on the idea;
-  Berd just isn't going to be the thing that does it.
+  Milan just isn't going to be the thing that does it.
 
 Closed doesn't mean unwelcome. A clearly-written out-of-scope request still tells
 us something about what people want.
@@ -178,7 +178,7 @@ us something about what people want.
 
 ## Why we don't take outside PRs
 
-Berd is early, and its architecture is still moving underneath us. Reviewing
+Milan is early, and its architecture is still moving underneath us. Reviewing
 external patches against a design that's changing weekly costs us more than it
 saves, and it isn't fair to you — we'd be sitting on your work while the ground
 shifts under it.
@@ -203,9 +203,9 @@ If this changes, it'll change here first.
 
 ---
 
-## Building Berd yourself
+## Building Milan yourself
 
-You don't need our permission to build, run, fork, or modify Berd — it's Apache
+You don't need our permission to build, run, fork, or modify Milan — it's Apache
 2.0 licensed. See the [README](README.md) for `just setup` and `just dev`, and
 [AGENTS.md](AGENTS.md) for how the codebase is organized.
 

@@ -48,7 +48,7 @@ impl RunningMode {
 #[derive(Debug, Parser)]
 #[command(
     name = "berd-monitor",
-    about = "Run a long-lived command and wake its owning Berd session"
+    about = "Run a long-lived command and wake its owning Milan session"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -68,7 +68,7 @@ enum MonitorCommand {
         /// Guidance appended to every delivered event.
         #[arg(long, default_value = "")]
         instructions: String,
-        /// Berd session that owns the monitor.
+        /// Milan session that owns the monitor.
         #[arg(long, env = "AGENT_SESSION_ID")]
         session_id: String,
         /// Whether events steer a running turn or queue behind it.
@@ -83,7 +83,7 @@ enum MonitorCommand {
         /// Stable key passed when the monitor was started.
         #[arg(long)]
         state_key: String,
-        /// Berd session that owns the monitor.
+        /// Milan session that owns the monitor.
         #[arg(long, env = "AGENT_SESSION_ID")]
         session_id: String,
     },

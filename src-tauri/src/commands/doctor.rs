@@ -73,7 +73,7 @@ pub struct AgentVersionInfo {
     /// `FixType::UpdateMain` or `FixType::UpdateBridge`, matching the slot this
     /// readout occupies. Always paired with `update_command`.
     pub update_fix_type: Option<FixType>,
-    /// Whether this binary ships inside Berd's app bundle (resolved from the
+    /// Whether this binary ships inside Milan's app bundle (resolved from the
     /// bundled ACP tools dir rather than a user install). Stamped by the doctor
     /// crate alongside `install_source == Bundled` when the caller supplies
     /// `RunChecksOptions::bundled_tools_dir`.
@@ -133,7 +133,7 @@ impl DoctorReport {
     /// (sensitive settings are reported as keys only, never values), so the
     /// output is safe to include verbatim.
     pub fn to_diagnostic_text(&self) -> String {
-        let mut out = String::from("Berd doctor report\n");
+        let mut out = String::from("Milan doctor report\n");
 
         let mut category_order: Vec<&str> = Vec::new();
         for check in &self.checks {
@@ -1009,7 +1009,7 @@ fn classify_kgoose_probe(probe: &KgooseProbeResult) -> &'static str {
     }
 }
 
-/// Disk states of the Berd-managed Node.js runtime the check reports on.
+/// Disk states of the Milan-managed Node.js runtime the check reports on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum ManagedNodeRuntimeState {
     /// The pinned version is installed and answers the readiness probe.
@@ -1022,10 +1022,10 @@ enum ManagedNodeRuntimeState {
     Missing,
 }
 
-/// Report the state of the Berd-managed Node.js runtime that npm-installed
+/// Report the state of the Milan-managed Node.js runtime that npm-installed
 /// agent tools run on, with a native fix that (re)installs the pinned
 /// version. Silent when there is nothing to report: an unsupported target,
-/// or a runtime that was never installed and no Berd-installed npm tools
+/// or a runtime that was never installed and no Milan-installed npm tools
 /// that would need it.
 async fn run_node_runtime_check(
     managed_node_root: Option<PathBuf>,
@@ -1054,7 +1054,7 @@ async fn run_node_runtime_check(
     build_managed_node_runtime_check(state, &install_dir, &npm_tools)
 }
 
-/// Names of the bin shims npm wrote into the Berd-private prefix — the tools
+/// Names of the bin shims npm wrote into the Milan-private prefix — the tools
 /// that need the managed runtime to run at all.
 fn installed_npm_tool_names(bin_dir: &Path) -> Vec<String> {
     let Ok(entries) = fs::read_dir(bin_dir) else {
@@ -1078,17 +1078,17 @@ fn build_managed_node_runtime_check(
     let (status, message) = match state {
         ManagedNodeRuntimeState::Ready => (
             CheckStatus::Pass,
-            format!("Berd-managed Node.js {version} is installed"),
+            format!("Milan-managed Node.js {version} is installed"),
         ),
         ManagedNodeRuntimeState::Broken => (
             CheckStatus::Warn,
-            format!("Berd-managed Node.js {version} is damaged; run the fix to reinstall it"),
+            format!("Milan-managed Node.js {version} is damaged; run the fix to reinstall it"),
         ),
         ManagedNodeRuntimeState::Missing if npm_tools.is_empty() => return None,
         ManagedNodeRuntimeState::Missing => (
             CheckStatus::Warn,
             format!(
-                "Berd-managed Node.js {version} is not installed; Berd-installed agent tools require it"
+                "Milan-managed Node.js {version} is not installed; Milan-installed agent tools require it"
             ),
         ),
     };
@@ -1099,15 +1099,15 @@ fn build_managed_node_runtime_check(
         ManagedNodeRuntimeState::Missing => "missing",
     };
     let mut detail = vec![
-        "checked: Berd-managed Node.js runtime".to_string(),
+        "checked: Milan-managed Node.js runtime".to_string(),
         format!("pinned version: {version}"),
         format!("install dir: {}", install_dir.display()),
         format!("state: {state_label}"),
     ];
     if npm_tools.is_empty() {
-        detail.push("Berd-installed npm tools: none".to_string());
+        detail.push("Milan-installed npm tools: none".to_string());
     } else {
-        detail.push("Berd-installed npm tools:".to_string());
+        detail.push("Milan-installed npm tools:".to_string());
         detail.extend(npm_tools.iter().map(|name| format!("- {name}")));
     }
 
@@ -1132,7 +1132,7 @@ fn build_managed_node_runtime_check(
         // confirmation dialog displays, not a shell command.
         check.fix_type = Some(FixType::Command);
         check.fix_command = Some(format!(
-            "download and install Node.js {version} into Berd's app data"
+            "download and install Node.js {version} into Milan's app data"
         ));
     }
     Some(check)
@@ -1223,7 +1223,7 @@ fn managed_bridge_probe(
 }
 
 /// The upstream doctor resolver joins bare executable names onto PATH entries.
-/// Windows does not apply PATHEXT to that manual join, so Berd's intentional
+/// Windows does not apply PATHEXT to that manual join, so Milan's intentional
 /// `<binary>.cmd` managed shims are invisible there. Re-probe only managed
 /// Windows bridges from the exact managed directory and repair those results;
 /// other checks and platforms remain upstream-owned.
@@ -1305,7 +1305,7 @@ pub(crate) async fn repair_windows_managed_bridge_checks(
         });
         check.bridge = None;
         check.raw_output = Some(format!(
-            "# Berd Windows managed bridge repair\npath: {}\nprobe: {}\n{}",
+            "# Milan Windows managed bridge repair\npath: {}\nprobe: {}\n{}",
             shim_path.display(),
             probe_label,
             probe_output
@@ -1349,7 +1349,7 @@ async fn run_doctor_impl(
             env: None,
             // The crate labels binaries resolving from this dir as bundled
             // (install source + readout flag) and suppresses registry
-            // install/update fixes for them — Berd installs and upgrades these
+            // install/update fixes for them — Milan installs and upgrades these
             // bridges itself, so no manual update nag is shown.
             bundled_tools_dir: bundled_tools_dir.clone(),
         }
@@ -1471,7 +1471,7 @@ fn doctor_timeout_report(timeout_duration: Duration) -> DoctorReport {
             path: None,
             bridge_path: None,
             raw_output: Some(format!(
-                "checked: app-side doctor timeout\ntimeout_seconds: {}\nmessage: Berd stopped waiting for Doctor checks so the page could render. The upstream doctor crate may still have an unbounded subprocess running.",
+                "checked: app-side doctor timeout\ntimeout_seconds: {}\nmessage: Milan stopped waiting for Doctor checks so the page could render. The upstream doctor crate may still have an unbounded subprocess running.",
                 timeout_duration.as_secs()
             )),
             auth_status: None,
@@ -1778,7 +1778,7 @@ async fn ensure_managed_node_runtime_logged(app_handle: &AppHandle) -> Result<()
 
 /// Binary search dirs for doctor checks and fixes: the lock-pinned bridge
 /// shims in `packages/bin` (or the `BERD_ACP_TOOLS_DIR` dev override), then the
-/// Berd-private npm prefix and the managed Node runtime its shims run on.
+/// Milan-private npm prefix and the managed Node runtime its shims run on.
 /// Same order as the goose-serve and agent-setup prepends, so the doctor
 /// reports the binary goosed would spawn.
 fn doctor_prepend_dirs(app_handle: &AppHandle) -> Vec<PathBuf> {
@@ -2526,7 +2526,7 @@ mod tests {
         assert_eq!(
             check.message,
             format!(
-                "Berd-managed Node.js {} is installed",
+                "Milan-managed Node.js {} is installed",
                 pinned_node_version()
             )
         );

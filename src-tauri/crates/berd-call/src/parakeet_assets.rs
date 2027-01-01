@@ -7,7 +7,7 @@ use crate::local_assets::{
 };
 use std::path::Path;
 
-/// Stable public identity of Berd's pinned Parakeet model.
+/// Stable public identity of Milan's pinned Parakeet model.
 pub const MODEL_ID: &str = "parakeet-tdt-ctc-110m-en-int8";
 /// License identifier for the upstream model and conversion.
 pub const LICENSE_ID: &str = "CC-BY-4.0";

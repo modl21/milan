@@ -53,7 +53,7 @@ mod macos {
     where
         F: Fn(bool) + Send + Sync + 'static,
     {
-        // SAFETY: Berd's minimum macOS version is 14.0, where
+        // SAFETY: Milan's minimum macOS version is 14.0, where
         // AVAudioApplication and these selectors are public API.
         let application = unsafe { AVAudioApplication::sharedInstance() };
         let handler = RcBlock::new(move |muted: Bool| {
@@ -84,10 +84,10 @@ mod macos {
     }
 
     pub fn uninstall() -> Result<(), String> {
-        // SAFETY: Berd targets macOS 14+, and nil is the documented way to
+        // SAFETY: Milan targets macOS 14+, and nil is the documented way to
         // cancel the process-wide handler at the end of a call lifecycle.
         let application = unsafe { AVAudioApplication::sharedInstance() };
-        // Do not leave another Berd microphone feature inheriting the voice
+        // Do not leave another Milan microphone feature inheriting the voice
         // conversation's last input-mute state after its handler is gone.
         let reset_result = unsafe { application.setInputMuted_error(false) }
             .map_err(|error| error.localizedDescription().to_string());

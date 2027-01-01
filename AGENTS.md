@@ -1,8 +1,8 @@
 # AGENTS.md
 
-Guidelines for agents working on Berd.
+Guidelines for agents working on Milan.
 
-Berd is a standalone Tauri 2 + React 19 desktop. ACP is the main interface
+Milan is a standalone Tauri 2 + React 19 desktop. ACP is the main interface
 we use for the actual agent loop - creating and running sessions, finding available
 models, and setting configuration. When available, we work over ACP methods, but the
 UI can handle operations that are not yet in ACP or are client specific.

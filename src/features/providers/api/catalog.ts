@@ -1,3 +1,4 @@
+import { isVeniceProvider } from "@/features/providers/lib/veniceProvider";
 import type { ProviderSetupCatalogEntryDto } from "@aaif/goose-sdk";
 import { getClient } from "@/shared/api/acpConnection";
 import type { ProviderCatalogEntry } from "@/shared/types/providers";
@@ -42,13 +43,13 @@ export function mapProviderSetupCatalogEntryDto(
   };
 }
 
-// Legacy setup-catalog providers Goose still exposes but Berd no longer
-// offers. `databricks` is the deprecated v1 provider; Berd only supports the
+// Legacy setup-catalog providers Goose still exposes but Milan no longer
+// offers. `databricks` is the deprecated v1 provider; Milan only supports the
 // Databricks AI Gateway (`databricks_v2`) entry.
 const HIDDEN_SETUP_CATALOG_PROVIDER_IDS = new Set(["databricks"]);
 
 // Public/dev builds surface every model provider Goose exposes through its
-// setup catalog. The catalog owns setup fields and behavior; Berd only curates
+// setup catalog. The catalog owns setup fields and behavior; Milan only curates
 // which entries are promoted on the main page.
 export function selectSetupCatalogModelProviders(
   entries: ProviderCatalogEntry[],
@@ -56,6 +57,7 @@ export function selectSetupCatalogModelProviders(
   return entries.filter(
     (entry) =>
       entry.category === "model" &&
+      isVeniceProvider(entry) &&
       !HIDDEN_SETUP_CATALOG_PROVIDER_IDS.has(entry.id),
   );
 }

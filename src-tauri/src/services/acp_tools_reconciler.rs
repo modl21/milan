@@ -1,11 +1,11 @@
-//! Startup reconciler for the Berd-managed ACP bridges.
+//! Startup reconciler for the Milan-managed ACP bridges.
 //!
 //! Spawned from app setup (same pattern as `app_data_migration`): installs or
 //! upgrades every managed bridge ([`managed_acp_tools::MANAGED_TOOLS`]) to its
 //! checked-in pinned version on launch, so a new bridge release ships to users
-//! — after a pin bump — the next time Berd starts. Each install replays the
+//! — after a pin bump — the next time Milan starts. Each install replays the
 //! bridge's release-controlled `package.json` + `package-lock.json` from
-//! `acp-tools.lock.json` with `npm ci` onto the Berd-managed Node runtime in
+//! `acp-tools.lock.json` with `npm ci` onto the Milan-managed Node runtime in
 //! app data — npm resolves to the checked-in graph and refuses any tarball
 //! whose integrity differs — then re-reads the replayed lockfile and requires
 //! the target's native executable to exist before committing. Failures

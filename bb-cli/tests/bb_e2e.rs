@@ -3625,7 +3625,7 @@ fn bb_shipped_artifact_contains_no_apps_test_transport() {
         "BB_APPS_E2E_AUTH_URL",
         "BB_APPS_E2E_CREDENTIAL",
         "BB_APPS_E2E_RESOLVE_ADDR",
-        "Berd Apps E2E Test CA",
+        "Milan Apps E2E Test CA",
     ] {
         assert!(
             !binary

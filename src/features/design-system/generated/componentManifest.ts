@@ -458,10 +458,10 @@ export const designSystemComponentManifest = [
     ],
   },
   {
-    name: "Berd Loader Inline",
+    name: "Milan Loader Inline",
     source: "src/shared/ui/berd-loader-inline.tsx",
     description:
-      "In-app variant of the Berd loader used for session activity (left nav,\nresponding pill). Unlike the startup `berd-loader.tsx` (which morphs the\nwhole mark), this renders the settled Berd mark and only spins the diamond\nnose/beak cutout with an ease-in/ease-out rotation, then rests.\n\nTunable values live in the SPIN_* constants below.",
+      "In-app variant of the Milan loader used for session activity (left nav,\nresponding pill). Unlike the startup `berd-loader.tsx` (which morphs the\nwhole mark), this renders the settled Milan mark and only spins the diamond\nnose/beak cutout with an ease-in/ease-out rotation, then rests.\n\nTunable values live in the SPIN_* constants below.",
     exports: ["BerdLoaderInline", "BerdLoaderInlineProps"],
     slots: ["berd-loader-inline"],
     cva: [],
@@ -470,7 +470,7 @@ export const designSystemComponentManifest = [
     sourceTokenClasses: [],
   },
   {
-    name: "Berd Loader",
+    name: "Milan Loader",
     source: "src/shared/ui/berd-loader.tsx",
     description: "",
     exports: ["BerdLoader", "BerdLoaderProps"],
@@ -481,7 +481,7 @@ export const designSystemComponentManifest = [
     sourceTokenClasses: [],
   },
   {
-    name: "Berd Logo",
+    name: "Milan Logo",
     source: "src/shared/ui/BerdLogo.tsx",
     description: "",
     exports: ["BerdLogo"],
@@ -853,7 +853,7 @@ export const designSystemComponentManifest = [
     name: "Canvas Nav Button",
     source: "src/shared/ui/canvas-nav-button.tsx",
     description:
-      "Chrome button for floating navigation over full-surface canvas takeovers\n(e.g. the avatar collection takeover's close X / back arrow).\n\nComposes Button. Base semantic variant: `primary`.\n\nExtra styling on top of primary:\n- carries the chat shadow so the control floats over canvas artwork\n  instead of reading as part of it\n- `select-none` so rapid clicks never select an icon or label\n\nThe solid primary fill is deliberate (design direction, Berd-Updates\n704-3688): quiet glass controls disappeared against the takeover's\ndot-grid canvas, so takeover navigation uses the high-contrast filled\ntreatment. This wrapper exists so that treatment is a named product\nsurface rather than a repurposed confirm action — takeover nav can be\nrestyled here without touching real primary actions, and cannot drift\nfrom the shared hover/active/focus/disabled behavior `primary` owns.\n\nUse for close/back/dismiss controls floating over full-surface canvas\ntakeovers. For ordinary main actions, use `Button variant=\"primary\"`;\nfor quiet controls floating over media, use `GlassButton`.\n\nIntent: the recipe owns every interactive state so takeover navigation\ncan never drift when the base variant changes. The base `primary`\ncontributes role, geometry, focus behavior, and icon sizing. No flag\nprops are used or accepted.",
+      "Chrome button for floating navigation over full-surface canvas takeovers\n(e.g. the avatar collection takeover's close X / back arrow).\n\nComposes Button. Base semantic variant: `primary`.\n\nExtra styling on top of primary:\n- carries the chat shadow so the control floats over canvas artwork\n  instead of reading as part of it\n- `select-none` so rapid clicks never select an icon or label\n\nThe solid primary fill is deliberate (design direction, Milan-Updates\n704-3688): quiet glass controls disappeared against the takeover's\ndot-grid canvas, so takeover navigation uses the high-contrast filled\ntreatment. This wrapper exists so that treatment is a named product\nsurface rather than a repurposed confirm action — takeover nav can be\nrestyled here without touching real primary actions, and cannot drift\nfrom the shared hover/active/focus/disabled behavior `primary` owns.\n\nUse for close/back/dismiss controls floating over full-surface canvas\ntakeovers. For ordinary main actions, use `Button variant=\"primary\"`;\nfor quiet controls floating over media, use `GlassButton`.\n\nIntent: the recipe owns every interactive state so takeover navigation\ncan never drift when the base variant changes. The base `primary`\ncontributes role, geometry, focus behavior, and icon sizing. No flag\nprops are used or accepted.",
     exports: ["CanvasNavButton", "CanvasNavButtonProps"],
     slots: [],
     cva: [],

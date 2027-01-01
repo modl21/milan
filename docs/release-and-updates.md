@@ -1,6 +1,6 @@
 # Release and Auto-Update
 
-Berd uses [Tauri's updater plugin](https://v2.tauri.app/plugin/updater/). The public macOS build uses a GitHub release feed and an Ed25519 verification key. Windows and Linux release artifacts are built and staged with the updater disabled until those platforms are ready for automatic distribution. Local and custom builds also disable updates unless their distributor supplies a complete, trusted updater profile.
+Milan uses [Tauri's updater plugin](https://v2.tauri.app/plugin/updater/). The public macOS build uses a GitHub release feed and an Ed25519 verification key. Windows and Linux release artifacts are built and staged with the updater disabled until those platforms are ready for automatic distribution. Local and custom builds also disable updates unless their distributor supplies a complete, trusted updater profile.
 
 The endpoint and verification key form one trust contract. `scripts/release/build-tauri-release-config.mjs` requires an explicit `BERD_RELEASE_CHANNEL`; enabled profiles require both `BERD_UPDATER_ENDPOINT` and `BERD_UPDATER_PUBLIC_KEY`, enforce credential-free HTTPS, and never fall back to another channel. Disabled builds carry no updater endpoint, key, or plugin registration.
 
@@ -12,7 +12,7 @@ The tag-bound release defaults are centralized in `scripts/release/release-chann
 
 The latest user-facing macOS installer is always available at:
 
-`https://github.com/block/berd/releases/download/berd-desktop-latest/Berd-latest-darwin-aarch64.dmg`
+`https://github.com/block/berd/releases/download/berd-desktop-latest/Milan-latest-darwin-aarch64.dmg`
 
 Public releases must be at least `0.6.0-rc.1`. The app, bundled `berdctl`,
 internal `tauri-plugin-berdctl`, their Cargo lock entries, and the changelog are
@@ -20,24 +20,24 @@ validated at the immutable tag before GitHub creates a release.
 
 A version `X.Y.Z` publishes architecture-qualified assets for macOS, Windows, and Linux:
 
-- `Berd_X.Y.Z_darwin-aarch64.app.zip`
-- `Berd_X.Y.Z_darwin-aarch64.dmg`
-- `Berd_X.Y.Z_darwin-aarch64.app.tar.gz`
-- `Berd_X.Y.Z_darwin-aarch64.app.tar.gz.sig`
-- `Berd_X.Y.Z_darwin-aarch64.app.tar.gz.sha256`
+- `Milan_X.Y.Z_darwin-aarch64.app.zip`
+- `Milan_X.Y.Z_darwin-aarch64.dmg`
+- `Milan_X.Y.Z_darwin-aarch64.app.tar.gz`
+- `Milan_X.Y.Z_darwin-aarch64.app.tar.gz.sig`
+- `Milan_X.Y.Z_darwin-aarch64.app.tar.gz.sha256`
 - `berd-call_X.Y.Z_darwin-aarch64.tar.gz`
 - `berd-call_X.Y.Z_darwin-aarch64.tar.gz.sha256`
-- `Berd_X.Y.Z_windows-x86_64-setup.exe`
-- `Berd_X.Y.Z_windows-x86_64-setup.nsis.zip`
-- `Berd_X.Y.Z_windows-x86_64-setup.nsis.zip.sig`
-- `Berd_X.Y.Z_windows-x86_64-setup.nsis.zip.sha256`
-- `Berd_X.Y.Z_linux-x86_64.AppImage`
-- `Berd_X.Y.Z_linux-x86_64.deb`
-- `Berd_X.Y.Z_linux-x86_64.AppImage.tar.gz`
-- `Berd_X.Y.Z_linux-x86_64.AppImage.tar.gz.sig`
-- `Berd_X.Y.Z_linux-x86_64.AppImage.tar.gz.sha256`
+- `Milan_X.Y.Z_windows-x86_64-setup.exe`
+- `Milan_X.Y.Z_windows-x86_64-setup.nsis.zip`
+- `Milan_X.Y.Z_windows-x86_64-setup.nsis.zip.sig`
+- `Milan_X.Y.Z_windows-x86_64-setup.nsis.zip.sha256`
+- `Milan_X.Y.Z_linux-x86_64.AppImage`
+- `Milan_X.Y.Z_linux-x86_64.deb`
+- `Milan_X.Y.Z_linux-x86_64.AppImage.tar.gz`
+- `Milan_X.Y.Z_linux-x86_64.AppImage.tar.gz.sig`
+- `Milan_X.Y.Z_linux-x86_64.AppImage.tar.gz.sha256`
 
-`berd-call_X.Y.Z_darwin-aarch64.tar.gz` lets hosts such as Buzz ship the call CLI without Berd.app. It holds one file, `berd-call`, at its root: the notarized executable from the signed app, byte for byte, keeping Block's Developer ID signature and hardened runtime. It links only system frameworks and `/usr/lib/swift`, so it needs no other files; extract it wherever the host keeps executables. Both files are listed in the attested provenance receipt. [Standalone Berd Call](berd-call-standalone.md) installs and updates it from these assets.
+`berd-call_X.Y.Z_darwin-aarch64.tar.gz` lets hosts such as Buzz ship the call CLI without Milan.app. It holds one file, `berd-call`, at its root: the notarized executable from the signed app, byte for byte, keeping Block's Developer ID signature and hardened runtime. It links only system frameworks and `/usr/lib/swift`, so it needs no other files; extract it wherever the host keeps executables. Both files are listed in the attested provenance receipt. [Standalone Milan Call](berd-call-standalone.md) installs and updates it from these assets.
 
 The updater manifest currently contains only `darwin-aarch64`. Windows and Linux artifacts are still attached to the versioned release for manual testing, but are not copied to the rolling updater release and do not gate promotion.
 
@@ -87,8 +87,8 @@ Recovery verifies the selected tag and is source-bound to that immutable tag and
 
 ## Downstream distributions
 
-Berd keeps build and bundle mechanics CI-neutral. A downstream distribution
-checks out a reviewed Berd revision, supplies its updater and runtime
+Milan keeps build and bundle mechanics CI-neutral. A downstream distribution
+checks out a reviewed Milan revision, supplies its updater and runtime
 configuration, invokes the normal builders, then owns signing and publication.
 
 Custom macOS builds use `BUILD_KIND=custom` with
@@ -113,7 +113,7 @@ deletion, and force changes.
 
 - Run `just ci` and the release script tests.
 - Verify that tag, checkout SHA, release target, and staged asset digest agree.
-- Confirm the staged updater archives contain `Berd.app`, the Windows NSIS installer, and the Linux AppImage respectively.
+- Confirm the staged updater archives contain `Milan.app`, the Windows NSIS installer, and the Linux AppImage respectively.
 - Verify macOS code signing, Gatekeeper, stapling, entitlements, updater signatures for all staged platforms, and anonymous download of every promoted platform. Confirm the expected unsigned-publisher warning for the Windows installer.
 - Exercise an update from a prior test build.
 - Confirm disabled builds do not register or invoke the updater.

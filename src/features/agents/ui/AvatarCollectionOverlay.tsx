@@ -785,7 +785,7 @@ export function AvatarCollectionOverlay({
             </Alert>
           ) : null}
 
-          {/* Navigation chrome, per design feedback (Berd-Updates 704-3688):
+          {/* Navigation chrome, per design feedback (Milan-Updates 704-3688):
             one black icon-only circle in the top-right corner. An arrow when
             it goes up a level, an X when it dismisses the takeover outright;
             the label survives as the accessible name. */}

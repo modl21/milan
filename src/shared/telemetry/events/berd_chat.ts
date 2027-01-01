@@ -33,7 +33,7 @@ export interface BerdChatSessionStartedParams {
  *
  * Tracks when the user starts a chat session just before submitting the first user message, after a session id exists.
  *
- * Feature: Events related to chat sessions and direct chat interactions in the Berd desktop app
+ * Feature: Events related to chat sessions and direct chat interactions in the Milan desktop app
  * Action: Events related to starting and opening chat sessions
  */
 export function berdChatSessionStarted(
@@ -76,7 +76,7 @@ export interface BerdChatMessageSentParams {
  *
  * Tracks when the user sends a chat message.
  *
- * Feature: Events related to chat sessions and direct chat interactions in the Berd desktop app
+ * Feature: Events related to chat sessions and direct chat interactions in the Milan desktop app
  * Action: Events related to sending chat messages
  */
 export function berdChatMessageSent(params: BerdChatMessageSentParams): Event {

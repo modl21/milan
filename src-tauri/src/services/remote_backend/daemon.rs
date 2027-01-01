@@ -588,7 +588,7 @@ pub(crate) fn require_success(output: &ScriptOutput) -> Result<(), RemoteBackend
                     "the remote host could not bind a port for goose serve".to_string()
                 }
                 RemoteBackendErrorKind::DaemonConflict => {
-                    "another Berd client is using this remote account with an incompatible Goose launch configuration"
+                    "another Milan client is using this remote account with an incompatible Goose launch configuration"
                         .to_string()
                 }
                 RemoteBackendErrorKind::DaemonChanged => {
@@ -1421,7 +1421,7 @@ fi
             );
         }
 
-        /// A daemon is reused only for the exact launch contract. Other Berd
+        /// A daemon is reused only for the exact launch contract. Other Milan
         /// clients get a conflict instead of evicting each other's daemon.
         #[test]
         fn ensure_reuses_only_an_identical_launch_spec() {

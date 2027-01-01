@@ -1,4 +1,4 @@
-// Vendored-style typed telemetry event factories. Berd's event modules are
+// Vendored-style typed telemetry event factories. Milan's event modules are
 // maintained locally; keep these names and parameter shapes aligned with the
 // versioned allowlist in squareup/berd-monitoring.
 

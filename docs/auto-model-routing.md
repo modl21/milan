@@ -6,13 +6,13 @@ actual Goose `modelProviderId`, candidate models, and a concrete fallback. No
 router runs until the user selects an Auto mode and sends a message.
 
 The router chooses a candidate for each queued turn before the prompt starts.
-Berd applies the chosen provider/model and a supported reasoning effort through
-ACP. If routing fails, times out, or returns an invalid candidate, Berd uses the
+Milan applies the chosen provider/model and a supported reasoning effort through
+ACP. If routing fails, times out, or returns an invalid candidate, Milan uses the
 mode's fallback. Explicit model selection leaves Auto mode.
 
 `modelId` is the provider's served endpoint ID. `routerModel` is the name understood
 by the router; they can differ. `harness` defaults to `codex` and describes the
-router candidate's benchmark harness, not a change to Berd's Goose backend.
+router candidate's benchmark harness, not a change to Milan's Goose backend.
 Responses may omit the `system.ai.` prefix; numeric versions such as `6.1` and
 `6-1` are equivalent when matching router names. The response must identify one
 configured model and its configured harness.
@@ -32,7 +32,7 @@ runtime model metadata.
 
 ## Refreshing config for new chats
 
-Before resolving a new chat's Auto mode and initial model, Berd refreshes runtime
+Before resolving a new chat's Auto mode and initial model, Milan refreshes runtime
 config through `refresh_runtime_config_for_new_chat`. UI and CLI creation paths
 share this boundary, including reuse of an empty draft. Opening an existing
 conversation does not refresh config. The first prompt waits for creation to
@@ -115,12 +115,12 @@ this routing endpoint.
 }
 ```
 
-Set `DATABRICKS_TOKEN` in the environment of the Berd desktop process when the
+Set `DATABRICKS_TOKEN` in the environment of the Milan desktop process when the
 router requires a bearer token, using your existing credential tooling. A macOS
 app launched from Finder does not automatically inherit a shell's environment.
 `bearerTokenEnv` names the environment variable; never put a token into runtime
 config. This routing credential is independent of Goose's inference-provider
-sign-in. Berd does not extract Goose OAuth tokens. Omit `bearerTokenEnv` for a
+sign-in. Milan does not extract Goose OAuth tokens. Omit `bearerTokenEnv` for a
 gateway that authenticates through its own network boundary. Omit
 `routeSelector` when the gateway selects the router itself. Runtime config
 rejects URL credentials/query parameters and secret-looking selector keys;

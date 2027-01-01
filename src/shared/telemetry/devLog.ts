@@ -48,7 +48,7 @@ import type { Event } from "@/shared/telemetry/events";
 // window in the app writes into the same terminal, so it is what tells a `main`
 // fire apart from a `session:<id>` one. Resolved through the window API rather
 // than the webview one because that is what the rest of the app uses; for
-// Berd's windows (one webview each) the two report the same label.
+// Milan's windows (one webview each) the two report the same label.
 let cachedWindowLabel: string | null = null;
 
 function currentWindowLabel(): string {

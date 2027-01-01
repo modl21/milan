@@ -45,7 +45,7 @@ export interface MessageSearchRequest {
   timeoutMs?: number;
 }
 
-// Berd owns its local index. Remote and unavailable local sources use bounded
+// Milan owns its local index. Remote and unavailable local sources use bounded
 // ACP list/export reads; neither path runs an agent or changes session data.
 const FALLBACK_PREFIX = "message-export:";
 const MAX_EXPORTS_PER_PAGE = 20;

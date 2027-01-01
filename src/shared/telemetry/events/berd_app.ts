@@ -35,10 +35,10 @@ export interface BerdAppLifecycleLaunchedParams {
 /**
  * BerdApp · Lifecycle · Launched
  *
- * Tracks each time the Berd desktop app starts, emitted once from the frontend after React mounts.
+ * Tracks each time the Milan desktop app starts, emitted once from the frontend after React mounts.
  *
- * Feature: Feature for tracking events related to the Berd Tauri desktop app
- * Action: Events related to the Berd desktop app lifecycle
+ * Feature: Feature for tracking events related to the Milan Tauri desktop app
+ * Action: Events related to the Milan desktop app lifecycle
  */
 export function berdAppLifecycleLaunched(
   params: BerdAppLifecycleLaunchedParams,

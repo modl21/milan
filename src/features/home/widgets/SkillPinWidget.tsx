@@ -225,7 +225,7 @@ export const SkillPinWidget = memo(function SkillPinWidget({
           "flex h-full w-full items-center justify-center cursor-grab active:cursor-grabbing",
           skill
             ? cn(
-                // Stadium shape: pressable things in Berd are rounded-full,
+                // Stadium shape: pressable things in Milan are rounded-full,
                 // and the radius stays optically consistent at every size.
                 "relative rounded-full text-skill-pill-fg",
                 skillPillToneClass(tone),

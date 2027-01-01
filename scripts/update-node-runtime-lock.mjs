@@ -12,7 +12,7 @@ const defaultLockFile = path.join(repoRoot, "node-runtime.lock.json");
 const DEFAULT_BASE_URL =
   "https://global.block-artifacts.com/artifactory/nodejs";
 
-// The rust target triples Berd releases for, mapped to the platform
+// The rust target triples Milan releases for, mapped to the platform
 // component of Node's release tarball names.
 const TARGET_PLATFORMS = {
   "aarch64-apple-darwin": "darwin-arm64",

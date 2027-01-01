@@ -1,4 +1,4 @@
-//! Berd-managed Node.js runtime.
+//! Milan-managed Node.js runtime.
 //!
 //! Downloads the Node.js version pinned in `node-runtime.lock.json` (repo
 //! root, embedded at compile time; refresh with `just bump-node-runtime`),
@@ -221,10 +221,10 @@ pub fn node_runtime_lock() -> &'static NodeRuntimeLock {
     })
 }
 
-/// Every target triple Berd manages a Node runtime for — the artifact keys of
+/// Every target triple Milan manages a Node runtime for — the artifact keys of
 /// the embedded `node-runtime.lock.json`, which is the one place that set is
 /// written down. [`current_target_triple`] returns a member of this set on any
-/// host Berd ships to, so downstream per-target data (npm target selectors,
+/// host Milan ships to, so downstream per-target data (npm target selectors,
 /// `acp-tools.lock.json`'s `nativeExecutables`) must cover exactly these.
 /// Exists so those tests read one list instead of keeping hand copies.
 #[cfg(test)]
@@ -299,7 +299,7 @@ impl std::fmt::Display for ManagedNodeError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::UnsupportedTarget { os, arch } => {
-                write!(f, "Berd does not provide a managed Node.js runtime for {os}-{arch}")
+                write!(f, "Milan does not provide a managed Node.js runtime for {os}-{arch}")
             }
             Self::AppData(message) => {
                 write!(f, "failed to resolve the managed Node.js runtime directory: {message}")
@@ -1930,7 +1930,7 @@ mod tests {
             return;
         }
         // A root under a directory whose name contains a space, matching a real
-        // `%LOCALAPPDATA%\Berd\App Data` install path.
+        // `%LOCALAPPDATA%\Milan\App Data` install path.
         let base = tempfile::tempdir().unwrap();
         let root = base.path().join("App Data").join("packages node");
         std::fs::create_dir_all(&root).unwrap();

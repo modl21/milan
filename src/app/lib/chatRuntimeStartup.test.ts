@@ -87,6 +87,10 @@ vi.mock("@/features/providers/api/catalog", () => ({
   selectDatabricksHostConfigProvider: () => undefined,
 }));
 
+vi.mock("@/features/providers/api/customProviders", () => ({
+  listCustomProviders: async () => [],
+}));
+
 vi.mock("@/features/providers/stores/agentSetupStore", () => ({
   useAgentSetupStore: {
     getState: () => ({ init: async () => {} }),

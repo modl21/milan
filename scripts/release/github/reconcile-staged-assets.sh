@@ -40,8 +40,8 @@ platform_assets() {
   case "$platform" in
     darwin-*)
       printf '%s\n' \
-        "Berd_${VERSION}_${platform}.app.zip" \
-        "Berd_${VERSION}_${platform}.dmg"
+        "Milan_${VERSION}_${platform}.app.zip" \
+        "Milan_${VERSION}_${platform}.dmg"
       call_archive="$(release_call_archive_name "$VERSION" "$platform")"
       printf '%s\n' "$call_archive" "$call_archive.sha256"
       ;;
@@ -50,8 +50,8 @@ platform_assets() {
       ;;
     linux-*)
       printf '%s\n' \
-        "Berd_${VERSION}_${platform}.AppImage" \
-        "Berd_${VERSION}_${platform}.deb"
+        "Milan_${VERSION}_${platform}.AppImage" \
+        "Milan_${VERSION}_${platform}.deb"
       ;;
   esac
   printf '%s\n' "$archive" "$archive.sig" "$archive.sha256" "$provenance"

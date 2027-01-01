@@ -21,12 +21,12 @@ test("dev installation restores the exact released bundle link and refuses unrel
     const released = join(
       root,
       "Custom Location",
-      "Berd.app",
+      "Milan.app",
       "Contents",
       "MacOS",
       "berd-call",
     );
-    mkdirSync(join(root, "Custom Location", "Berd.app", "Contents", "MacOS"), {
+    mkdirSync(join(root, "Custom Location", "Milan.app", "Contents", "MacOS"), {
       recursive: true,
     });
     symlinkSync("/usr/bin/true", released);

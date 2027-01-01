@@ -1030,7 +1030,7 @@ describe("McpAppView nested tool calls", () => {
           },
           locale: navigator.language,
           timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          userAgent: expect.stringMatching(/^berd\//),
+          userAgent: expect.stringMatching(/^milan\//),
           platform: "desktop",
           deviceCapabilities: {
             touch: false,

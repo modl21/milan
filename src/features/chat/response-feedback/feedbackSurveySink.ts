@@ -32,5 +32,5 @@ export type FeedbackSurveySinkEvent = FeedbackSurveySinkEventBase &
       }
   );
 
-/** Distribution-owned transport and ordering seam; stock Berd sends nothing. */
+/** Distribution-owned transport and ordering seam; stock Milan sends nothing. */
 export function feedbackSurveySink(_event: FeedbackSurveySinkEvent): void {}

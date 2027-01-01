@@ -199,7 +199,7 @@ impl GooseServeProcess {
                 command.env("GOOSE_DISTRO_DIR", &bundle.root_dir);
             }
         }
-        // Berd-managed installs: the lock-pinned bridge shims in `packages/bin`
+        // Milan-managed installs: the lock-pinned bridge shims in `packages/bin`
         // (or the `BERD_ACP_TOOLS_DIR` dev override), the private npm prefix
         // (copilot, amp-acp), and the managed Node runtime their
         // `#!/usr/bin/env node` shims run on — goosed spawns bridges from
@@ -212,7 +212,7 @@ impl GooseServeProcess {
 
         apply_shell_env_with_extended_path(&mut command, &shell_env, &prepend_dirs);
         // Set after the shell-env copy so same-named vars in the user's
-        // shell cannot clobber Berd-managed values.
+        // shell cannot clobber Milan-managed values.
         apply_goose_search_paths_env(&mut command, &shell_env, &prepend_dirs);
         #[cfg(feature = "berdctl")]
         apply_berdctl_env(
@@ -1295,7 +1295,7 @@ fn apply_runtime_goose_provider_env(command: &mut Command, runtime_config: &Runt
 }
 
 /// Goose reads DATABRICKS_HOST from its config file only when the env var is
-/// unset, so Berd's shell and runtime config layers would otherwise shadow it.
+/// unset, so Milan's shell and runtime config layers would otherwise shadow it.
 /// Removing the env var (rather than pinning the file's value) lets goose keep
 /// re-reading the file, so settings edits apply live and stay paired with the
 /// file-backed token. On a missing or invalid value the existing env is kept.
@@ -1499,7 +1499,7 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn windows_goosed_env_uses_extended_inherited_path_once() {
-        let prepended = PathBuf::from("C:\\Program Files\\Berd\\bin");
+        let prepended = PathBuf::from("C:\\Program Files\\Milan\\bin");
         let inherited = std::env::join_paths([PathBuf::from("C:\\Windows\\System32")])
             .expect("join inherited path")
             .to_string_lossy()

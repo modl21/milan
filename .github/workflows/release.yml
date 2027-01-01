@@ -1,4 +1,4 @@
-name: Berd Release
+name: Milan Release
 
 on:
   push:
@@ -209,7 +209,7 @@ jobs:
         run: |
           set -euo pipefail
           scripts/release/build-macos.sh
-          scripts/package-macos-dmg.sh release/macos/Berd.app release/macos/Berd.dmg
+          scripts/package-macos-dmg.sh release/macos/Milan.app release/macos/Milan.dmg
 
       - name: Sign, notarize, and staple the app through OIDC
         id: codesign
@@ -217,7 +217,7 @@ jobs:
         with:
           osx-codesign-role: ${{ secrets.OSX_CODESIGN_ROLE }}
           codesign-s3-bucket: ${{ secrets.CODESIGN_S3_BUCKET }}
-          unsigned-artifact-path: release/macos/Berd.dmg
+          unsigned-artifact-path: release/macos/Milan.dmg
           entitlements-plist-path: release/macos/entitlements.plist
           artifact-name: berd-${{ needs.setup.outputs.source_sha }}-${{ github.run_id }}-arm64
 
@@ -236,8 +236,8 @@ jobs:
             "$RUNNER_TEMP/release-assets" "$GITHUB_ENV"
 
           asset_dir="$RUNNER_TEMP/release-assets"
-          app_zip_name="Berd_${VERSION}_${PLATFORM}.app.zip"
-          dmg_name="Berd_${VERSION}_${PLATFORM}.dmg"
+          app_zip_name="Milan_${VERSION}_${PLATFORM}.app.zip"
+          dmg_name="Milan_${VERSION}_${PLATFORM}.dmg"
           ARCHIVE_NAME="$(source scripts/release/lib.sh; release_archive_name "$VERSION" "$PLATFORM")"
           CALL_ARCHIVE_NAME="$(source scripts/release/lib.sh; release_call_archive_name "$VERSION" "$PLATFORM")"
           just release-write-provenance "$SOURCE_SHA" "$VERSION" "$PLATFORM" "$asset_dir" \
@@ -248,7 +248,7 @@ jobs:
       - name: Attest staged macOS payload
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: ${{ runner.temp }}/release-assets/Berd_${{ env.VERSION }}_${{ env.PLATFORM }}.provenance.json
+          subject-path: ${{ runner.temp }}/release-assets/Milan_${{ env.VERSION }}_${{ env.PLATFORM }}.provenance.json
 
       - name: Upload immutable versioned assets
         env:
@@ -379,7 +379,7 @@ jobs:
       - name: Attest staged Windows payload
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: ${{ runner.temp }}/release-assets/Berd_${{ env.VERSION }}_${{ env.PLATFORM }}.provenance.json
+          subject-path: ${{ runner.temp }}/release-assets/Milan_${{ env.VERSION }}_${{ env.PLATFORM }}.provenance.json
 
       - name: Upload immutable versioned assets
         shell: bash
@@ -476,8 +476,8 @@ jobs:
           : "${built_deb:?Linux build produced no deb}"
           asset_dir="$RUNNER_TEMP/release-assets"
           mkdir -p "$asset_dir"
-          appimage_name="Berd_${VERSION}_${PLATFORM}.AppImage"
-          deb_name="Berd_${VERSION}_${PLATFORM}.deb"
+          appimage_name="Milan_${VERSION}_${PLATFORM}.AppImage"
+          deb_name="Milan_${VERSION}_${PLATFORM}.deb"
           cp "$built_deb" "$asset_dir/$deb_name"
           scripts/release/package-signed-updater-linux.sh \
             --appimage "$built_appimage" \
@@ -492,7 +492,7 @@ jobs:
       - name: Attest staged Linux payload
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: ${{ runner.temp }}/release-assets/Berd_${{ env.VERSION }}_${{ env.PLATFORM }}.provenance.json
+          subject-path: ${{ runner.temp }}/release-assets/Milan_${{ env.VERSION }}_${{ env.PLATFORM }}.provenance.json
 
       - name: Upload immutable versioned assets
         env:
@@ -502,8 +502,8 @@ jobs:
           archive_name="$(source scripts/release/lib.sh; release_archive_name "$VERSION" "$PLATFORM")"
           provenance_name="$(source scripts/release/lib.sh; release_provenance_name "$VERSION" "$PLATFORM")"
           scripts/release/github/upload-immutable-assets.sh "$REPOSITORY" "$TAG" \
-            "$asset_dir/Berd_${VERSION}_${PLATFORM}.AppImage" \
-            "$asset_dir/Berd_${VERSION}_${PLATFORM}.deb" \
+            "$asset_dir/Milan_${VERSION}_${PLATFORM}.AppImage" \
+            "$asset_dir/Milan_${VERSION}_${PLATFORM}.deb" \
             "$asset_dir/$archive_name" "$asset_dir/$archive_name.sig" \
             "$asset_dir/$archive_name.sha256" "$asset_dir/$provenance_name"
 

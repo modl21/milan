@@ -48,7 +48,7 @@ function parseArguments(argv) {
 function usage() {
   return `Usage: node scripts/e2e-run-contract.mjs --run-root <absolute-path> [options]
 
-Produces the cross-platform isolated Berd E2E environment and Tauri identifier overlay.
+Produces the cross-platform isolated Milan E2E environment and Tauri identifier overlay.
 
 Options:
   --run-id <id>          Defaults to the run-root basename
@@ -131,7 +131,7 @@ async function writeContract(contract) {
   await mkdir(contract.runRoot, { recursive: true });
   const config = {
     identifier: contract.identifier,
-    productName: `Berd E2E (${contract.runId})`,
+    productName: `Milan E2E (${contract.runId})`,
   };
   await writeFile(contract.configPath, `${JSON.stringify(config, null, 2)}\n`, {
     flag: "wx",

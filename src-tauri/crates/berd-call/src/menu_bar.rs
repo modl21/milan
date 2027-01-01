@@ -138,12 +138,12 @@ fn menu_model(state: &MenuState) -> Vec<MenuNode> {
         ..item("End Call", Some(MenuAction::Stop))
     };
     let Some(status) = state.status.as_ref() else {
-        return vec![item("Berd Call is starting…", None), SEPARATOR, end_call];
+        return vec![item("Milan Call is starting…", None), SEPARATOR, end_call];
     };
     let muted = status["muted"].as_bool().unwrap_or(false);
     let input_policy = input_policy(status);
     let tts = &status["session"]["tts"];
-    let mut nodes = vec![item("Berd Call", None)];
+    let mut nodes = vec![item("Milan Call", None)];
     for error in [
         &state.action_error,
         &state.catalog_error,
@@ -467,7 +467,7 @@ impl MenuTarget {
         }
         let image = NSImage::imageWithSystemSymbolName_accessibilityDescription(
             &NSString::from_str(symbol),
-            Some(&NSString::from_str("Berd Call")),
+            Some(&NSString::from_str("Milan Call")),
         );
         if let Some(button) = item.button(mtm) {
             button.setImage(image.as_deref());
@@ -958,7 +958,7 @@ mod tests {
             status: Some(status.clone()),
             ..MenuState::default()
         });
-        find(&nodes, "Berd Call");
+        find(&nodes, "Milan Call");
         let checked: Vec<_> = find(&nodes, "Speech Rate: 1.25×")
             .children
             .iter()

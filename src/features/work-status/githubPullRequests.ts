@@ -69,7 +69,7 @@ export async function fetchGitHubPullRequests(): Promise<GitHubPullRequestResult
       },
     ).catch((error) => {
       console.warn(
-        "Failed to associate pull requests with Berd projects:",
+        "Failed to associate pull requests with Milan projects:",
         error,
       );
       return {} as Record<string, string | null>;

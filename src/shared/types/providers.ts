@@ -40,7 +40,7 @@ export type ProviderCatalogEntry = Omit<
   bundledBridge?: boolean;
   supportsModelList?: boolean;
   modelSelectionHint?: string;
-  /** Where Berd learned about this provider's primary inventory/presentation. */
+  /** Where Milan learned about this provider's primary inventory/presentation. */
   catalogSource?: "setup" | "runtime" | "custom";
   /** Goose also exposes first-class setup behavior for this provider. */
   setupCatalogProvider?: boolean;

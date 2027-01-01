@@ -28,7 +28,7 @@ const reservedDeliveryIds = new Set<string>();
 
 export class BerdctlDeliveryAlreadyAcceptedError extends Error {
   constructor() {
-    super("The Berd delivery was already accepted.");
+    super("The Milan delivery was already accepted.");
     this.name = "BerdctlDeliveryAlreadyAcceptedError";
   }
 }

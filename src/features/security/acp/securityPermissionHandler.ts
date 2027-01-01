@@ -71,7 +71,7 @@ function isSecurityRequest(alertText: string): boolean {
  * ACP permission handler. Security findings (identified by the backend's
  * "🔒 Security Alert" marker) are surfaced to the user via a confirmation
  * chat-scoped confirmation panel; all other permission requests are
- * auto-approved to preserve Berd's
+ * auto-approved to preserve Milan's
  * existing no-friction tool behavior.
  *
  * When the alert lacks a human-readable explanation (ML-only detections),

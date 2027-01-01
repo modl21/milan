@@ -1,4 +1,4 @@
-# Berd code owners.
+# Milan code owners.
 #
 # `main` requires code-owner review, so this file is what makes that protection
 # real — without it, the rule matches nobody and passes trivially.

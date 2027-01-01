@@ -107,11 +107,12 @@ describe("saveDefaultProviderSelection", () => {
     mockGetClient.mockResolvedValue({
       goose: {
         GooseUnstableDefaultsSave: defaultsSave,
-        GooseUnstableDefaultsRead: vi
-          .fn()
-          .mockResolvedValue({ providerId: "openai", modelId: "gpt-4o" }),
+        GooseUnstableDefaultsRead: vi.fn().mockResolvedValue({
+          providerId: "custom_venice",
+          modelId: "gpt-4o",
+        }),
         GooseUnstableProvidersConfigStatus: vi.fn().mockResolvedValue({
-          statuses: [{ providerId: "openai", isConfigured: true }],
+          statuses: [{ providerId: "custom_venice", isConfigured: true }],
         }),
       },
     } as never);
@@ -138,24 +139,26 @@ describe("saveDefaultProviderSelection", () => {
     });
     useProviderModelCacheStore.setState({ refreshProviderModels });
 
-    await expect(saveDefaultProviderSelection("openai")).resolves.toEqual({
-      providerId: "openai",
+    await expect(
+      saveDefaultProviderSelection("custom_venice"),
+    ).resolves.toEqual({
+      providerId: "custom_venice",
       modelId: "gpt-4o",
       modelName: "gpt-4o",
     });
 
     expect(defaultsSave).toHaveBeenCalledWith({
-      providerId: "openai",
+      providerId: "custom_venice",
       modelId: "gpt-4o",
     });
     expect(mockSetStoredModelPreference).toHaveBeenCalledWith("goose", {
-      providerId: "openai",
+      providerId: "custom_venice",
       modelId: "gpt-4o",
       modelName: "gpt-4o",
     });
     expect(useDefaultProviderReadinessStore.getState().readiness).toEqual({
       status: "ready",
-      providerId: "openai",
+      providerId: "custom_venice",
       modelId: "gpt-4o",
     });
   });
@@ -209,6 +212,16 @@ describe("saveDefaultProviderSelectionFromConfiguredProvider", () => {
       },
     });
     useProviderCatalogStore.getState().mergeEntries([
+      {
+        id: "custom_venice",
+        displayName: "Venice.ai",
+        category: "model",
+        description: "Venice models",
+        setupMethod: "config_fields",
+        group: "default",
+        catalogSource: "custom",
+        customProvider: true,
+      },
       {
         id: "openai",
         displayName: "OpenAI",
@@ -285,19 +298,19 @@ describe("saveDefaultProviderSelectionFromConfiguredProvider", () => {
 
   it("restores a provider with a stored Goose credential and skips ambient providers", async () => {
     mockClientWithStatuses(
-      [status("lmstudio", true), status("openai", true)],
-      [secret("openai")],
+      [status("lmstudio", true), status("custom_venice", true)],
+      [secret("custom_venice")],
     );
 
     await expect(
       saveDefaultProviderSelectionFromConfiguredProvider(),
     ).resolves.toEqual({
-      providerId: "openai",
+      providerId: "custom_venice",
       modelId: "gpt-4o",
       modelName: "gpt-4o",
     });
     expect(defaultsSave).toHaveBeenCalledWith({
-      providerId: "openai",
+      providerId: "custom_venice",
       modelId: "gpt-4o",
     });
   });
@@ -311,21 +324,24 @@ describe("saveDefaultProviderSelectionFromConfiguredProvider", () => {
     expect(defaultsSave).not.toHaveBeenCalled();
   });
 
-  it("discovers a status-configured provider without making it a recovery candidate", async () => {
-    const statuses = [status("lmstudio", true)];
+  it("discovers and recovers a status-configured Venice provider", async () => {
+    const statuses = [status("custom_venice", true)];
     mockClientWithStatuses(statuses);
 
     await expect(getModelDiscoveryProviderIds(statuses)).resolves.toContain(
-      "lmstudio",
+      "custom_venice",
     );
     await expect(
       saveDefaultProviderSelectionFromConfiguredProvider(),
-    ).resolves.toBeNull();
-    expect(defaultsSave).not.toHaveBeenCalled();
+    ).resolves.toEqual({
+      providerId: "custom_venice",
+      modelId: "gpt-4o",
+      modelName: "gpt-4o",
+    });
   });
 
-  it("preserves status-based discovery when secrets cannot be listed", async () => {
-    const statuses = [status("lmstudio", true)];
+  it("preserves status-based discovery when secrets can be listed", async () => {
+    const statuses = [status("custom_venice", true)];
     mockClientWithStatuses(statuses);
     const client = await mockGetClient();
     vi.mocked(client.goose.GooseUnstableProvidersSecretsList).mockRejectedValue(
@@ -333,14 +349,14 @@ describe("saveDefaultProviderSelectionFromConfiguredProvider", () => {
     );
 
     await expect(getModelDiscoveryProviderIds(statuses)).resolves.toContain(
-      "lmstudio",
+      "custom_venice",
     );
   });
 
   it("bounds secret lookup before returning status-based discovery", async () => {
     vi.useFakeTimers();
     try {
-      const statuses = [status("lmstudio", true)];
+      const statuses = [status("custom_venice", true)];
       mockClientWithStatuses(statuses);
       const client = await mockGetClient();
       vi.mocked(client.goose.GooseUnstableProvidersSecretsList).mockReturnValue(
@@ -355,18 +371,18 @@ describe("saveDefaultProviderSelectionFromConfiguredProvider", () => {
       await vi.advanceTimersByTimeAsync(
         MODEL_DISCOVERY_SECRET_LOOKUP_TIMEOUT_MS,
       );
-      expect(discovered).toContain("lmstudio");
+      expect(discovered).toContain("custom_venice");
     } finally {
       vi.useRealTimers();
     }
   });
 
-  it("discovers an aliased OAuth credential when Goose's field status misses it", async () => {
+  it("discovers a Venice credential when Goose's field status misses it", async () => {
     const statuses = [status("lmstudio", false)];
-    mockClientWithStatuses(statuses, [secret("databricks")]);
+    mockClientWithStatuses(statuses, [secret("custom_venice")]);
 
     await expect(getModelDiscoveryProviderIds(statuses)).resolves.toContain(
-      "databricks_v2",
+      "custom_venice",
     );
     await expect(
       saveDefaultProviderSelectionFromConfiguredProvider(),
@@ -384,20 +400,20 @@ describe("saveDefaultProviderSelectionFromConfiguredProvider", () => {
       },
     });
     mockClientWithStatuses(
-      [status("lmstudio", true), status("databricks_v2", true)],
+      [status("lmstudio", true), status("custom_venice", true)],
       [],
     );
 
     await expect(
       saveDefaultProviderSelectionFromConfiguredProvider(),
     ).resolves.toEqual({
-      providerId: "databricks_v2",
-      modelId: "goose-gpt-5-5",
-      modelName: "GPT-5.5",
+      providerId: "custom_venice",
+      modelId: "gpt-4o",
+      modelName: "gpt-4o",
     });
     expect(defaultsSave).toHaveBeenCalledWith({
-      providerId: "databricks_v2",
-      modelId: "goose-gpt-5-5",
+      providerId: "custom_venice",
+      modelId: "gpt-4o",
     });
   });
 });

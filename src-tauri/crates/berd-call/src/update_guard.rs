@@ -1,4 +1,4 @@
-//! Coordinates a running standalone call with installation of a Berd app or standalone CLI update.
+//! Coordinates a running standalone call with installation of a Milan app or standalone CLI update.
 
 use fs2::FileExt;
 use std::fs::{File, OpenOptions};
@@ -10,7 +10,7 @@ fn lock_file() -> io::Result<File> {
     // TMPDIR, but both have the same home directory.
     let home = std::env::var_os("HOME")
         .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "HOME is unavailable"))?;
-    let directory = std::path::PathBuf::from(home).join("Library/Caches/Berd");
+    let directory = std::path::PathBuf::from(home).join("Library/Caches/Milan");
     std::fs::create_dir_all(&directory)?;
     let path = directory.join("berd-call-app-update.lock");
     lock_file_at(&path)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Berd remote backend bootstrap. Delivered over ssh stdin as
+# Milan remote backend bootstrap. Delivered over ssh stdin as
 # `bash -s -- <nonce> <mode> [<b64arg>] [<b64goosepath>]` so no script text,
 # secret, or user path ever appears in remote argv.
 #
@@ -87,7 +87,7 @@ resolve_goose_bin() {
 # Returns an OS-provided process identity that remains stable for the lifetime
 # of a PID. Linux exposes an exact boot-relative start tick; BSD/macOS ps
 # exposes the process start timestamp and command. The value is persisted and
-# must match before Berd ever signals the recorded PID.
+# must match before Milan ever signals the recorded PID.
 process_identity() {
   identity_pid="$1"
   if [ -r "/proc/$identity_pid/stat" ]; then
@@ -169,7 +169,7 @@ cleanup_daemon_mutation() {
   release_daemon_lock
 }
 
-# Ticket clients also hold daemon.lock for the full mutation. Older Berd
+# Ticket clients also hold daemon.lock for the full mutation. Older Milan
 # clients know only this path, so retaining it as a compatibility gate makes
 # mixed-version rollouts mutually exclusive in both acquisition orders. The
 # ticket remains the generation-safe ordering protocol for current clients.
@@ -357,7 +357,7 @@ acquire_daemon_lock() {
   exit 46
 }
 
-# Fills rec_* from $RECORD. v3 records retain a process identity so Berd can
+# Fills rec_* from $RECORD. v3 records retain a process identity so Milan can
 # stop them during migration, but only v4 records carry a reusable launch spec.
 # Older records cannot authorize reuse or termination.
 read_record() {

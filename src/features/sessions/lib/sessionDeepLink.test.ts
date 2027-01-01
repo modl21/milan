@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createSessionDeepLink, parseSessionDeepLink } from "./sessionDeepLink";
 
 describe("createSessionDeepLink", () => {
-  it("creates a Berd session link", () => {
+  it("creates a Milan session link", () => {
     expect(createSessionDeepLink("session-1")).toBe("berd://session/session-1");
   });
 

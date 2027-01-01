@@ -1,5 +1,5 @@
 //! One-time compatibility copy from the pre-rename Goose Internal app-owned
-//! directories to Berd's app-owned directories.
+//! directories to Milan's app-owned directories.
 //!
 //! The upstream goose backend still owns `~/.goose`, `GOOSE_*`, and its
 //! `Block/goose` config/state paths. This module only copies Tauri desktop app
@@ -71,7 +71,7 @@ struct AppDataMigrationSummary {
     failed: usize,
 }
 
-/// Copy old app-owned local data before Berd services open files in the new
+/// Copy old app-owned local data before Milan services open files in the new
 /// location. Failures are logged and non-fatal so a single locked/cache file
 /// does not prevent app startup.
 pub(crate) fn legacy_layout_database_exists<R: Runtime>(
@@ -105,7 +105,7 @@ pub(crate) fn migrate_legacy_app_data<R: Runtime>(app: &AppHandle<R>) {
 
     let summary = migrate_legacy_app_data_for_pairs(&pairs);
     log::info!(
-        "Berd app data migration complete: copied={}, skipped_missing={}, skipped_existing={}, skipped_invalid={}, failed={}",
+        "Milan app data migration complete: copied={}, skipped_missing={}, skipped_existing={}, skipped_invalid={}, failed={}",
         summary.copied,
         summary.skipped_missing,
         summary.skipped_existing,
@@ -271,7 +271,7 @@ fn migrate_layout_database(pair: &DirectoryPair, summary: &mut AppDataMigrationS
     }
 
     // Copying only the WAL sidecar without its main database can create an
-    // unusable target. If the Berd DB already exists, the existing Berd state
+    // unusable target. If the Milan DB already exists, the existing Milan state
     // wins and all SQLite sidecars are skipped together.
     let current_db_path = pair.current.join(CURRENT_LAYOUT_DATABASE);
     if sqlite_target_paths(pair).any(|path| path.exists()) {
@@ -280,7 +280,7 @@ fn migrate_layout_database(pair: &DirectoryPair, summary: &mut AppDataMigrationS
             .count();
         summary.skipped_existing += skipped.max(1);
         log::info!(
-            "Skipping legacy app data migration for layout_database: Berd database or sidecar already exists ({})",
+            "Skipping legacy app data migration for layout_database: Milan database or sidecar already exists ({})",
             current_db_path.display()
         );
         return;
@@ -337,8 +337,8 @@ fn sqlite_file_names() -> Vec<(&'static str, String, String)> {
 fn migrate_local_data_dir(pair: &DirectoryPair, summary: &mut AppDataMigrationSummary) {
     // On Linux/Windows Tauri defaults the webview data directory to
     // `<local_data_dir>/<app_identifier>`. Copy the old app's whole local data
-    // directory into Berd's local data directory, but do it per child so any
-    // existing Berd-created state still wins.
+    // directory into Milan's local data directory, but do it per child so any
+    // existing Milan-created state still wins.
     let metadata = match fs::symlink_metadata(&pair.old) {
         Ok(metadata) => metadata,
         Err(error) if error.kind() == io::ErrorKind::NotFound => {
@@ -502,7 +502,7 @@ fn migrate_candidate(candidate: &CopyCandidate, summary: &mut AppDataMigrationSu
         Ok(_) => {
             summary.skipped_existing += 1;
             log::info!(
-                "Skipping legacy app data migration for {}: Berd target already exists ({})",
+                "Skipping legacy app data migration for {}: Milan target already exists ({})",
                 candidate.label,
                 candidate.current_path.display()
             );

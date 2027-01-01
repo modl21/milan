@@ -47,7 +47,7 @@ if gh release view "$TAG" --repo "$REPOSITORY" >/dev/null 2>&1; then
     release_error "existing versioned release must not be a draft: $TAG"
     exit 1
   }
-  [[ "$existing_name" == "Berd v$VERSION" ]] || {
+  [[ "$existing_name" == "Milan v$VERSION" ]] || {
     release_error "existing release title mismatch: $existing_name"
     exit 1
   }
@@ -65,7 +65,7 @@ else
     --repo "$REPOSITORY" \
     --verify-tag \
     --target "$SOURCE_SHA" \
-    --title "Berd v$VERSION" \
+    --title "Milan v$VERSION" \
     --notes "$notes" \
     "${prerelease[@]+"${prerelease[@]}"}"
 fi

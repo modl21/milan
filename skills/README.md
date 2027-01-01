@@ -1,10 +1,10 @@
-# Public Berd skills
+# Public Milan skills
 
-This directory contains portable Agent Skills published by the Berd project for
+This directory contains portable Agent Skills published by the Milan project for
 independent installation. These are different from:
 
-- `.agents/skills/`, which contains contributor workflows for working on Berd
-- `distro/skills/`, which contains skills bundled with the Berd application
+- `.agents/skills/`, which contains contributor workflows for working on Milan
+- `distro/skills/`, which contains skills bundled with the Milan application
 
 ## Buzz Handoff
 

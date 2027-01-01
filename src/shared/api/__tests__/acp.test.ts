@@ -363,7 +363,7 @@ describe("acpSendMessage", () => {
   });
 
   it("sends the berdctl preamble under berd_app_context when available", async () => {
-    mockGetBerdctlPreamble.mockReturnValue("[Berd]\nberdctl is on your PATH.");
+    mockGetBerdctlPreamble.mockReturnValue("[Milan]\nberdctl is on your PATH.");
 
     const sessionRegistry = await import("../acpSessionRegistry");
     const { acpSendMessage } = await import("../acp");
@@ -380,7 +380,7 @@ describe("acpSendMessage", () => {
     expect(mockAppendSessionSystemPrompt).toHaveBeenCalledWith(
       "acp-session-preamble",
       "berd_app_context",
-      "[Berd]\nberdctl is on your PATH.",
+      "[Milan]\nberdctl is on your PATH.",
     );
   });
 
@@ -410,7 +410,7 @@ describe("acpSendMessage", () => {
   });
 
   it("hands the berdctl preamble off in-band for external agents, before the persona", async () => {
-    mockGetBerdctlPreamble.mockReturnValue("[Berd]\nberdctl is on your PATH.");
+    mockGetBerdctlPreamble.mockReturnValue("[Milan]\nberdctl is on your PATH.");
 
     const sessionRegistry = await import("../acpSessionRegistry");
     const { __resetAllPersonaHandoffs } = await import("../acpPersonaHandoff");
@@ -438,7 +438,7 @@ describe("acpSendMessage", () => {
   });
 
   it("hands the berdctl preamble off for external agents even without a persona", async () => {
-    mockGetBerdctlPreamble.mockReturnValue("[Berd]\nberdctl is on your PATH.");
+    mockGetBerdctlPreamble.mockReturnValue("[Milan]\nberdctl is on your PATH.");
 
     const sessionRegistry = await import("../acpSessionRegistry");
     const { __resetAllPersonaHandoffs } = await import("../acpPersonaHandoff");

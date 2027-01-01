@@ -1,4 +1,4 @@
-# Build a native Windows Berd bundle with real sidecars staged.
+# Build a native Windows Milan bundle with real sidecars staged.
 #
 # This is the Windows counterpart to the Unix `just bundle` / `bundle-debug`
 # recipes. Those recipes run the POSIX prepare-*-sidecar.sh scripts directly,
@@ -37,7 +37,7 @@ if ([string]::IsNullOrWhiteSpace($pnpm)) {
 }
 Assert-PnpmReady
 
-$repoRoot = Get-BerdRepoRoot
+$repoRoot = Get-MilanRepoRoot
 Set-Location $repoRoot
 $targetTriple = "x86_64-pc-windows-msvc"
 $targetDir = Get-TauriCargoTargetDir
@@ -86,7 +86,7 @@ try {
 
 Write-WindowsDevInfo "Resolving application version from Git metadata."
 $resolvedVersion = Resolve-AppVersion $Version
-Write-WindowsDevInfo "Building Berd $($resolvedVersion.Version) ($($resolvedVersion.RichVersion))."
+Write-WindowsDevInfo "Building Milan $($resolvedVersion.Version) ($($resolvedVersion.RichVersion))."
 
 $env:CARGO_TARGET_DIR = $targetDir
 $env:BERD_APP_VERSION = $resolvedVersion.RichVersion
@@ -109,7 +109,7 @@ $baseFeatures = @("berdctl")
 if ($Debug) {
     $baseFeatures += "devtools"
 }
-$features = Get-BerdAppFeatures -BaseFeatures $baseFeatures
+$features = Get-MilanAppFeatures -BaseFeatures $baseFeatures
 
 # Build the config overlay. Keep main's bundle target and updater controls;
 # debug bundles also fold in the base config with devtools enabled. Write
@@ -126,10 +126,10 @@ if ($Debug) {
     # carries its bundle.externalBin (which includes catch) and would REPLACE
     # the Windows overlay's catch-free array — re-breaking the Windows contract.
     # So pin externalBin to the Windows contract in the same overlay.
-    $baseConfig = Read-JsonFile (Join-Path (Join-Path (Get-BerdRepoRoot) "src-tauri") "tauri.conf.json")
+    $baseConfig = Read-JsonFile (Join-Path (Join-Path (Get-MilanRepoRoot) "src-tauri") "tauri.conf.json")
     $baseConfig.version = $resolvedVersion.RichVersion
     $baseConfig.app.windows[0] | Add-Member -NotePropertyName devtools -NotePropertyValue $true -Force
-    $windowsConf = Read-JsonFile (Join-Path (Join-Path (Get-BerdRepoRoot) "src-tauri") "tauri.windows.conf.json")
+    $windowsConf = Read-JsonFile (Join-Path (Join-Path (Get-MilanRepoRoot) "src-tauri") "tauri.windows.conf.json")
     $baseConfig.bundle.externalBin = (Get-ObjectValue (Get-ObjectValue $windowsConf "bundle") "externalBin")
     $configJson = $baseConfig | ConvertTo-Json -Depth 32
 } else {
@@ -185,7 +185,7 @@ function Assert-WindowsBundleVersion {
         [Parameter(Mandatory = $true)][string]$BundleType
     )
 
-    $appPath = Join-Path $TargetDir "$TargetTriple\release\Berd.exe"
+    $appPath = Join-Path $TargetDir "$TargetTriple\release\Milan.exe"
     if (-not (Test-Path -LiteralPath $appPath -PathType Leaf)) {
         throw "Built application executable not found: $appPath"
     }
@@ -195,9 +195,9 @@ function Assert-WindowsBundleVersion {
     }
 
     $bundlePattern = if ($BundleType -eq "nsis") {
-        "Berd_${ExpectedVersion}_x64-setup.exe"
+        "Milan_${ExpectedVersion}_x64-setup.exe"
     } else {
-        "Berd_${ExpectedVersion}_x64_en-US.msi"
+        "Milan_${ExpectedVersion}_x64_en-US.msi"
     }
     $bundlePath = Join-Path $BundleDir $bundlePattern
     if (-not (Test-Path -LiteralPath $bundlePath -PathType Leaf)) {

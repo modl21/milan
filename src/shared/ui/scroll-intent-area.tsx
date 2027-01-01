@@ -22,7 +22,7 @@ function assignForwardedRef<T>(ref: ForwardedRef<T>, value: T | null) {
   }
 }
 
-/** Native scrolling surface that reveals Berd's subtle scrollbar on user scroll intent. */
+/** Native scrolling surface that reveals Milan's subtle scrollbar on user scroll intent. */
 export const ScrollIntentArea = forwardRef<
   HTMLDivElement,
   ComponentPropsWithoutRef<"div">

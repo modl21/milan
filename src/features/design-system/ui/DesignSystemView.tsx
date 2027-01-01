@@ -262,8 +262,8 @@ const componentPageDescriptions: Partial<Record<string, string>> = {
     "A layout primitive for fixed-ratio media and previews that should resize predictably across containers.",
   Avatar:
     "Compact identity marks for people, agents, and entities, including fallback behavior.",
-  "Berd Loader":
-    "Branded Berd activity mark for startup, active sessions, and agent work states.",
+  "Milan Loader":
+    "Branded Milan activity mark for startup, active sessions, and agent work states.",
   Breadcrumb:
     "Hierarchy trails for wayfinding through nested pages and object detail surfaces.",
   Calendar:
@@ -293,8 +293,8 @@ const componentPageDescriptions: Partial<Record<string, string>> = {
   "File Context Menu":
     "File-specific action menu composition for copying paths and related file operations.",
   Form: "Form composition primitives that connect fields, labels, descriptions, and validation messages.",
-  "Berd Logo":
-    "Animated Berd brand mark wrapper around the shared icon asset. The sidebar uses the icon directly, so this wrapper currently has no product imports.",
+  "Milan Logo":
+    "Animated Milan brand mark wrapper around the shared icon asset. The sidebar uses the icon directly, so this wrapper currently has no product imports.",
   "Hover Card":
     "Hover-triggered supporting information with popover surface and motion tokens.",
   "Image Lightbox":
@@ -2124,9 +2124,9 @@ function ThemeControls() {
           <SelectValue placeholder="Theme" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="system">System · Berd Default</SelectItem>
-          <SelectItem value="light">Light · Berd Light</SelectItem>
-          <SelectItem value="dark">Dark · Berd Dark</SelectItem>
+          <SelectItem value="system">System · Milan Default</SelectItem>
+          <SelectItem value="light">Light · Milan Light</SelectItem>
+          <SelectItem value="dark">Dark · Milan Dark</SelectItem>
         </SelectContent>
       </Select>
 
@@ -2329,8 +2329,8 @@ const componentPreviewRenderers: Record<string, () => React.ReactNode> = {
       <AvatarFallback>MG</AvatarFallback>
     </Avatar>
   ),
-  "Berd Loader": () => <BerdLoader size={70} />,
-  "Berd Loader Inline": () => <BerdLoaderInline size={70} />,
+  "Milan Loader": () => <BerdLoader size={70} />,
+  "Milan Loader Inline": () => <BerdLoaderInline size={70} />,
   Breadcrumb: () => (
     <Breadcrumb>
       <BreadcrumbList>
@@ -2339,7 +2339,7 @@ const componentPreviewRenderers: Record<string, () => React.ReactNode> = {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbCurrentPage>Berd</BreadcrumbCurrentPage>
+          <BreadcrumbCurrentPage>Milan</BreadcrumbCurrentPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -2505,13 +2505,13 @@ const componentPreviewRenderers: Record<string, () => React.ReactNode> = {
   Form: () => (
     <FormItem className="w-72">
       <Label htmlFor="design-system-form-preview">Workspace name</Label>
-      <Input id="design-system-form-preview" defaultValue="Berd" />
+      <Input id="design-system-form-preview" defaultValue="Milan" />
       <p className="text-sm text-muted-foreground">
         Helper text and validation share form slots.
       </p>
     </FormItem>
   ),
-  "Berd Logo": () => <BerdLogo />,
+  "Milan Logo": () => <BerdLogo />,
   "Hover Card": () => (
     <HoverCard>
       <HoverCardTrigger asChild>
@@ -2535,7 +2535,7 @@ const componentPreviewRenderers: Record<string, () => React.ReactNode> = {
   "Input Group": () => (
     <InputGroup className="w-80">
       <InputGroupAddon>@</InputGroupAddon>
-      <InputGroupInput defaultValue="Berd" />
+      <InputGroupInput defaultValue="Milan" />
     </InputGroup>
   ),
   "Input OTP": () => (
@@ -3050,7 +3050,7 @@ function OverviewPage() {
   return (
     <>
       <PageIntro
-        title="Berd design system inventory"
+        title="Milan design system inventory"
         description="A small internal map of components, theme behavior, token values, and style drift. Component facts now come from a generated manifest."
       />
       <div className="grid gap-4 md:grid-cols-4">
@@ -3330,7 +3330,7 @@ function ButtonPage() {
     <>
       <PageIntro
         title="Button"
-        description="Button variants and sizes running inside the real Berd app shell, with the active theme and primary color applied."
+        description="Button variants and sizes running inside the real Milan app shell, with the active theme and primary color applied."
       />
       <ComponentSpec name="Button" />
 
@@ -3507,7 +3507,7 @@ function ButtonGroupPage() {
       <ComponentSpec name="Button Group" />
 
       <ComponentPlayground
-        description="This is the shadcn-studio Button Group component using Berd Button children."
+        description="This is the shadcn-studio Button Group component using Milan Button children."
         preview={
           <ButtonGroup
             orientation={playgroundOrientation}
@@ -3626,10 +3626,10 @@ function BerdLoaderPage() {
   return (
     <>
       <PageIntro
-        title="Berd Loader"
-        description="Branded Berd activity mark for startup, active sessions, and agent work states."
+        title="Milan Loader"
+        description="Branded Milan activity mark for startup, active sessions, and agent work states."
       />
-      <ComponentSpec name="Berd Loader" />
+      <ComponentSpec name="Milan Loader" />
 
       <ComponentPlayground
         description="Inspect the inline SVG loader in its animated, reduced-motion, decorative, and labeled states. The mark inherits currentColor from its surrounding context."
@@ -3744,10 +3744,10 @@ function BerdLoaderInlinePage() {
   return (
     <>
       <PageIntro
-        title="Berd Loader Inline"
-        description="In-app activity mark for running sessions — left nav rows, the quick switcher, and the responding pill. A separate copy of Berd Loader so its animation can be tuned for small, repeated, in-app placements without changing the startup loader."
+        title="Milan Loader Inline"
+        description="In-app activity mark for running sessions — left nav rows, the quick switcher, and the responding pill. A separate copy of Milan Loader so its animation can be tuned for small, repeated, in-app placements without changing the startup loader."
       />
-      <ComponentSpec name="Berd Loader Inline" />
+      <ComponentSpec name="Milan Loader Inline" />
 
       <ComponentPlayground
         description="Inspect the in-app inline loader at the small sizes it actually renders in product. The mark inherits currentColor from its surrounding context."
@@ -4042,7 +4042,7 @@ function ToggleGroupPage() {
     <>
       <PageIntro
         title="Toggle Group"
-        description="Adjacent choice controls for short options with Radix keyboard behavior and Berd tokens."
+        description="Adjacent choice controls for short options with Radix keyboard behavior and Milan tokens."
       />
       <ComponentSpec name="Toggle Group" />
 
@@ -4183,7 +4183,7 @@ function SelectPage() {
     <>
       <PageIntro
         title="Select"
-        description="Single-value choice controls backed by Radix state and Berd overlay tokens."
+        description="Single-value choice controls backed by Radix state and Milan overlay tokens."
       />
       <ComponentSpec name="Select" />
 
@@ -4755,7 +4755,7 @@ function FormPage() {
 }
 
 function BerdLogoPage() {
-  return <GenericComponentPage name="Berd Logo" />;
+  return <GenericComponentPage name="Milan Logo" />;
 }
 
 function HoverCardPage() {
@@ -4785,7 +4785,7 @@ function ImageLightboxPage() {
             </Button>
             <ImageLightbox
               src={src}
-              alt="Berd image preview"
+              alt="Milan image preview"
               downloadFilename="berd-preview"
               open={open}
               onOpenChange={setOpen}
@@ -4981,7 +4981,7 @@ function RadioGroupPage() {
                 id="radio-group-playground-option"
                 value="option"
                 label="Allow interruptions"
-                description="Listen while Berd is speaking."
+                description="Listen while Milan is speaking."
                 disabled={disabled}
               />
             ) : (
@@ -5087,7 +5087,7 @@ function SessionActivityIndicatorPage() {
     <>
       <PageIntro
         title="Session Activity Indicator"
-        description="Four dots move while a chat works (distant bird by default; shuffle and Berd beak are Appearance options), then gather into one dot when it has unread output. Shape—not color—distinguishes the states."
+        description="Four dots move while a chat works (distant bird by default; shuffle and Milan beak are Appearance options), then gather into one dot when it has unread output. Shape—not color—distinguishes the states."
       />
       <ComponentSpec name="Session Activity Indicator" />
       <ComponentPlayground
@@ -5128,7 +5128,7 @@ function SessionActivityIndicatorPage() {
             options: [
               { label: "Distant bird", value: "bird" },
               { label: "Shuffle", value: "shuffle" },
-              { label: "Berd beak", value: "beak" },
+              { label: "Milan beak", value: "beak" },
             ],
             onChange: (value) => setMotionStyle(value as SessionActivityStyle),
           },

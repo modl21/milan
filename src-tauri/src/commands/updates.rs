@@ -499,7 +499,7 @@ fn reconcile_persisted_state(
         state.selected_feed = running_channel.to_string();
         state.pending_install = None;
         state.waiting_for_main = None;
-        notice = Some("The saved release choice is no longer available. Berd kept this build on its current release.".to_string());
+        notice = Some("The saved release choice is no longer available. Milan kept this build on its current release.".to_string());
     }
 
     if let Some(pending) = &state.pending_install {
@@ -890,7 +890,7 @@ pub async fn confirm_channel_switch(
         state.persist(&persisted)?;
         return Ok(ConfirmChannelSwitchResult {
             runtime: state.runtime_from(&persisted),
-            waiting_message: Some("One part of this release isn't in the target release yet. Berd will stop updates from the current release and finish the switch as soon as a compatible release ships — you don't need to do anything.".to_string()),
+            waiting_message: Some("One part of this release isn't in the target release yet. Milan will stop updates from the current release and finish the switch as soon as a compatible release ships — you don't need to do anything.".to_string()),
         });
     }
 
@@ -1027,7 +1027,7 @@ pub async fn cancel_channel_switch(
 /// into the running bundle's existing path, so an install that still carries
 /// a legacy name (e.g. "Goose 2.app" from a pre-rename Managed Software
 /// Center install) would keep that name after every update. This renames such
-/// a bundle in place to `Berd.app`, schedules a relaunch from the renamed
+/// a bundle in place to `Milan.app`, schedules a relaunch from the renamed
 /// path, and exits; it returns `false` when no rename applies (canonical or
 /// user-customized names) and the caller should fall back to the standard
 /// restart.

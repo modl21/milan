@@ -33,7 +33,7 @@ an installed sirittsd voice; omitting its voice or language fails startup with
 setup guidance. There is no fallback to OpenAI or another cloud engine. Pocket
 requires an explicit self-contained bundle
 containing its ONNX/tokenizer assets and `voices/<id>.wav`; it never searches a
-Berd cache. macOS STT uses the current locale and requires its model to be
+Milan cache. macOS STT uses the current locale and requires its model to be
 installed before startup; an unavailable model fails startup with installation
 guidance. Parakeet requires an explicit self-contained bundle.
 OpenAI credentials and optional endpoint/model configuration come only from the

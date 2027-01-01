@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { areSkillPinIdsEquivalent } from "./skillPinIdentity";
 
 describe("areSkillPinIdsEquivalent", () => {
-  it("matches a legacy bundled Personal id to its Berd app id", () => {
+  it("matches a legacy bundled Personal id to its Milan app id", () => {
     expect(
       areSkillPinIdsEquivalent(
         "global:/Users/test/.agents/skills/agent-builder",
@@ -24,8 +24,8 @@ describe("areSkillPinIdsEquivalent", () => {
   it("normalizes SKILL.md suffixes and path separators", () => {
     expect(
       areSkillPinIdsEquivalent(
-        "app:C:\\Users\\test\\Berd\\skills\\goose-help\\SKILL.md",
-        "app:C:/Users/test/Berd/skills/goose-help",
+        "app:C:\\Users\\test\\Milan\\skills\\goose-help\\SKILL.md",
+        "app:C:/Users/test/Milan/skills/goose-help",
         null,
       ),
     ).toBe(true);

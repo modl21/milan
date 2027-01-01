@@ -9,7 +9,7 @@ usage() {
   cat <<'USAGE'
 Usage: scripts/ensure-local-goose.sh [--print-bin | --check-bin]
 
-Syncs and builds the pinned Goose backend checkout for Berd development.
+Syncs and builds the pinned Goose backend checkout for Milan development.
 By default, the repo root goose-backend.lock.json controls the upstream repo,
 ref, commit, cargo package, and binary name.
 
@@ -112,7 +112,7 @@ fail_or_skip() {
 #
 # Pinning a dedicated cargo target dir keeps the managed upstream Goose
 # checkout isolated from this repo's Tauri workspace. A dedicated target dir
-# under the dev cache root preserves the shared-cache benefit across Berd
+# under the dev cache root preserves the shared-cache benefit across Milan
 # worktrees (they still all hit the same location) without ever sharing with
 # src-tauri or any other workspace that honours `$HOME/.cargo/config.toml`'s
 # `[build] target-dir`.

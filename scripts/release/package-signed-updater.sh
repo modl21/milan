@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Extract and verify a signed/notarized/stapled Berd.app.zip, archive the signed
+# Extract and verify a signed/notarized/stapled Milan.app.zip, archive the signed
 # app with an architecture-qualified updater filename, and sign that archive
 # with the Tauri updater key. CI-neutral: callers provide paths and secrets.
 
@@ -8,7 +8,7 @@ set -euo pipefail
 usage() {
   cat >&2 <<'USAGE'
 Usage: scripts/release/package-signed-updater.sh \
-  --app-zip <signed-Berd.app.zip> \
+  --app-zip <signed-Milan.app.zip> \
   --version <semver> \
   --platform <darwin-aarch64> \
   --output-dir <directory>
@@ -91,7 +91,7 @@ fi
 ARCHIVE_NAME="$(release_archive_name "$VERSION" "$PLATFORM")"
 ARCHIVE="$OUTPUT_DIR/$ARCHIVE_NAME"
 rm -f "$ARCHIVE" "$ARCHIVE.sig" "$ARCHIVE.sha256"
-# Keep Berd.app at the archive root; that is the bundle shape tauri-plugin-updater
+# Keep Milan.app at the archive root; that is the bundle shape tauri-plugin-updater
 # atomically installs on macOS.
 # macOS tar otherwise injects AppleDouble `._*` entries for extended
 # attributes; Tauri's raw tar extractor cannot unpack the root-level entry.

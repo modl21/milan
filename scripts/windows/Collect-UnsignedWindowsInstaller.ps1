@@ -1,5 +1,5 @@
 param(
-    [string]$OutputPath = "release/windows/Berd-unsigned-setup.exe"
+    [string]$OutputPath = "release/windows/Milan-unsigned-setup.exe"
 )
 
 $ErrorActionPreference = "Stop"
@@ -12,7 +12,7 @@ if ($installers.Count -ne 1) {
     throw "Windows bundle produced $($installers.Count) NSIS installers under $nsisDir; expected exactly one."
 }
 
-$outputFullPath = [System.IO.Path]::GetFullPath((Join-Path (Get-BerdRepoRoot) $OutputPath))
+$outputFullPath = [System.IO.Path]::GetFullPath((Join-Path (Get-MilanRepoRoot) $OutputPath))
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $outputFullPath) | Out-Null
 Copy-Item -LiteralPath $installers[0].FullName -Destination $outputFullPath -Force
 if (-not (Test-Path -LiteralPath $outputFullPath -PathType Leaf)) {

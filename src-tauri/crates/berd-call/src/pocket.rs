@@ -1,8 +1,8 @@
-//! April 2026 Pocket TTS engine for Berd.
+//! April 2026 Pocket TTS engine for Milan.
 //!
 //! The `english_2026-04` bundle uses SentencePiece tokenization, a learned
 //! voice BOS embedding, recurrent FlowLM state, and stateful Mimi decoding.
-//! Berd selects the upstream three-graph INT8 variant while retaining the
+//! Milan selects the upstream three-graph INT8 variant while retaining the
 //! full-precision Mimi encoder and text conditioner specified by that variant.
 //!
 //! ## Attribution
@@ -11,7 +11,7 @@
 //! - ONNX export: KevinAHM/pocket-tts-onnx, CC-BY-4.0.
 //! - Reference voice: Kyutai's Mary preset (VCTK p333), CC-BY-4.0.
 //!
-//! Berd's Pocket model installer writes the complete attribution beside the
+//! Milan's Pocket model installer writes the complete attribution beside the
 //! cached model files.
 
 use std::cell::RefCell;
@@ -127,7 +127,7 @@ pub struct PocketTts {
     inner: Mutex<AprilPocketTts>,
 }
 
-/// Load Berd's pinned April INT8 model.
+/// Load Milan's pinned April INT8 model.
 pub fn load_text_to_speech(model_dir: &str) -> Result<PocketTts, String> {
     let dir = Path::new(model_dir);
     Ok(PocketTts {

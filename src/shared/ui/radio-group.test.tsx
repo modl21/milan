@@ -80,13 +80,13 @@ describe("RadioGroupCard", () => {
         <RadioGroupTile value="bird" label="Distant bird">
           <span aria-hidden="true">bird</span>
         </RadioGroupTile>
-        <RadioGroupTile value="beak" label="Berd beak">
+        <RadioGroupTile value="beak" label="Milan beak">
           <span aria-hidden="true">beak</span>
         </RadioGroupTile>
       </RadioGroup>,
     );
-    const beak = screen.getByRole("radio", { name: "Berd beak" });
-    expect(beak).toHaveAttribute("title", "Berd beak");
+    const beak = screen.getByRole("radio", { name: "Milan beak" });
+    expect(beak).toHaveAttribute("title", "Milan beak");
     expect(
       document.querySelector("[data-slot=radio-group-indicator]"),
     ).toBeNull();

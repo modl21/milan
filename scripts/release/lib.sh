@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared helpers for Berd release scripts.
+# Shared helpers for Milan release scripts.
 #
 # Source from any script: `source "$(dirname "$0")/lib.sh"`
 #
@@ -16,7 +16,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 RELEASE_DIR="${REPO_ROOT}/release"
 
 APP_NAME="berd"
-APP_BUNDLE_NAME="Berd"
+APP_BUNDLE_NAME="Milan"
 
 BERD_REPO="${BERD_REPO:-${GITHUB_REPOSITORY:-}}"
 if [[ -z "$BERD_REPO" && -f "$REPO_ROOT/scripts/release/release-channel.json" ]]; then
@@ -140,7 +140,7 @@ release_provenance_name() {
   printf '%s_%s_%s.provenance.json' "$APP_BUNDLE_NAME" "$version" "$platform"
 }
 
-# Standalone `berd-call` for hosts, such as Buzz, that ship the CLI without Berd.app.
+# Standalone `berd-call` for hosts, such as Buzz, that ship the CLI without Milan.app.
 release_call_archive_name() {
   local version="$1"
   local platform="$2"
@@ -250,7 +250,7 @@ default_bundled_agents() {
 
   case "$build_kind" in
     official|custom)
-      # Berdy already lives under distro/agents and is bundled on every
+      # Milany already lives under distro/agents and is bundled on every
       # platform. Release-only agents must be selected explicitly.
       return 0
       ;;

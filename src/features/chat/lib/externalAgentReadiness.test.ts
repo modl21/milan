@@ -22,7 +22,7 @@ function codexReport(authStatus: "authenticated" | "notAuthenticated") {
         id: "ai-agent-codex",
         status: authStatus === "authenticated" ? "pass" : "warn",
         fixType: null,
-        path: "/Applications/Berd.app/Contents/Resources/acp/bin/codex-acp",
+        path: "/Applications/Milan.app/Contents/Resources/acp/bin/codex-acp",
         bridgePath: null,
         authStatus,
       },

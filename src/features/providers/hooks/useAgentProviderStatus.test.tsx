@@ -81,7 +81,7 @@ describe("useAgentProviderStatus", () => {
       report([
         check({
           id: "ai-agent-claude",
-          path: "/Applications/Berd.app/Contents/Resources/acp/bin/claude-agent-acp",
+          path: "/Applications/Milan.app/Contents/Resources/acp/bin/claude-agent-acp",
           authStatus: "authenticated",
         }),
         check({
@@ -110,7 +110,7 @@ describe("useAgentProviderStatus", () => {
         check({
           id: "ai-agent-claude",
           status: "warn",
-          path: "/Applications/Berd.app/Contents/Resources/acp/bin/claude-agent-acp",
+          path: "/Applications/Milan.app/Contents/Resources/acp/bin/claude-agent-acp",
           authStatus: "notAuthenticated",
         }),
       ]),
@@ -152,7 +152,7 @@ describe("useAgentProviderStatus", () => {
       report([
         check({
           id: "ai-agent-claude",
-          path: "/Applications/Berd.app/Contents/Resources/acp/bin/claude-agent-acp",
+          path: "/Applications/Milan.app/Contents/Resources/acp/bin/claude-agent-acp",
           authStatus: "authenticated",
         }),
       ]),
@@ -170,7 +170,7 @@ describe("useAgentProviderStatus", () => {
         check({
           id: "ai-agent-claude",
           status: "warn",
-          path: "/Applications/Berd.app/Contents/Resources/acp/bin/claude-agent-acp",
+          path: "/Applications/Milan.app/Contents/Resources/acp/bin/claude-agent-acp",
           authStatus: "notAuthenticated",
         }),
       ]),
@@ -191,7 +191,7 @@ describe("useAgentProviderStatus", () => {
       report([
         check({
           id: "ai-agent-claude",
-          path: "/Applications/Berd.app/Contents/Resources/acp/bin/claude-agent-acp",
+          path: "/Applications/Milan.app/Contents/Resources/acp/bin/claude-agent-acp",
           authStatus: "authenticated",
         }),
         check({
@@ -275,7 +275,7 @@ describe("useAgentProviderStatus", () => {
         check({
           id: "ai-agent-codex",
           status: "pass",
-          path: "/Applications/Berd.app/Contents/Resources/acp/bin/codex-acp",
+          path: "/Applications/Milan.app/Contents/Resources/acp/bin/codex-acp",
           authStatus: "authenticated",
         }),
       ]),
@@ -297,7 +297,7 @@ describe("useAgentProviderStatus", () => {
         check({
           id: "ai-agent-codex",
           status: "warn",
-          path: "/Applications/Berd.app/Contents/Resources/acp/bin/codex-acp",
+          path: "/Applications/Milan.app/Contents/Resources/acp/bin/codex-acp",
           authStatus: "notAuthenticated",
         }),
       ]),
@@ -462,14 +462,14 @@ describe("useAgentProviderStatus", () => {
 
   it("marks a bundled agent ready from the crate-stamped bundled readout", async () => {
     // The bundled bridge vendors the harness CLI and is the check's only
-    // binary: it resolves under `path` from Berd's bundled tools dir, the
+    // binary: it resolves under `path` from Milan's bundled tools dir, the
     // crate stamps the readout bundled, and `bridgePath` stays null.
     runDoctor.mockResolvedValue(
       report([
         check({
           id: "ai-agent-codex",
           status: "pass",
-          path: "/Applications/Berd.app/Contents/Resources/acp/bin/codex-acp",
+          path: "/Applications/Milan.app/Contents/Resources/acp/bin/codex-acp",
           bridgePath: null,
           authStatus: "authenticated",
           installSource: "bundled",
@@ -540,7 +540,7 @@ describe("useAgentProviderStatus", () => {
           status: "warn",
           path: null,
           bridgePath:
-            "/Applications/Berd.app/Contents/Resources/acp/bin/codex-acp",
+            "/Applications/Milan.app/Contents/Resources/acp/bin/codex-acp",
           authStatus: "authenticated",
         }),
       ]),

@@ -26,10 +26,10 @@ try {
     $env:BERD_TAURI_CARGO_TARGET_DIR = Join-Path $tempRoot "cargo-target"
     $nsisDir = Join-Path $env:BERD_TAURI_CARGO_TARGET_DIR "x86_64-pc-windows-msvc\release\bundle\nsis"
     New-Item -ItemType Directory -Force -Path $nsisDir | Out-Null
-    $fixture = Join-Path $nsisDir "Berd_test_x64-setup.exe"
+    $fixture = Join-Path $nsisDir "Milan_test_x64-setup.exe"
     [System.IO.File]::WriteAllBytes($fixture, [byte[]](1, 2, 3))
 
-    $relativeOutput = "release/windows-test/Berd-unsigned-setup.exe"
+    $relativeOutput = "release/windows-test/Milan-unsigned-setup.exe"
     & (Join-Path $PSScriptRoot "Collect-UnsignedWindowsInstaller.ps1") -OutputPath $relativeOutput
     $output = Join-Path $repoRoot $relativeOutput
     if (-not (Test-Path -LiteralPath $output -PathType Leaf)) {
@@ -48,7 +48,7 @@ try {
     }
 
     [System.IO.File]::WriteAllBytes($fixture, [byte[]](1, 2, 3))
-    [System.IO.File]::WriteAllBytes((Join-Path $nsisDir "Berd_duplicate_x64-setup.exe"), [byte[]](4, 5, 6))
+    [System.IO.File]::WriteAllBytes((Join-Path $nsisDir "Milan_duplicate_x64-setup.exe"), [byte[]](4, 5, 6))
     try {
         & (Join-Path $PSScriptRoot "Collect-UnsignedWindowsInstaller.ps1") -OutputPath $relativeOutput
         throw "Collector accepted ambiguous installers"

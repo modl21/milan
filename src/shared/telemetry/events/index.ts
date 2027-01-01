@@ -4,7 +4,7 @@
 // with the schema repo.
 //
 // This is a curated subset of the schema repo's events, not a mirror of it:
-// every *Initiated* variant is deliberately not vendored (Berd tracks the
+// every *Initiated* variant is deliberately not vendored (Milan tracks the
 // completed action, not the intent to start one), along with the other events
 // the port excluded and `berd_app_feedback_submitted`, retired once dropping
 // `user_id` from the wire left it with no attributes at all — a bare counter

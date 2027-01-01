@@ -1,13 +1,11 @@
-# Berd
+# Milan
 
-Berd is an open-source desktop app for working with AI agents. It is built with
-Tauri 2 and React 19 and talks to the upstream Goose backend through the ACP
-WebSocket served by a `goose serve` sidecar.
+Milan is a native desktop app for Venice.ai users working with AI agents. It is
+built with Tauri 2 and React 19 and talks to the upstream Goose backend through
+the ACP WebSocket served by a `goose serve` sidecar.
 
-The repository builds a general-purpose public distribution. Organizations can
-also create enterprise distributions by supplying managed provider settings,
-private resources, and release infrastructure through the repository's
-distribution seams without adding private material to the public source tree.
+Venice.ai is Milan's only model provider. Connect with a Venice API key and
+Milan discovers the available Venice models automatically.
 
 ## Getting started
 
@@ -55,15 +53,15 @@ orchestration.
 
 ## Optional companion CLI
 
-Berd includes a distribution seam for bundling an optional companion CLI as an
+Milan includes a distribution seam for bundling an optional companion CLI as an
 app resource. The public app does not require a private CLI package; enterprise
 distributors can provide and package their own implementation while retaining
-the normal Berd build and validation flow.
+the normal Milan build and validation flow.
 
 ## Public Agent Skills
 
-Berd publishes portable Agent Skills under [`skills/`](skills/README.md). These
-can be installed independently of the Berd app and are separate from the
+Milan publishes portable Agent Skills under [`skills/`](skills/README.md). These
+can be installed independently of the Milan app and are separate from the
 contributor workflows under `.agents/skills/` and the starter skills bundled
 under `distro/skills/`.
 
@@ -81,7 +79,7 @@ registry contract, storage rules, Tauri guardrails, and test coverage.
 
 ## Participating
 
-Berd is built by a small team at Block, in the open. You can read the source,
+Milan is built by a small team at Block, in the open. You can read the source,
 build it, and fork it freely — but **we don't accept pull requests from outside
 authorized repository collaborators**, and outside PRs are closed automatically.
 
@@ -95,7 +93,7 @@ Filing one? Hand this to your coding agent:
 
 ```
 Read https://raw.githubusercontent.com/block/berd/main/CONTRIBUTING.md
-and help me file a Berd issue. Interview me for anything the guide
+and help me file a Milan issue. Interview me for anything the guide
 requires that I haven't given you, and tell me if what I'm reporting
 is actually two separate issues.
 ```

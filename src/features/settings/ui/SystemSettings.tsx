@@ -68,7 +68,7 @@ interface SystemSettingsProps {
   onLoggedOut?: (status: AuthStatus) => void;
 }
 
-// System (rev 3): "settings about Berd as installed software on this
+// System (rev 3): "settings about Milan as installed software on this
 // machine" -- split out of the old GeneralSettings.tsx. Language lives here
 // (not Chat) per the settings-categories-and-content.md spec.
 //
@@ -92,7 +92,7 @@ interface SystemSettingsProps {
 // indent, and it's just additional description text, not a badge.
 //
 // Rev 5 (Aug 19): "About" merged into System instead of staying its own nav
-// destination -- both pages were "settings about Berd itself," just split
+// destination -- both pages were "settings about Milan itself," just split
 // across install-level vs. identity-level, which wasn't a distinction
 // worth a second sidebar row. The embedded Updates card (app version + the
 // "Check for updates" row) moved to the very top of this page, since

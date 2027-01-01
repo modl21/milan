@@ -1,3 +1,4 @@
+import { isVeniceProvider } from "./lib/veniceProvider";
 import { getClient } from "@/shared/api/acpConnection";
 import { checkAllProviderStatus, listProviderSecrets } from "./api/credentials";
 import { getModelProviders } from "./providerCatalog";
@@ -74,7 +75,10 @@ export async function getIntentionalConfiguredProviderIds(
     runtimeManagedIds: runtimeConfiguredIds,
   };
   return connectedModelProviderIds(
-    getModelProviders().filter((provider) => configuredIds.has(provider.id)),
+    getModelProviders().filter(
+      (provider) =>
+        configuredIds.has(provider.id) && isVeniceProvider(provider),
+    ),
     connectionSnapshot,
   );
 }
@@ -101,8 +105,9 @@ export async function getModelDiscoveryProviderIds(
   return getModelProviders()
     .filter(
       (provider) =>
-        configuredIds.has(provider.id) ||
-        isCredentialedProvider(provider, credentialedIds),
+        (configuredIds.has(provider.id) ||
+          isCredentialedProvider(provider, credentialedIds)) &&
+        isVeniceProvider(provider),
     )
     .map((provider) => provider.id);
 }

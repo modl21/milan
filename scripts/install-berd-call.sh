@@ -66,10 +66,10 @@ update() {
   chmod 755 "$work/berd-call"
   printf '%s\n' "$version" > "$work/metadata"
   # Wait after downloading. The lock covers only the final replacement.
-  mkdir -p "$HOME/Library/Caches/Berd"
-  /usr/bin/lockf -k "$HOME/Library/Caches/Berd/berd-call-app-update.lock" \
+  mkdir -p "$HOME/Library/Caches/Milan"
+  /usr/bin/lockf -k "$HOME/Library/Caches/Milan/berd-call-app-update.lock" \
     /bin/bash "$root/update" --commit "$work"
-  echo "Installed Berd Call $version in $bin_dir"
+  echo "Installed Milan Call $version in $bin_dir"
 }
 
 bin_dir="$HOME/.local/bin"

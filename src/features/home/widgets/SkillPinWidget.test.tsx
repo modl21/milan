@@ -108,7 +108,7 @@ describe("SkillPinWidget", () => {
     );
   });
 
-  it("resolves a legacy bundled-skill pin to its migrated Berd app skill", async () => {
+  it("resolves a legacy bundled-skill pin to its migrated Milan app skill", async () => {
     state.skills = [
       skill({
         id: "app:/Users/tulsi/Library/Application Support/xyz.block.berd/skills/agent-builder",
@@ -117,7 +117,7 @@ describe("SkillPinWidget", () => {
         fileLocation:
           "/Users/tulsi/Library/Application Support/xyz.block.berd/skills/agent-builder/SKILL.md",
         sourceKind: "app",
-        sourceLabel: "Berd app",
+        sourceLabel: "Milan app",
         readonly: true,
         legacyPinIds: ["global:/Users/tulsi/.agents/skills/agent-builder"],
       }),
@@ -135,7 +135,7 @@ describe("SkillPinWidget", () => {
       expect.objectContaining({
         name: "agent-builder",
         sourceKind: "app",
-        sourceLabel: "Berd app",
+        sourceLabel: "Milan app",
       }),
     );
   });

@@ -10,7 +10,7 @@ vi.mock("@/features/sessions/lib/openSessionDeepLink", () => ({
 
 import { MessageResponse } from "./message";
 
-describe("MessageResponse Berd session Markdown links", () => {
+describe("MessageResponse Milan session Markdown links", () => {
   beforeEach(() => {
     mockOpenSessionDeepLink.mockReset();
     mockOpenSessionDeepLink.mockResolvedValue(true);

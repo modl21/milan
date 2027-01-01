@@ -1,3 +1,4 @@
+import { isVeniceProvider } from "./lib/veniceProvider";
 import { checkAllProviderStatus } from "./api/credentials";
 import { readGooseDefaults } from "./api/gooseDefaults";
 import { formatAcpErrorMessage } from "@/shared/api/acpErrors";
@@ -53,6 +54,15 @@ export async function readDefaultProviderReadiness(
 
     if (!modelId) {
       return { status: "needs_setup", reason: "model_missing", providerId };
+    }
+
+    if (!isVeniceProvider({ id: providerId })) {
+      return {
+        status: "needs_setup",
+        reason: "provider_not_available",
+        providerId,
+        modelId,
+      };
     }
 
     const statuses = await checkAllProviderStatus(options);

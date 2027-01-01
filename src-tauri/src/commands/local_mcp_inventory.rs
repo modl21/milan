@@ -172,7 +172,7 @@ fn discover_goose() -> McpHarnessInventory {
     finish_inventory(inventory, messages)
 }
 
-/// Claude Code config files Berd passively inspects. Local-project MCPs do not
+/// Claude Code config files Milan passively inspects. Local-project MCPs do not
 /// live in a separate workspace file; they are selected from the active
 /// workspace records in `~/.claude.json` during collection.
 fn claude_code_config_files(workspace_paths: &[String]) -> Vec<ConfigFile> {
@@ -196,7 +196,7 @@ fn claude_code_config_files(workspace_paths: &[String]) -> Vec<ConfigFile> {
     files
 }
 
-/// The complete allowlist of Codex config locations Berd will read or modify.
+/// The complete allowlist of Codex config locations Milan will read or modify.
 pub fn codex_config_files(workspace_paths: &[String]) -> Vec<ConfigFile> {
     let mut files = Vec::new();
     if let Some(home) = home_dir() {

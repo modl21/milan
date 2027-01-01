@@ -22,7 +22,7 @@ export interface BerdHomePinPinnedParams {
  *
  * Tracks when the user pins an item to the Home page.
  *
- * Feature: Events related to pinning items on the Home page, a free-form widget canvas, in the Berd desktop app
+ * Feature: Events related to pinning items on the Home page, a free-form widget canvas, in the Milan desktop app
  * Action: Events related to pinning items to the Home page
  */
 export function berdHomePinPinned(params: BerdHomePinPinnedParams): Event {
@@ -44,7 +44,7 @@ export interface BerdHomeUnpinUnpinnedParams {
  *
  * Tracks when the user unpins an item from the Home page.
  *
- * Feature: Events related to pinning items on the Home page, a free-form widget canvas, in the Berd desktop app
+ * Feature: Events related to pinning items on the Home page, a free-form widget canvas, in the Milan desktop app
  * Action: Events related to unpinning items from the Home page
  */
 export function berdHomeUnpinUnpinned(

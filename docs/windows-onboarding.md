@@ -10,7 +10,7 @@ The first Windows milestone is:
 - build the pinned Goose backend natively
 - launch the real Tauri dev app with `just dev-windows`
 
-Native Berd provider sign-in is intentionally deferred on Windows. The app and
+Native Milan provider sign-in is intentionally deferred on Windows. The app and
 `doctor-windows` report this as a known gap.
 
 ## Fresh Machine Scope
@@ -32,13 +32,13 @@ still needs two seed steps:
    winget install --id Casey.Just -e
    ```
 
-2. Get a Berd checkout. If Git is not installed yet, install it once:
+2. Get a Milan checkout. If Git is not installed yet, install it once:
 
    ```powershell
    winget install --id Git.Git -e
    ```
 
-   Then clone or open the Berd repo. After you are in the repo,
+   Then clone or open the Milan repo. After you are in the repo,
    `bootstrap-windows` owns Git validation and repair like the other Windows
    prerequisites.
 
@@ -139,7 +139,7 @@ on macOS today.
 Expected result:
 
 - Vite starts
-- native `Berd.exe` launches from the Windows Tauri cargo target
+- native `Milan.exe` launches from the Windows Tauri cargo target
 - Goose ACP startup uses the managed `goose.exe`
 - Goose serve reaches ready
 
@@ -170,7 +170,7 @@ Cleanup is dry-run by default:
 just cleanup-windows
 ```
 
-Default removal deletes Berd-local caches and generated repo setup/dev
+Default removal deletes Milan-local caches and generated repo setup/dev
 artifacts. That includes root `node_modules`, root `.pnpm-store`, root `dist`,
 `sdk\node_modules`, `sdk\dist`, and Lefthook-managed `pre-commit` and
 `pre-push` hooks:
@@ -244,7 +244,7 @@ just bootstrap-windows install
 Install mode may request an administrator prompt to repair Visual Studio Build
 Tools with the C++ workload.
 
-If managed Goose looks stale or dirty, reset the Berd-local Windows cache:
+If managed Goose looks stale or dirty, reset the Milan-local Windows cache:
 
 ```powershell
 just cleanup-windows remove -Yes

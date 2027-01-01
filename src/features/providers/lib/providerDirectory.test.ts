@@ -174,17 +174,13 @@ describe("searchProviderChoices", () => {
 
 describe("provider promotion", () => {
   it("exports the product promotion order", () => {
-    expect(PROMOTED_PROVIDER_IDS).toEqual([
-      "anthropic",
-      "google",
-      "openai",
-      "openrouter",
-    ]);
+    expect(PROMOTED_PROVIDER_IDS).toEqual(["venice"]);
   });
 
   it("selects available promoted choices in order, then connected non-promoted choices", () => {
     const choices = mergeProviderChoices(
       [
+        setup("venice", "Venice.ai"),
         setup("extra", "Extra"),
         setup("openrouter", "OpenRouter"),
         setup("anthropic", "Anthropic"),
@@ -200,12 +196,6 @@ describe("provider promotion", () => {
         "extra",
         "anthropic",
       ]).map((choice) => choice.id),
-    ).toEqual([
-      "anthropic",
-      "google",
-      "openrouter",
-      "extra",
-      "connected-custom",
-    ]);
+    ).toEqual(["venice", "extra", "anthropic", "connected-custom"]);
   });
 });

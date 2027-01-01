@@ -52,7 +52,7 @@ $oldGooseRepo = $env:GOOSE_DEV_REPO
 $oldGooseTarget = $env:GOOSE_DEV_CARGO_TARGET_DIR
 $oldGooseStamp = $env:GOOSE_DEV_STAMP_FILE
 $oldGooseBuildProfile = $env:GOOSE_BUILD_PROFILE
-$oldBerdTauriCargoTargetDir = $env:BERD_TAURI_CARGO_TARGET_DIR
+$oldMilanTauriCargoTargetDir = $env:BERD_TAURI_CARGO_TARGET_DIR
 $oldLocalAppData = $env:LOCALAPPDATA
 $oldUserProfile = $env:USERPROFILE
 $oldAppData = $env:APPDATA
@@ -67,7 +67,7 @@ try {
     $env:GOOSE_DEV_STAMP_FILE = ""
 
     Assert-Equal "temporary file helper uses the framework temp-file primitive" `
-        ((Get-Command New-BerdTemporaryFile -CommandType Function).Definition -match 'GetTempFileName') $true
+        ((Get-Command New-MilanTemporaryFile -CommandType Function).Definition -match 'GetTempFileName') $true
     Assert-Equal "checksum helper uses framework cryptography instead of PowerShell.Utility" `
         (((Get-Command Get-FileSha256 -CommandType Function).Definition -match 'System.Security.Cryptography.SHA256') -and `
          ((Get-Command Get-FileSha256 -CommandType Function).Definition -notmatch 'Get-FileHash')) $true
@@ -76,7 +76,7 @@ try {
     Assert-Equal "checksum helper returns canonical lowercase SHA-256" `
         (Get-FileSha256 -Path $checksumFixture) `
         "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
-    $temporaryFile = New-BerdTemporaryFile
+    $temporaryFile = New-MilanTemporaryFile
     try {
         Assert-Equal "temporary file helper creates a filesystem file" `
             (Test-Path -LiteralPath $temporaryFile.FullName -PathType Leaf) $true
@@ -132,7 +132,7 @@ try {
         Assert-Equal "git bash lookup result exists" (Test-Path -LiteralPath $gitBashPath -PathType Leaf) $true
     }
 
-    Assert-Equal "public app feature defaults fail closed" (Get-BerdAppFeatures) "berdctl,app-test-driver"
+    Assert-Equal "public app feature defaults fail closed" (Get-MilanAppFeatures) "berdctl,app-test-driver"
     $featureGateNames = @("VITE_AGENT_TOOLS", "VITE_AUTOMATIONS", "VITE_BUILDERBOT", "VITE_FEEDBACK", "VITE_MANAGED_CONNECTIONS", "VITE_SKILL_DISCOVERY", "VITE_TELEMETRY_ENFORCED", "VITE_VOICE_DICTATION")
     $savedFeatureGates = @{}
     foreach ($name in $featureGateNames) {
@@ -141,7 +141,7 @@ try {
     }
     try {
         Assert-Equal "every renderer gate maps to its app Cargo feature" `
-            (Get-BerdAppFeatures -BaseFeatures @("berdctl")) `
+            (Get-MilanAppFeatures -BaseFeatures @("berdctl")) `
             "berdctl,block-agent-tools,block-automations,block-builderbot,block-feedback,block-managed-connections,block-skill-discovery,block-telemetry-enforced,block-voice-dictation"
     } finally {
         foreach ($name in $featureGateNames) {
@@ -149,7 +149,7 @@ try {
         }
     }
 
-    $justfile = Get-Content -Raw (Join-Path (Get-BerdRepoRoot) "justfile")
+    $justfile = Get-Content -Raw (Join-Path (Get-MilanRepoRoot) "justfile")
     Assert-Equal "justfile selects PowerShell for ordinary Windows recipes" ($justfile -match '(?m)^set windows-shell := \["powershell\.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"\]\r?$') $true
     foreach ($recipe in @("_tauri-cargo-windows", "_clean-windows")) {
         $escapedRecipe = [regex]::Escape($recipe)
@@ -163,7 +163,7 @@ try {
     }
     $just = Get-CommandSource "just"
     foreach ($recipe in @("bundle", "bundle-debug", "stage-sidecar")) {
-        $dryRun = Invoke-CaptureCommand -FilePath $just -ArgumentList @("--dry-run", $recipe) -WorkingDirectory (Get-BerdRepoRoot)
+        $dryRun = Invoke-CaptureCommand -FilePath $just -ArgumentList @("--dry-run", $recipe) -WorkingDirectory (Get-MilanRepoRoot)
         Assert-Equal "$recipe is visible and dry-runs on Windows" $dryRun.ExitCode 0
         Assert-Equal "$recipe dry-run dispatches to its Windows helper" ($dryRun.Output -match "_${recipe}-windows") $true
     }
@@ -194,7 +194,7 @@ try {
     Assert-Equal "bundle-windows uses positional argv transport" ($justfile -match '(?m)^\[positional-arguments\]\r?\n\[script\("powershell\.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File"\)\]\r?\nbundle-windows[^:]*:\r?\n\s+& .*Bundle-Windows\.ps1.*\$args\[0\]') $true
     Assert-Equal "bundle-windows does not interpolate bundle into source" ($justfile -notmatch '(?m)^\s+.*Bundle-Windows\.ps1.*\{\{\s*bundle\s*\}\}') $true
 
-    $bundleScript = Get-Content -Raw (Join-Path (Get-BerdRepoRoot) "scripts\windows\Bundle-Windows.ps1")
+    $bundleScript = Get-Content -Raw (Join-Path (Get-MilanRepoRoot) "scripts\windows\Bundle-Windows.ps1")
     Assert-Equal "bundle exports full SemVer to Rust" `
         ($bundleScript -match '\$env:BERD_APP_VERSION\s*=\s*\$resolvedVersion\.RichVersion') $true
     Assert-Equal "enabled release bundles compile the updater renderer on" `
@@ -203,7 +203,7 @@ try {
         ($bundleScript -match '\$env:VITE_APP_VERSION\s*=\s*\$resolvedVersion\.RichVersion') $true
     Assert-Equal "bundle verifies the application PE version" ($bundleScript -match '\.VersionInfo\.ProductVersion') $true
     Assert-Equal "bundle verifies the full-SemVer installer path" `
-        ($bundleScript -match 'Berd_\$\{ExpectedVersion\}_x64-setup\.exe') $true
+        ($bundleScript -match 'Milan_\$\{ExpectedVersion\}_x64-setup\.exe') $true
     Assert-Equal "bundle reports the verified installer path" ($bundleScript -match 'Windows bundle ready: \$bundlePath') $true
 
     $prereleaseVersion = Resolve-AppVersion "1.2.3-rc.1"
@@ -214,7 +214,7 @@ try {
     Assert-Equal "Tauri config preserves prerelease package identity" `
         ($bundleScript -match 'NotePropertyName version -NotePropertyValue \$resolvedVersion\.RichVersion') $true
     # These two assertions exercise System.Management.Automation.SemanticVersion,
-    # the type behind the PowerShell 6+ semver accelerator, not Berd code.
+    # the type behind the PowerShell 6+ semver accelerator, not Milan code.
     # Windows PowerShell 5.1, which every justfile Windows recipe runs, has no
     # such type, so only check the ordering where it exists.
     $semanticVersionType = "System.Management.Automation.SemanticVersion" -as [type]
@@ -248,7 +248,7 @@ try {
     Assert-Equal "Windows scripts avoid the known PowerShell 6+-only constructs ([semver], Start-ThreadJob, ForEach-Object -Parallel) ($($powerShell7OnlyOffenders -join ', '))" `
         $powerShell7OnlyOffenders.Count 0
 
-    $buildScript = Get-Content -Raw (Join-Path (Get-BerdRepoRoot) "src-tauri\build.rs")
+    $buildScript = Get-Content -Raw (Join-Path (Get-MilanRepoRoot) "src-tauri\build.rs")
     Assert-Equal "Rust rebuilds when the resolved app version changes" ($buildScript -match 'cargo:rerun-if-env-changed=BERD_APP_VERSION') $true
     Assert-Equal "Rust rebuilds when the Tauri config overlay changes" ($buildScript -match 'cargo:rerun-if-env-changed=TAURI_CONFIG') $true
     Assert-Equal "Rust embeds the resolved diagnostic version" ($buildScript -match 'cargo:rustc-env=BERD_BUILD_VERSION') $true
@@ -261,7 +261,7 @@ try {
     }
     Assert-Equal "just is available for injection regression" (Test-Path -LiteralPath $justCommand) $true
     $injectionResult = Invoke-CaptureCommand -FilePath $justCommand `
-        -ArgumentList @("--justfile", (Join-Path (Get-BerdRepoRoot) "justfile"), "bundle-windows", $maliciousBundle)
+        -ArgumentList @("--justfile", (Join-Path (Get-MilanRepoRoot) "justfile"), "bundle-windows", $maliciousBundle)
     Assert-Equal "bundle-windows rejects the malicious bundle argv" ($injectionResult.ExitCode -ne 0) $true
     Assert-Equal "bundle-windows malicious argv is not executed" (Test-Path $injectionMarker) $false
 
@@ -297,19 +297,19 @@ try {
     # E2E disables Tauri's Rust watcher so generated permission/schema writes
     # cannot restart an in-flight native compile. Interactive dev retains hot
     # reload: --no-watch must remain inside the E2eMode-only branch.
-    $devWindowsSource = Get-Content -Raw (Join-Path (Get-BerdRepoRoot) "scripts/windows/Dev-Windows.ps1")
+    $devWindowsSource = Get-Content -Raw (Join-Path (Get-MilanRepoRoot) "scripts/windows/Dev-Windows.ps1")
     $e2eNoWatchPattern = '(?ms)if \(\$E2eMode\) \{(?:(?!\r?\n\}).)*?\$tauriArguments \+= "--no-watch"\r?\n\}'
     Assert-Equal "E2E Tauri launch disables the watcher" `
         ($devWindowsSource -match $e2eNoWatchPattern) $true
     Assert-Equal "ordinary Tauri dev launch retains the watcher" `
         ([regex]::Matches($devWindowsSource, '"--no-watch"').Count) 1
 
-    $gitAttributes = Get-Content -Raw (Join-Path (Get-BerdRepoRoot) ".gitattributes")
+    $gitAttributes = Get-Content -Raw (Join-Path (Get-MilanRepoRoot) ".gitattributes")
     Assert-Equal "Windows Tauri config is pinned to LF" `
         (($gitAttributes -split '\r?\n') -contains "src-tauri/tauri.windows.conf.json text eol=lf") $true
     Assert-Equal "SQL migrations are pinned to LF for stable sqlx checksums" `
         (($gitAttributes -split '\r?\n') -contains "src-tauri/migrations/*.sql text eol=lf") $true
-    $migrationFiles = Get-ChildItem -Path (Join-Path (Get-BerdRepoRoot) "src-tauri/migrations") -Filter "*.sql" -File
+    $migrationFiles = Get-ChildItem -Path (Join-Path (Get-MilanRepoRoot) "src-tauri/migrations") -Filter "*.sql" -File
     Assert-Equal "SQL migration contract covers at least one migration" ($migrationFiles.Count -gt 0) $true
     foreach ($migrationFile in $migrationFiles) {
         $migrationBytes = [System.IO.File]::ReadAllBytes($migrationFile.FullName)
@@ -335,7 +335,7 @@ try {
     $env:GOOSE_BUILD_PROFILE = "release"
     Assert-Equal "managed Goose accepts the release profile" (Get-GooseBackendSettings).BuildProfile "release"
     $env:GOOSE_BUILD_PROFILE = ""
-    $windowsDevSource = Get-Content -Raw (Join-Path (Get-BerdRepoRoot) "scripts\windows\WindowsDev.psm1")
+    $windowsDevSource = Get-Content -Raw (Join-Path (Get-MilanRepoRoot) "scripts\windows\WindowsDev.psm1")
     Assert-Equal "managed Goose release profile adds cargo --release" `
         ($windowsDevSource -match '(?s)if \(\$Settings\.BuildProfile -eq "release"\).*?\$cargoArguments \+= "--release"') $true
 
@@ -520,7 +520,7 @@ try {
     Assert-Equal "sibling stem sidecar untouched by cleanup" (Test-Path (Join-Path $binDir "berdctl-x86_64-pc-windows-msvc.exe") -PathType Leaf) $true
 
     # ── Windows externalBin contract (tauri.windows.conf.json) ──
-    $windowsConf = Read-JsonFile (Join-Path (Get-BerdRepoRoot) "src-tauri/tauri.windows.conf.json")
+    $windowsConf = Read-JsonFile (Join-Path (Get-MilanRepoRoot) "src-tauri/tauri.windows.conf.json")
     $windowsExternalBin = @(Get-ObjectValue (Get-ObjectValue $windowsConf "bundle") "externalBin")
     Assert-Equal "Windows externalBin stages goosed" ($windowsExternalBin -contains "binaries/goosed") $true
     Assert-Equal "Windows externalBin stages berdctl" ($windowsExternalBin -contains "binaries/berdctl") $true
@@ -533,7 +533,7 @@ try {
     # the effective Windows externalBin contract has no catch entry. Model that
     # array-replacement merge here so a regression that turns the overlay into a
     # partial patch (leaving catch in the merged result) fails locally.
-    $baseConf = Read-JsonFile (Join-Path (Get-BerdRepoRoot) "src-tauri/tauri.conf.json")
+    $baseConf = Read-JsonFile (Join-Path (Get-MilanRepoRoot) "src-tauri/tauri.conf.json")
     $baseExternalBin = @(Get-ObjectValue (Get-ObjectValue $baseConf "bundle") "externalBin")
     Assert-Equal "base externalBin stages catch" ($baseExternalBin -contains "binaries/catch") $true
     # RFC 7386 merge: a present member on the overlay replaces the base member.
@@ -555,7 +555,7 @@ try {
     Assert-Equal "_bundle-unix keeps POSIX goose preparer" ($justfile -match "(?ms)^_bundle-unix:.*prepare-goose-sidecar\.sh") $true
 
     $settings = [pscustomobject]@{
-        LockFile = Join-Path (Get-BerdRepoRoot) "goose-backend.lock.json"
+        LockFile = Join-Path (Get-MilanRepoRoot) "goose-backend.lock.json"
         Ref = "main"
         Commit = "abc123"
         Package = "goose-cli"
@@ -687,13 +687,13 @@ try {
     # A successful in-process `& script.ps1` leaves $LASTEXITCODE unset, so the
     # old stale guard false-failed before the next step. Pin both public call
     # paths to Invoke-WindowsChildScript and reject stale LASTEXITCODE guards.
-    $bundleScript = Get-Content -Raw (Join-Path (Get-BerdRepoRoot) "scripts/windows/Bundle-Windows.ps1")
+    $bundleScript = Get-Content -Raw (Join-Path (Get-MilanRepoRoot) "scripts/windows/Bundle-Windows.ps1")
     Assert-Equal "bundle runs staging via native child process" `
         ($bundleScript -match "Invoke-WindowsChildScript[^\r\n]*Stage-Sidecar-Windows\.ps1") $true
     Assert-Equal "bundle has no stale LASTEXITCODE guard" `
         ($bundleScript -match '\$LASTEXITCODE -ne 0') $false
 
-    $stageWrapperPath = Join-Path (Get-BerdRepoRoot) "scripts/windows/Invoke-Stage-Sidecar-Windows.ps1"
+    $stageWrapperPath = Join-Path (Get-MilanRepoRoot) "scripts/windows/Invoke-Stage-Sidecar-Windows.ps1"
     $stageWrapper = Get-Content -Raw $stageWrapperPath
     Assert-Equal "stage-sidecar wrapper runs staging via native child process" `
         ($stageWrapper -match "Invoke-WindowsChildScript[^\r\n]*StageScriptPath") $true
@@ -731,7 +731,7 @@ try {
     # ProcessStartInfo.ArgumentList and Process.Kill($true) do not exist. Guard
     # against a regression that reintroduces those APIs, and pin the 5.1-safe
     # shapes the fixes rely on.
-    $moduleSource = Get-Content -Raw (Join-Path (Get-BerdRepoRoot) "scripts/windows/WindowsDev.psm1")
+    $moduleSource = Get-Content -Raw (Join-Path (Get-MilanRepoRoot) "scripts/windows/WindowsDev.psm1")
     Assert-Equal "bounded probe avoids .NET Core-only ArgumentList" `
         ($moduleSource -match '\$psi\.ArgumentList') $false
     Assert-Equal "bounded probe builds Arguments via the quoting helper" `
@@ -777,7 +777,7 @@ try {
         Assert-SafeCleanupPath -Path (Get-UserProfileRoot) -AllowedRoot (Get-UserProfileRoot)
     }
     Assert-Throws "unsafe path: repo root protected even as its own root" {
-        Assert-SafeCleanupPath -Path (Get-BerdRepoRoot) -AllowedRoot (Get-BerdRepoRoot)
+        Assert-SafeCleanupPath -Path (Get-MilanRepoRoot) -AllowedRoot (Get-MilanRepoRoot)
     }
     Assert-Throws "unsafe path: drive root rejected" {
         Assert-SafeCleanupPath -Path ([System.IO.Path]::GetPathRoot($temp)) -AllowedRoot ([System.IO.Path]::GetPathRoot($temp))
@@ -791,7 +791,7 @@ try {
 
     $env:BERD_TAURI_CARGO_TARGET_DIR = ""
     Assert-Equal "Tauri cargo target defaults to this checkout" `
-        (Get-TauriCargoTargetDir) (Join-Path (Get-BerdRepoRoot) "src-tauri\target")
+        (Get-TauriCargoTargetDir) (Join-Path (Get-MilanRepoRoot) "src-tauri\target")
     $env:BERD_TAURI_CARGO_TARGET_DIR = Join-Path $temp "explicit-tauri-target"
     Assert-Equal "Tauri cargo target honors explicit override" `
         (Get-TauriCargoTargetDir) $env:BERD_TAURI_CARGO_TARGET_DIR
@@ -799,24 +799,24 @@ try {
     # Cleanup honors the same env overrides setup/dev use.
     $env:BERD_TAURI_CARGO_TARGET_DIR = Join-Path $temp "override-target"
     $overriddenPaths = Resolve-WindowsCleanupPaths
-    Assert-Equal "cleanup honors GOOSE_DEV_ROOT override" $overriddenPaths.BerdDevRoot $env:GOOSE_DEV_ROOT
-    Assert-Equal "cleanup honors BERD_TAURI_CARGO_TARGET_DIR override" $overriddenPaths.BerdTauriRoot $env:BERD_TAURI_CARGO_TARGET_DIR
+    Assert-Equal "cleanup honors GOOSE_DEV_ROOT override" $overriddenPaths.MilanDevRoot $env:GOOSE_DEV_ROOT
+    Assert-Equal "cleanup honors BERD_TAURI_CARGO_TARGET_DIR override" $overriddenPaths.MilanTauriRoot $env:BERD_TAURI_CARGO_TARGET_DIR
     $env:BERD_TAURI_CARGO_TARGET_DIR = ""
     $env:GOOSE_DEV_ROOT = ""
 
     $cleanupPaths = Resolve-WindowsCleanupPaths
-    Assert-Equal "cleanup Berd dev root" $cleanupPaths.BerdDevRoot (Join-Path $env:LOCALAPPDATA "berd-dev")
-    Assert-Equal "cleanup Tauri root" $cleanupPaths.BerdTauriRoot (Join-Path (Get-BerdRepoRoot) "src-tauri\target")
+    Assert-Equal "cleanup Milan dev root" $cleanupPaths.MilanDevRoot (Join-Path $env:LOCALAPPDATA "berd-dev")
+    Assert-Equal "cleanup Tauri root" $cleanupPaths.MilanTauriRoot (Join-Path (Get-MilanRepoRoot) "src-tauri\target")
     Assert-Equal "Block npm cert file" $cleanupPaths.BlockCertFile (Join-Path $env:USERPROFILE ".block-certs\root-certs.pem")
     Assert-Equal "cleanup Corepack pnpm dir" $cleanupPaths.CorepackPnpmVersionDir (Join-Path $env:LOCALAPPDATA "node\corepack\v1\pnpm\$(Get-RequiredPnpmVersion)")
     Assert-Equal "cleanup fnm Node dir" $cleanupPaths.FnmNodeVersionDir (Join-Path $env:APPDATA "fnm\node-versions\v$(Get-RequiredNodeVersion)")
     Assert-Equal "cleanup fnm multishells dir" $cleanupPaths.FnmMultishellsDir (Join-Path $env:LOCALAPPDATA "fnm_multishells")
-    Assert-Equal "cleanup repo node_modules" $cleanupPaths.RepoNodeModules (Join-Path (Get-BerdRepoRoot) "node_modules")
-    Assert-Equal "cleanup repo pnpm store" $cleanupPaths.RepoPnpmStore (Join-Path (Get-BerdRepoRoot) ".pnpm-store")
-    Assert-Equal "cleanup repo dist" $cleanupPaths.RepoDist (Join-Path (Get-BerdRepoRoot) "dist")
-    Assert-Equal "cleanup sdk node_modules" $cleanupPaths.SdkNodeModules (Join-Path (Get-BerdRepoRoot) "sdk\node_modules")
-    Assert-Equal "cleanup sdk dist" $cleanupPaths.SdkDist (Join-Path (Get-BerdRepoRoot) "sdk\dist")
-    Assert-Equal "cleanup git hooks dir" $cleanupPaths.GitHooksDir (Join-Path (Get-BerdRepoRoot) ".git\hooks")
+    Assert-Equal "cleanup repo node_modules" $cleanupPaths.RepoNodeModules (Join-Path (Get-MilanRepoRoot) "node_modules")
+    Assert-Equal "cleanup repo pnpm store" $cleanupPaths.RepoPnpmStore (Join-Path (Get-MilanRepoRoot) ".pnpm-store")
+    Assert-Equal "cleanup repo dist" $cleanupPaths.RepoDist (Join-Path (Get-MilanRepoRoot) "dist")
+    Assert-Equal "cleanup sdk node_modules" $cleanupPaths.SdkNodeModules (Join-Path (Get-MilanRepoRoot) "sdk\node_modules")
+    Assert-Equal "cleanup sdk dist" $cleanupPaths.SdkDist (Join-Path (Get-MilanRepoRoot) "sdk\dist")
+    Assert-Equal "cleanup git hooks dir" $cleanupPaths.GitHooksDir (Join-Path (Get-MilanRepoRoot) ".git\hooks")
 
     $envTargets = Get-BlockNpmEnvironmentTargets
     $registryTarget = $envTargets | Where-Object { $_.Name -eq "NPM_CONFIG_REGISTRY" } | Select-Object -First 1
@@ -835,7 +835,7 @@ try {
     $env:GOOSE_DEV_CARGO_TARGET_DIR = $oldGooseTarget
     $env:GOOSE_DEV_STAMP_FILE = $oldGooseStamp
     $env:GOOSE_BUILD_PROFILE = $oldGooseBuildProfile
-    $env:BERD_TAURI_CARGO_TARGET_DIR = $oldBerdTauriCargoTargetDir
+    $env:BERD_TAURI_CARGO_TARGET_DIR = $oldMilanTauriCargoTargetDir
     $env:LOCALAPPDATA = $oldLocalAppData
     $env:USERPROFILE = $oldUserProfile
     $env:APPDATA = $oldAppData

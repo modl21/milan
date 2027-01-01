@@ -17,7 +17,7 @@ export interface BerdProjectCreateCompletedParams {
  *
  * Tracks when the project creation flow completes.
  *
- * Feature: Events related to user project management in the Berd desktop app
+ * Feature: Events related to user project management in the Milan desktop app
  * Action: Events related to creating projects
  */
 export function berdProjectCreateCompleted(
@@ -44,7 +44,7 @@ export interface BerdProjectEditCompletedParams {
  *
  * Tracks when the project edit flow completes.
  *
- * Feature: Events related to user project management in the Berd desktop app
+ * Feature: Events related to user project management in the Milan desktop app
  * Action: Events related to editing projects
  */
 export function berdProjectEditCompleted(
@@ -71,7 +71,7 @@ export interface BerdProjectDeleteCompletedParams {
  *
  * Tracks when the project deletion flow completes.
  *
- * Feature: Events related to user project management in the Berd desktop app
+ * Feature: Events related to user project management in the Milan desktop app
  * Action: Events related to deleting projects
  */
 export function berdProjectDeleteCompleted(

@@ -1319,12 +1319,12 @@ describe("AppShell global navigation", () => {
     setReadyRuntimeConfig({
       schemaVersion: 1,
       goose: {
-        defaultModelProviderId: "databricks_v2",
+        defaultModelProviderId: "custom_venice",
         defaultModelId: "goose-gpt-5-5",
         modelProviders: [
           {
-            id: "databricks_v2",
-            displayName: "Databricks",
+            id: "custom_venice",
+            displayName: "Venice.ai",
             models: [
               { id: "goose-gpt-5-5", name: "GPT-5.5" },
               { id: "goose-gpt-5-6", name: "GPT-5.6" },
@@ -1334,14 +1334,14 @@ describe("AppShell global navigation", () => {
         ],
       },
     });
-    seedProviderModels("databricks_v2", [
+    seedProviderModels("custom_venice", [
       { id: "goose-gpt-5-5", name: "GPT-5.5" },
       { id: "goose-gpt-5-6", name: "GPT-5.6" },
     ]);
     useDefaultProviderReadinessStore.setState({
       readiness: {
         status: "ready",
-        providerId: "databricks_v2",
+        providerId: "custom_venice",
         modelId: "legacy-v1-model",
       },
     });
@@ -1349,7 +1349,7 @@ describe("AppShell global navigation", () => {
       .mockReturnValueOnce(repair.promise)
       .mockImplementation(
         async (selection: { providerId?: string; modelId?: string }) => ({
-          providerId: selection.providerId ?? "databricks_v2",
+          providerId: selection.providerId ?? "custom_venice",
           modelId: selection.modelId ?? "goose-gpt-5-5",
         }),
       );
@@ -1366,7 +1366,7 @@ describe("AppShell global navigation", () => {
 
     await act(async () => {
       repair.resolve({
-        providerId: "databricks_v2",
+        providerId: "custom_venice",
         modelId: "goose-gpt-5-5",
       });
       await repair.promise;
@@ -1374,7 +1374,7 @@ describe("AppShell global navigation", () => {
 
     await waitFor(() => {
       expect(mockAcpCreateSession).toHaveBeenCalledWith(
-        "databricks_v2",
+        "custom_venice",
         "~/goose artifacts",
         expect.objectContaining({ modelId: "goose-gpt-5-6" }),
       );
@@ -1384,7 +1384,7 @@ describe("AppShell global navigation", () => {
     ).toMatchObject({
       executionTarget: {
         harnessId: "goose",
-        modelProviderId: "databricks_v2",
+        modelProviderId: "custom_venice",
         modelId: "goose-gpt-5-6",
       },
     });
@@ -1397,14 +1397,14 @@ describe("AppShell global navigation", () => {
         model: { modelId: string; modelName: string };
       };
     }>();
-    seedProviderModels("databricks_v2", [
+    seedProviderModels("custom_venice", [
       { id: "goose-gpt-5-5", name: "GPT-5.5", recommended: true },
       { id: "goose-gpt-5-6", name: "GPT-5.6", recommended: true },
     ]);
     useDefaultProviderReadinessStore.setState({
       readiness: {
         status: "ready",
-        providerId: "databricks_v2",
+        providerId: "custom_venice",
         modelId: "goose-gpt-5-5",
       },
     });
@@ -1416,7 +1416,7 @@ describe("AppShell global navigation", () => {
 
     await waitFor(() => {
       expect(mockAcpCreateSession).toHaveBeenCalledWith(
-        "databricks_v2",
+        "custom_venice",
         "~/goose artifacts",
         expect.objectContaining({ modelId: "goose-gpt-5-5" }),
       );
@@ -1448,7 +1448,7 @@ describe("AppShell global navigation", () => {
       ).toMatchObject({
         executionTarget: {
           harnessId: "goose",
-          modelProviderId: "databricks_v2",
+          modelProviderId: "custom_venice",
           modelId: "goose-gpt-5-6",
           modelName: "GPT-5.6",
         },
@@ -3530,7 +3530,7 @@ describe("AppShell global navigation", () => {
           id: personaId,
           displayName: "Berdy",
           avatar: "app-avatar:gloopies-22",
-          systemPrompt: "Help people use Berd.",
+          systemPrompt: "Help people use Milan.",
           isBuiltin: false,
           writable: true,
           sourceProperties: { metadata: { berdBundled: true } },
@@ -3555,7 +3555,7 @@ describe("AppShell global navigation", () => {
         id: personaId,
         displayName: "Berdy",
         avatar: "app-avatar:gloopies-22",
-        systemPrompt: "Help people use Berd.",
+        systemPrompt: "Help people use Milan.",
         isBuiltin: false,
         writable: false,
         sourceProperties: { metadata: { berdBundled: true } },
@@ -3588,7 +3588,7 @@ describe("AppShell global navigation", () => {
         id: personaId,
         displayName: "Berdy",
         avatar: "app-avatar:gloopies-22",
-        systemPrompt: "Help people use Berd.",
+        systemPrompt: "Help people use Milan.",
         isBuiltin: false,
         writable: false,
         sourceProperties: { metadata: { berdBundled: true } },
@@ -5964,7 +5964,7 @@ describe("AppShell global navigation", () => {
     useDefaultProviderReadinessStore.setState({
       readiness: {
         status: "ready",
-        providerId: "databricks_v2",
+        providerId: "custom_venice",
         modelId: "goose-default",
       },
     });
@@ -5992,7 +5992,7 @@ describe("AppShell global navigation", () => {
 
     await waitFor(() => {
       expect(mockAcpCreateSession).toHaveBeenCalledWith(
-        "databricks_v2",
+        "custom_venice",
         "~/goose artifacts",
         expect.objectContaining({ modelId: "goose-default" }),
       );

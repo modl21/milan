@@ -42,7 +42,7 @@ pub(super) fn is_builderbot_automation_type(value: &str) -> bool {
 }
 
 // Shared policy for kgoose TileType proto values this app can safely create.
-// Berd does not currently vend generated Rust TileType bindings, so
+// Milan does not currently vend generated Rust TileType bindings, so
 // frontend and Tauri load this JSON policy instead of duplicating enum tables.
 const CREATABLE_TILE_TYPES_JSON: &str =
     include_str!("../../../../resources/creatable-tile-types.json");

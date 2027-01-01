@@ -689,7 +689,7 @@ describe("ArtifactViewer divergence grace period", () => {
   });
 
   it("keeps 'Open in editor' in the error body for unreadable (still present) files", async () => {
-    // The escape-hatch reading of the button: Berd can't render the file, but
+    // The escape-hatch reading of the button: Milan can't render the file, but
     // an external editor might. Only deletion removes it.
     mockStatFile.mockRejectedValue({ kind: "other", message: "EACCES" });
     render(<ArtifactViewer artifact={artifact()} onClose={vi.fn()} />);

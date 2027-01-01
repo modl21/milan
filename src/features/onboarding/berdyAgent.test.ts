@@ -7,7 +7,7 @@ function persona(overrides: Partial<Persona> = {}): Persona {
     id: "/Users/test/.agents/agents/berdy.md",
     displayName: "Berdy",
     avatar: "app-avatar:gloopies-22",
-    systemPrompt: "Help people use Berd.",
+    systemPrompt: "Help people use Milan.",
     isBuiltin: false,
     writable: true,
     sourceProperties: { metadata: { berdBundled: true } },

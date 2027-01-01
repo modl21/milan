@@ -413,7 +413,7 @@ fn migrate_marker_owned_skills(
         let target = target_root.join(&skill_name);
         if !target.join(SKILL_FILE_NAME).is_file() {
             // Never remove the working legacy copy until the new canonical
-            // Berd-owned installation is present and readable.
+            // Milan-owned installation is present and readable.
             continue;
         }
 
@@ -431,7 +431,7 @@ fn migrate_marker_owned_skills(
         let recovery = recovery_root.join(&skill_name);
         if recovery.exists() {
             if is_installed_bundled_skill(&recovery)? {
-                // An older Berd can recreate the marker-owned global copy
+                // An older Milan can recreate the marker-owned global copy
                 // after migration. The verified recovery copy remains the
                 // source of truth, so remove only the reappeared managed copy.
                 fs::remove_dir_all(&legacy).map_err(|err| {
@@ -912,7 +912,7 @@ mod tests {
             "goose-help",
             "---\nname: goose-help\nmetadata:\n  berdBundled: true\n---\nrecovery",
         );
-        // An older Berd reinstalled goose-help after a previous retirement.
+        // An older Milan reinstalled goose-help after a previous retirement.
         write_skill(
             &target_root,
             "goose-help",

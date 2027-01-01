@@ -94,7 +94,7 @@ describe("SiriVoiceSettings", () => {
     ).toBeNull();
   });
 
-  it("sorts language options and groups with the active Berd locale", async () => {
+  it("sorts language options and groups with the active Milan locale", async () => {
     const nativeCollator = Intl.Collator;
     await act(async () => {
       await i18n.changeLanguage("es");

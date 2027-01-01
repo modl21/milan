@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Berd macOS Tauri bundle for release. Leaves an unsigned
+# Build the Milan macOS Tauri bundle for release. Leaves an unsigned
 # .app at release/macos/ for the caller's signing and packaging flow.
 #
 # Inputs (uppercase environment variables supplied by the CI adapter):
@@ -429,7 +429,7 @@ if [[ "$BUILD_KIND" == "custom" && "$DISABLE_BB_CLI" == "true" ]]; then
 fi
 
 # Stage explicitly selected release-only agents into distro/agents/ for the
-# Tauri resource bundle. Berdy is already present in that directory.
+# Tauri resource bundle. Milany is already present in that directory.
 stage_custom_bundled_agents
 
 # Generate the channel-specific release overlay. The generator validates the

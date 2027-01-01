@@ -66,29 +66,29 @@ describe("readDefaultProviderReadiness", () => {
     expect(mockCheckAllProviderStatus).not.toHaveBeenCalled();
   });
 
-  it("requires setup when the default provider is unconfigured", async () => {
-    mockDefaults({ providerId: "openai", modelId: "gpt-4o" });
+  it("requires setup when Venice is unconfigured", async () => {
+    mockDefaults({ providerId: "custom_venice", modelId: "gpt-4o" });
     mockCheckAllProviderStatus.mockResolvedValue([
-      { providerId: "openai", isConfigured: false },
+      { providerId: "custom_venice", isConfigured: false },
     ] as never);
 
     await expect(readDefaultProviderReadiness()).resolves.toEqual({
       status: "needs_setup",
       reason: "provider_unconfigured",
-      providerId: "openai",
+      providerId: "custom_venice",
       modelId: "gpt-4o",
     });
   });
 
-  it("is ready when the default provider is configured", async () => {
-    mockDefaults({ providerId: "openai", modelId: "gpt-4o" });
+  it("is ready when Venice is configured", async () => {
+    mockDefaults({ providerId: "custom_venice", modelId: "gpt-4o" });
     mockCheckAllProviderStatus.mockResolvedValue([
-      { providerId: "openai", isConfigured: true },
+      { providerId: "custom_venice", isConfigured: true },
     ] as never);
 
     await expect(readDefaultProviderReadiness()).resolves.toEqual({
       status: "ready",
-      providerId: "openai",
+      providerId: "custom_venice",
       modelId: "gpt-4o",
     });
   });

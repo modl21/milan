@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Extract the notarized berd-call from a signed Berd.app.zip and archive it for
-# hosts, such as Buzz, that ship the CLI without Berd.app. The binary keeps its
+# Extract the notarized berd-call from a signed Milan.app.zip and archive it for
+# hosts, such as Buzz, that ship the CLI without Milan.app. The binary keeps its
 # Developer ID signature byte for byte and links only OS-provided libraries, so
 # the archive holds that single file at its root.
 
@@ -9,7 +9,7 @@ set -euo pipefail
 usage() {
   cat >&2 <<'USAGE'
 Usage: scripts/release/package-berd-call.sh \
-  --app-zip <signed-Berd.app.zip> \
+  --app-zip <signed-Milan.app.zip> \
   --version <semver> \
   --platform <darwin-aarch64> \
   --output-dir <directory>

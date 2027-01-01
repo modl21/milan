@@ -157,7 +157,7 @@ export async function listRemoteBackends(): Promise<
 /**
  * Probe `host` for the agent binaries (goose, claude-agent-acp, codex-acp).
  * When the host has a goose binary override, that binary is probed instead of
- * the PATH lookup so the report shows the build Berd would actually run.
+ * the PATH lookup so the report shows the build Milan would actually run.
  */
 export async function checkRemoteHost(
   host: string,

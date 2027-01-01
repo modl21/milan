@@ -685,7 +685,7 @@ export function useChatSessionController({
         })
         .catch((error) => {
           if (cancelled || currentRequestId !== requestId) return;
-          console.error("Failed to load Berd app skills catalog:", error);
+          console.error("Failed to load Milan app skills catalog:", error);
           setAppSkillsCatalogState((current) =>
             nextPromptState(current, {
               key: "app",
@@ -723,7 +723,7 @@ export function useChatSessionController({
       const currentRequestId = requestId + 1;
       requestId = currentRequestId;
 
-      // The app-skills catalog effect above owns the Berd app skills; skip
+      // The app-skills catalog effect above owns the Milan app skills; skip
       // them here instead of fetching a copy just to filter it out.
       void fetchSkillsList(queryClient, includedWorkspacePaths, {
         providerId: skillProviderId,

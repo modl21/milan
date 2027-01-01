@@ -7,7 +7,7 @@ use crate::local_assets::{
 };
 use std::path::Path;
 
-/// Stable public identity of Berd's pinned Pocket TTS model.
+/// Stable public identity of Milan's pinned Pocket TTS model.
 pub const MODEL_ID: &str = "native-voice-v2";
 pub const MODEL_LICENSE_ID: &str = "CC-BY-4.0";
 pub const VOICE_LICENSE_ID: &str = "CC-BY-4.0";

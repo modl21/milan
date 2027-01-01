@@ -816,7 +816,7 @@ function MarkdownBody({
         <p className="text-center text-sm text-muted-foreground">
           {t("artifactViewer.loadError")}
         </p>
-        {/* "Open in editor" is an escape hatch for files Berd can't render
+        {/* "Open in editor" is an escape hatch for files Milan can't render
             itself (encoding, size, permissions) — but a DELETED file can't be
             opened by anything, so offering it would be a guaranteed dead
             click. Polling keeps watching; if the file reappears the view

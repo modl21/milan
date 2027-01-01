@@ -1,5 +1,5 @@
-//! Berd's persisted telemetry consent and anonymous installation id, shared by
-//! Berd.app and the standalone berd-call CLI so both honor one preference. The
+//! Milan's persisted telemetry consent and anonymous installation id, shared by
+//! Milan.app and the standalone berd-call CLI so both honor one preference. The
 //! caller supplies the directory: the app passes its Tauri app-data dir, and
 //! the CLI resolves the same platform path. Consent is opt-in and fail-closed.
 

@@ -1,10 +1,10 @@
 [package]
-name = "Berd"
+name = "Milan"
 version = "0.6.5"
-description = "Berd desktop app"
+description = "Milan desktop app"
 authors = ["Block, Inc."]
 edition = "2021"
-default-run = "Berd"
+default-run = "Milan"
 
 [lib]
 name = "berd_lib"
@@ -134,7 +134,7 @@ no-block-npm-registry = []
 # no-block-doctor-checks: omits Block-only Square Agent Tools and internal
 # service access checks from the doctor report. Custom builds only.
 no-block-doctor-checks = []
-# no-managed-acp-tools: ships no Berd-managed ACP bridges. The startup
+# no-managed-acp-tools: ships no Milan-managed ACP bridges. The startup
 # reconciler and the managed installer treat the managed set as empty, so
 # nothing installs at runtime and the related doctor checks stay silent — the
 # analogue of the old empty-`acp-tools.lock.json` restricted-build lever.

@@ -169,7 +169,7 @@ describe("buzz-agent-snapshot PNG codec", () => {
     );
   });
 
-  it("keeps Berd's conformance export semantically decodable", () => {
+  it("keeps Milan's conformance export semantically decodable", () => {
     const fixture = new Uint8Array(
       readFileSync(
         resolve(

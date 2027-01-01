@@ -39,7 +39,7 @@ test("produces an isolated cross-platform contract and Tauri overlay", () => {
     JSON.parse(readFileSync(contract.TAURI_E2E_CONFIG, "utf8")),
     {
       identifier: "xyz.block.berd.e2e.run-123",
-      productName: "Berd E2E (run-123)",
+      productName: "Milan E2E (run-123)",
     },
   );
 });

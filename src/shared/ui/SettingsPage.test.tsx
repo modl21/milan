@@ -54,7 +54,7 @@ describe("SettingsPage", () => {
     rerender(
       <SettingsPage
         title="Experiments"
-        description="Opt into in-progress Berd features on this device. Experiments can change, break, or disappear."
+        description="Opt into in-progress Milan features on this device. Experiments can change, break, or disappear."
       >
         <div>Settings content</div>
       </SettingsPage>,

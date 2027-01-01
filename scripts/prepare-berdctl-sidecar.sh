@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and stage Berd's CLIs for Tauri externalBin bundling.
+# Build and stage Milan's CLIs for Tauri externalBin bundling.
 #
 # Tauri expects external binaries to be present at build time with the target
 # triple appended to the configured stem. For config

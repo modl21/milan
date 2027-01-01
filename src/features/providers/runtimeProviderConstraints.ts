@@ -1,3 +1,4 @@
+import { isVeniceProvider } from "@/features/providers/lib/veniceProvider";
 import { isSetupCatalogModelProvider } from "@/features/providers/api/catalog";
 import { getBuildFeatureState } from "@/shared/profile/buildProfile";
 import type { RuntimeConfig } from "@/shared/runtime-config/schema";
@@ -53,7 +54,9 @@ export function hasAllowedModelProvider(
   providers: Pick<ProviderCatalogEntry, "id">[],
   allowlist: Set<string> | null,
 ): boolean {
-  return providers.some((provider) =>
-    isProviderAllowedByAllowlist(provider.id, allowlist),
+  return providers.some(
+    (provider) =>
+      isVeniceProvider(provider) &&
+      isProviderAllowedByAllowlist(provider.id, allowlist),
   );
 }

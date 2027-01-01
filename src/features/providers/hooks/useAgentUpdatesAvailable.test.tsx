@@ -30,7 +30,7 @@ function check(overrides: Partial<DoctorCheck>): DoctorCheck {
     fixUrl: null,
     fixCommand: null,
     fixType: null,
-    path: "/Applications/Berd.app/Contents/Resources/acp/bin/claude-agent-acp",
+    path: "/Applications/Milan.app/Contents/Resources/acp/bin/claude-agent-acp",
     bridgePath: null,
     rawOutput: null,
     authStatus: "authenticated",

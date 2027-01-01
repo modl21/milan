@@ -338,7 +338,7 @@ function RemoteHostRow({
 
 /**
  * Experiment-gated "Remote SSH hosts" card for the Settings connections
- * section: connect Berd to Goose daemons on hosts from `~/.ssh/config` (or a
+ * section: connect Milan to Goose daemons on hosts from `~/.ssh/config` (or a
  * free-form `user@host`), with per-host status and a tooling doctor.
  */
 export function RemoteHostsSettings() {

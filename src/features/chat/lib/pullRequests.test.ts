@@ -83,7 +83,7 @@ describe("findRelatedPullRequests", () => {
         {
           type: "text",
           text: [
-            "https://app.graphite.dev/github/pr/SquareUp/Berd/42",
+            "https://app.graphite.dev/github/pr/SquareUp/Milan/42",
             "https://github.com/squareup/berd/pull/42",
             "https://github.com/squareup/berd/pull/43",
           ].join(" "),
@@ -93,8 +93,8 @@ describe("findRelatedPullRequests", () => {
 
     expect(findRelatedPullRequests(messages, 1)).toEqual([
       {
-        url: "https://github.com/SquareUp/Berd/pull/42",
-        repoSlug: "SquareUp/Berd",
+        url: "https://github.com/SquareUp/Milan/pull/42",
+        repoSlug: "SquareUp/Milan",
         number: 42,
       },
     ]);

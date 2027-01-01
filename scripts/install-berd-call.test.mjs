@@ -181,7 +181,7 @@ test("downloaded update waits for all active call locks before replacing", {
   f.release("0.6.6");
   const lock = join(
     f.env.HOME,
-    "Library/Caches/Berd/berd-call-app-update.lock",
+    "Library/Caches/Milan/berd-call-app-update.lock",
   );
   const holder = spawn(
     "/usr/bin/perl",

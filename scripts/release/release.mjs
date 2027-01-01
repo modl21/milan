@@ -113,7 +113,7 @@ function lockVersion(content, packageName) {
 
 function updateLockVersions(content, version) {
   let updated = content;
-  for (const packageName of ["Berd", "berdctl", "tauri-plugin-berdctl"]) {
+  for (const packageName of ["Milan", "berdctl", "tauri-plugin-berdctl"]) {
     const matches = cargoLockPackages(updated).filter(
       (pkg) => pkg.name === packageName,
     );
@@ -245,7 +245,7 @@ async function versionState(read) {
     "src-tauri/plugins/berdctl/Cargo.toml",
   );
   if (
-    app.name !== "Berd" ||
+    app.name !== "Milan" ||
     cli.name !== "berdctl" ||
     plugin.name !== "tauri-plugin-berdctl"
   ) {
@@ -254,10 +254,10 @@ async function versionState(read) {
   const versions = new Map([
     ["package.json", packageVersion],
     ["src-tauri/tauri.conf.json", tauriVersion],
-    ["Berd Cargo.toml", app.version],
+    ["Milan Cargo.toml", app.version],
     ["berdctl Cargo.toml", cli.version],
     ["tauri-plugin-berdctl Cargo.toml", plugin.version],
-    ["Berd Cargo.lock", lockVersion(lock, "Berd")],
+    ["Milan Cargo.lock", lockVersion(lock, "Milan")],
     ["berdctl Cargo.lock", lockVersion(lock, "berdctl")],
     [
       "tauri-plugin-berdctl Cargo.lock",
@@ -335,7 +335,7 @@ async function writeReleaseFiles(root, version, notes, date, repository) {
       updateCargoPackage(
         text("src-tauri/Cargo.toml"),
         "src-tauri/Cargo.toml",
-        "Berd",
+        "Milan",
         version,
       ),
     ],
@@ -815,7 +815,7 @@ async function prepare(version, notesPath) {
     }
     url = pr.url;
   } else {
-    const body = `## Summary\n\n- synchronize Berd, berdctl, and tauri-plugin-berdctl at ${version}\n- add the reviewed v${version} changelog entry\n\n### Related issue\n\nN/A\n\n### Testing\n\n- \`just release-version-check ${version}\`\n- \`just release-validate ${version}\`\n`;
+    const body = `## Summary\n\n- synchronize Milan, berdctl, and tauri-plugin-berdctl at ${version}\n- add the reviewed v${version} changelog entry\n\n### Related issue\n\nN/A\n\n### Testing\n\n- \`just release-version-check ${version}\`\n- \`just release-validate ${version}\`\n`;
     const dir = await mkdtemp(join(tmpdir(), "berd-release-pr-"));
     const bodyPath = join(dir, "body.md");
     try {

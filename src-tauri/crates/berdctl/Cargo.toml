@@ -1,7 +1,7 @@
 [package]
 name = "berdctl"
 version = "0.6.5"
-description = "Command-line control of the Berd desktop app"
+description = "Command-line control of the Milan desktop app"
 authors = ["Block, Inc."]
 edition = "2021"
 

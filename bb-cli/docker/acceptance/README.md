@@ -4,7 +4,7 @@ This harness builds the current `bb` binary in Docker and runs it as an unprivil
 
 ## Offline mock
 
-From the Berd repository root:
+From the Milan repository root:
 
 ```bash
 just bb-cli-docker-acceptance

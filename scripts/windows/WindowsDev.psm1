@@ -26,7 +26,7 @@ function Assert-WindowsHost {
     }
 }
 
-function Get-BerdRepoRoot {
+function Get-MilanRepoRoot {
     return $script:RepoRoot
 }
 
@@ -216,7 +216,7 @@ function Test-CodexRuntimePath {
     return $Path -match "\\\.cache\\codex-runtimes\\"
 }
 
-function New-BerdTemporaryFile {
+function New-MilanTemporaryFile {
     # Avoid PowerShell module autoloading here. GitHub-hosted Windows runners can
     # launch nested Windows PowerShell with Microsoft.PowerShell.Utility absent
     # from PSModulePath, which makes the New-TemporaryFile cmdlet unavailable.
@@ -230,8 +230,8 @@ function Invoke-CaptureCommand {
         [string]$WorkingDirectory = (Get-Location).Path
     )
 
-    $stdout = New-BerdTemporaryFile
-    $stderr = New-BerdTemporaryFile
+    $stdout = New-MilanTemporaryFile
+    $stderr = New-MilanTemporaryFile
     try {
         $arguments = Join-WindowsProcessArguments $ArgumentList
         $process = Start-Process -FilePath $FilePath -ArgumentList $arguments -WorkingDirectory $WorkingDirectory -Wait -PassThru -NoNewWindow -RedirectStandardOutput $stdout.FullName -RedirectStandardError $stderr.FullName
@@ -486,7 +486,7 @@ function Join-WindowsProcessArguments {
 # Windows cannot call scripts/block-feature-gates.sh (no guaranteed bash in the
 # release image), so this table is pinned equal to that mapper by
 # scripts/release/tests/release-scripts.test.mjs.
-function Get-BerdAppFeatures {
+function Get-MilanAppFeatures {
     param([string[]]$BaseFeatures = @("berdctl", "app-test-driver"))
 
     $features = New-Object System.Collections.Generic.List[string]
@@ -538,7 +538,7 @@ function Assert-SafeCleanupPath {
     # Never allow removal of broad user/system roots, whatever the caller
     # passed as AllowedRoot; a bad env override must not become `rm -rf $HOME`.
     $protected = New-Object System.Collections.Generic.List[string]
-    foreach ($candidate in @($env:USERPROFILE, $env:LOCALAPPDATA, $env:APPDATA, $env:TEMP, $env:SystemRoot, $env:ProgramFiles, $HOME, (Get-BerdRepoRoot))) {
+    foreach ($candidate in @($env:USERPROFILE, $env:LOCALAPPDATA, $env:APPDATA, $env:TEMP, $env:SystemRoot, $env:ProgramFiles, $HOME, (Get-MilanRepoRoot))) {
         if (-not [string]::IsNullOrWhiteSpace($candidate)) {
             $protected.Add((Normalize-FullPath $candidate))
         }
@@ -599,20 +599,20 @@ function Resolve-WindowsCleanupPaths {
     $fnmRoot = Get-FnmRoot
     $blockCertDir = Join-Path $userProfile ".block-certs"
     $nodeVersion = "v$(Get-RequiredNodeVersion)"
-    $repoRoot = Get-BerdRepoRoot
+    $repoRoot = Get-MilanRepoRoot
 
     # Honor the same overrides the rest of the lane uses so cleanup targets
     # the state that setup/dev actually created. A BERD_TAURI_CARGO_TARGET_DIR
     # override points directly at a cargo target dir; only that dir is
-    # Berd-owned, not its parent.
+    # Milan-owned, not its parent.
     $berdTauriRoot = Join-Path $repoRoot "src-tauri\target"
     if (-not [string]::IsNullOrWhiteSpace($env:BERD_TAURI_CARGO_TARGET_DIR)) {
         $berdTauriRoot = $env:BERD_TAURI_CARGO_TARGET_DIR
     }
 
     return [pscustomobject]@{
-        BerdDevRoot = (Resolve-GooseDevPaths).DevRoot
-        BerdTauriRoot = $berdTauriRoot
+        MilanDevRoot = (Resolve-GooseDevPaths).DevRoot
+        MilanTauriRoot = $berdTauriRoot
         BlockCertDir = $blockCertDir
         BlockCertFile = Join-Path $blockCertDir "root-certs.pem"
         CorepackPnpmVersionDir = Join-Path $localAppData "node\corepack\v1\pnpm\$(Get-RequiredPnpmVersion)"
@@ -673,7 +673,7 @@ function Get-TauriCargoTargetDir {
         return $env:BERD_TAURI_CARGO_TARGET_DIR
     }
     # Isolate Cargo's writer lock and incremental state to this checkout.
-    return (Join-Path (Get-BerdRepoRoot) "src-tauri\target")
+    return (Join-Path (Get-MilanRepoRoot) "src-tauri\target")
 }
 
 function Read-JsonFile {
@@ -1842,7 +1842,7 @@ function Initialize-MsvcEnvironment {
     }
 
     $arch = Get-MsvcArch
-    $environmentFile = New-BerdTemporaryFile
+    $environmentFile = New-MilanTemporaryFile
     try {
         # Capturing `cmd.exe` output directly through Windows PowerShell can
         # return no pipeline records for batch files on some hosts. Have cmd
@@ -2092,7 +2092,7 @@ req.on("error", (error) => {
 req.end();
 '@
 
-    $scriptFile = New-BerdTemporaryFile
+    $scriptFile = New-MilanTemporaryFile
     try {
         Set-Content -Path $scriptFile -Value $script -Encoding UTF8
         $result = Invoke-CaptureCommand -FilePath "node" -ArgumentList @($scriptFile.FullName, $script:BlockNpmRegistry)
@@ -2137,8 +2137,8 @@ function Initialize-FnmEnvironment {
         return $false
     }
 
-    $stdout = New-BerdTemporaryFile
-    $stderr = New-BerdTemporaryFile
+    $stdout = New-MilanTemporaryFile
+    $stderr = New-MilanTemporaryFile
     try {
         $process = Start-Process $fnm -ArgumentList "env --shell powershell" -Wait -PassThru -NoNewWindow -RedirectStandardOutput $stdout.FullName -RedirectStandardError $stderr.FullName
         if ($process.ExitCode -ne 0) {

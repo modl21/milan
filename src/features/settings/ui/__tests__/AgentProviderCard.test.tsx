@@ -967,7 +967,7 @@ describe("AgentProviderCard", () => {
 
   it("shows a bundled bridge as ready with no update affordance", () => {
     // The crate stamps bundled readouts (installSource "bundled") and derives
-    // no update command for them — the bundled copy updates with Berd itself,
+    // no update command for them — the bundled copy updates with Milan itself,
     // so a newer npm release must not surface an Update button that a global
     // `npm install -g` could never make effective.
     const { container } = renderCard(
@@ -983,7 +983,7 @@ describe("AgentProviderCard", () => {
         readiness={"ready" satisfies AgentProviderReadiness}
         versionCheck={createVersionCheck({
           status: "pass",
-          path: "/Applications/Berd.app/Contents/Resources/acp/bin/claude-agent-acp",
+          path: "/Applications/Milan.app/Contents/Resources/acp/bin/claude-agent-acp",
           bridgePath: null,
           installSource: "bundled",
           installedVersion: "2.1.202",

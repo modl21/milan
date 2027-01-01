@@ -532,19 +532,19 @@ describe("listSkills", () => {
     ]);
   });
 
-  it("merges Berd app skills into Goose skill discovery", async () => {
+  it("merges Milan app skills into Goose skill discovery", async () => {
     window.__TAURI_INTERNALS__ = {};
     mockInvoke.mockResolvedValueOnce({
       skills: [
         {
           name: "goose-help",
-          description: "Help with Berd",
-          content: "Use Berd help",
+          description: "Help with Milan",
+          content: "Use Milan help",
           path: "/Users/test/Library/Application Support/xyz.block.berd/skills/goose-help",
           fileLocation:
             "/Users/test/Library/Application Support/xyz.block.berd/skills/goose-help/SKILL.md",
           sourceKind: "app",
-          sourceLabel: "Berd app",
+          sourceLabel: "Milan app",
         },
       ],
     });
@@ -561,26 +561,26 @@ describe("listSkills", () => {
         id: "app:/Users/test/Library/Application Support/xyz.block.berd/skills/goose-help",
         name: "goose-help",
         sourceKind: "app",
-        sourceLabel: "Berd app",
+        sourceLabel: "Milan app",
         readonly: true,
       }),
     ]);
     delete window.__TAURI_INTERNALS__;
   });
 
-  it("orders Personal skills before same-named Berd app skills", async () => {
+  it("orders Personal skills before same-named Milan app skills", async () => {
     window.__TAURI_INTERNALS__ = {};
     mockInvoke.mockResolvedValueOnce({
       skills: [
         {
           name: "agent-builder",
-          description: "Berd app builder",
+          description: "Milan app builder",
           content: "Use the app builder",
           path: "/Users/test/Library/Application Support/xyz.block.berd/skills/agent-builder",
           fileLocation:
             "/Users/test/Library/Application Support/xyz.block.berd/skills/agent-builder/SKILL.md",
           sourceKind: "app",
-          sourceLabel: "Berd app",
+          sourceLabel: "Milan app",
         },
       ],
     });
@@ -617,7 +617,7 @@ describe("listSkills", () => {
           path: `/app/skills/${name}`,
           fileLocation: `/app/skills/${name}/SKILL.md`,
           sourceKind: "app",
-          sourceLabel: "Berd app",
+          sourceLabel: "Milan app",
         },
       ],
     });

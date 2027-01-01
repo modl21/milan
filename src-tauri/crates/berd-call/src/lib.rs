@@ -1,4 +1,4 @@
-//! Reusable voice primitives for Berd.
+//! Reusable voice primitives for Milan.
 
 /// Speech probability that counts as user speech for both active listening and assistant interruption.
 pub const DEFAULT_VAD_THRESHOLD: f32 = 0.9;

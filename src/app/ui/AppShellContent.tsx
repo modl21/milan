@@ -187,7 +187,6 @@ export function AppShellContent({
   onStartProviderTroubleshootingChat,
   onStartConnectionSetupChat,
   onReturnToAgentDraft,
-  onOpenProvidersSettings,
   homeProviderSetupRequired = false,
 }: AppShellContentProps) {
   useNavigationPerfLogging({
@@ -210,7 +209,7 @@ export function AppShellContent({
     : undefined;
   const setupRequiredContent = homeProviderSetupRequired ? (
     <div className="flex h-full w-full items-center justify-center p-6">
-      <ProviderSetupRequired onOpenProviders={onOpenProvidersSettings} />
+      <ProviderSetupRequired />
     </div>
   ) : null;
   const homeContent = setupRequiredContent ?? (

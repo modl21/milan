@@ -200,7 +200,7 @@ impl SearchIndex {
         }
         if schema_version < 2 {
             // Queries and indexed text must use the same Unicode lowercase mapping.
-            // Keep the original text separately for excerpts; upgrade only Berd's cache.
+            // Keep the original text separately for excerpts; upgrade only Milan's cache.
             for statement in [
                 "DROP TRIGGER IF EXISTS search_messages_insert",
                 "DROP TRIGGER IF EXISTS search_messages_delete",

@@ -43,7 +43,7 @@ describe("RemoteSkillDetailPage session links", () => {
     });
   });
 
-  it("renders remote-skill Berd session links with the shared security boundary", async () => {
+  it("renders remote-skill Milan session links with the shared security boundary", async () => {
     const user = userEvent.setup();
     mocks.showRemoteSkill.mockResolvedValue(
       [

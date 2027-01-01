@@ -9,7 +9,7 @@ frame-policy work; see [#53](https://github.com/block/berd/pull/53).
 ## Public clock app
 
 Use the official [Basic Server (Vanilla JS)](https://github.com/modelcontextprotocol/ext-apps/tree/92f46a574568a3ddac7600343b7d3c4c4ed7b588/examples/basic-server-vanillajs)
-from ext-apps v1.7.5, matching the ext-apps version used by Berd's
+from ext-apps v1.7.5, matching the ext-apps version used by Milan's
 `@mcp-ui/client` 7.1.1. It needs no API key and returns the real server clock.
 Its **Get Server Time** button calls `get-time` with `{}` arguments and displays
 `structuredContent.time`. Its resource is `ui://get-time/mcp-app.html` with MIME
@@ -28,7 +28,7 @@ node examples/basic-server-vanillajs/dist/index.js --stdio
 
 `npm ci` runs upstream's prepare/build script. Keep the source lockfile; the build
 uses its Bun dependency. The last command starts a stdio server, not a web page.
-Stop that process before letting Berd start its own instance. Preserve upstream's
+Stop that process before letting Milan start its own instance. Preserve upstream's
 license and attribution: package manifests say MIT, while the repository LICENSE
 explains mixed historical MIT/Apache-2.0 code and CC-BY-4.0 documentation.
 
@@ -36,7 +36,7 @@ explains mixed historical MIT/Apache-2.0 code and CC-BY-4.0 documentation.
 
 After the separate security and frame-policy prerequisites are approved:
 
-1. Use a disposable Berd profile. In **Settings → Connections → Add connection**,
+1. Use a disposable Milan profile. In **Settings → Connections → Add connection**,
    ask the setup agent to add a local Goose stdio MCP named `public-clock`.
 2. Supply the absolute Node executable path as the command. Supply the absolute
    path to `examples/basic-server-vanillajs/dist/index.js`, then `--stdio`, as

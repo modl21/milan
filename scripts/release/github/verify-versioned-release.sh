@@ -56,8 +56,8 @@ PROVENANCE_NAME="$(release_provenance_name "$VERSION" "$PLATFORM")"
 case "$PLATFORM" in
   darwin-*)
     EXPECTED_ASSETS=(
-      "Berd_${VERSION}_${PLATFORM}.app.zip"
-      "Berd_${VERSION}_${PLATFORM}.dmg"
+      "Milan_${VERSION}_${PLATFORM}.app.zip"
+      "Milan_${VERSION}_${PLATFORM}.dmg"
     )
     CALL_ARCHIVE_NAME="$(release_call_archive_name "$VERSION" "$PLATFORM")"
     EXPECTED_ASSETS+=("$CALL_ARCHIVE_NAME" "$CALL_ARCHIVE_NAME.sha256")
@@ -67,8 +67,8 @@ case "$PLATFORM" in
     ;;
   linux-*)
     EXPECTED_ASSETS=(
-      "Berd_${VERSION}_${PLATFORM}.AppImage"
-      "Berd_${VERSION}_${PLATFORM}.deb"
+      "Milan_${VERSION}_${PLATFORM}.AppImage"
+      "Milan_${VERSION}_${PLATFORM}.deb"
     )
     ;;
   *)

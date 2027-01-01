@@ -1,3 +1,8 @@
+import { listCustomProviders } from "@/features/providers/api/customProviders";
+import {
+  findVeniceCustomProvider,
+  veniceCustomProviderToCatalogEntry,
+} from "@/features/providers/lib/veniceProvider";
 import { useAgentStore } from "@/features/agents/stores/agentStore";
 import { useChatStore } from "@/features/chat/stores/chatStore";
 import { loadPersistedMessageQueues } from "@/features/chat/stores/queuePersistence";
@@ -234,6 +239,19 @@ async function startChatRuntime(
     }
   };
 
+  const loadVeniceProvider = async () => {
+    try {
+      const venice = findVeniceCustomProvider(await listCustomProviders());
+      if (venice) {
+        useProviderCatalogStore
+          .getState()
+          .mergeEntries([veniceCustomProviderToCatalogEntry(venice)]);
+      }
+    } catch (err) {
+      console.warn("Failed to restore the Venice provider on startup:", err);
+    }
+  };
+
   const loadPersonas = async () => {
     const t0 = performance.now();
     store.setPersonasLoading(true);
@@ -352,6 +370,7 @@ async function startChatRuntime(
 
   await loadRuntimeConfig();
   await loadSetupCatalog();
+  await loadVeniceProvider();
   try {
     await reconcileManagedDefaultProviderSelection();
   } catch (error) {

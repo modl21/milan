@@ -155,7 +155,7 @@ describe("getReplayUserMetadata", () => {
     });
   });
 
-  it("restores notification type only with valid Berd provenance", () => {
+  it("restores notification type only with valid Milan provenance", () => {
     expect(
       getReplayUserMetadata({
         _meta: {

@@ -164,9 +164,10 @@ describe("selectSetupCatalogModelProviders", () => {
     };
   }
 
-  it("keeps model providers, excluding agent providers and legacy databricks v1", () => {
+  it("keeps only Venice model providers", () => {
     expect(
       selectSetupCatalogModelProviders([
+        entry("venice"),
         entry("openai"),
         entry("databricks"),
         entry("databricks_v2"),
@@ -174,7 +175,7 @@ describe("selectSetupCatalogModelProviders", () => {
         { ...entry("claude-acp"), category: "agent" },
         entry("ollama", false),
       ]).map((provider) => provider.id),
-    ).toEqual(["openai", "databricks_v2", "anthropic", "ollama"]);
+    ).toEqual(["venice"]);
   });
 
   it("selects only the editable Databricks host field", () => {

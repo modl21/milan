@@ -1,3 +1,4 @@
+import { isVeniceProvider } from "../lib/veniceProvider";
 import { useCallback, useMemo } from "react";
 import { useRuntimeConfigStore } from "@/shared/runtime-config/runtimeConfigStore";
 import type { ModelOption } from "@/features/chat/types";
@@ -35,7 +36,9 @@ export function useProviderModels() {
       filterModelProvidersForRuntimeConfig(
         getModelProvidersFromEntries(catalogEntries),
         runtimeConfig,
-      ).map((p) => p.id),
+      )
+        .filter(isVeniceProvider)
+        .map((p) => p.id),
     [catalogEntries, runtimeConfig],
   );
   const runtimeModelMetadataByProviderId = useMemo(
@@ -59,7 +62,10 @@ export function useProviderModels() {
   const customProviderIds = useMemo(
     () =>
       getModelProvidersFromEntries(catalogEntries)
-        .filter((provider) => provider.customProvider === true)
+        .filter(
+          (provider) =>
+            provider.customProvider === true && isVeniceProvider(provider),
+        )
         .map((provider) => provider.id),
     [catalogEntries],
   );

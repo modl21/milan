@@ -86,8 +86,8 @@ test("unavailable notice stays readable without recovery actions", async ({
     );
     await expect(notice).toContainText(
       lang === "en"
-        ? "may disappear when you restart Berd"
-        : "pueden desaparecer al reiniciar Berd",
+        ? "may disappear when you restart Milan"
+        : "pueden desaparecer al reiniciar Milan",
     );
     for (const width of [360, 800]) {
       await page.setViewportSize({ width, height: 400 });

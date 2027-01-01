@@ -66,7 +66,7 @@ function shufflePose(time: number): ActivityDot[] {
   });
 }
 
-/** A diamond that spins and breathes, echoing the Berd loader's beak. Speed never reaches zero. */
+/** A diamond that spins and breathes, echoing the Milan loader's beak. Speed never reaches zero. */
 function beakPose(time: number): ActivityDot[] {
   const theta = (time / SESSION_ACTIVITY_LOOP_MS.beak) * TAU;
   const angle = theta + 0.3 * Math.sin(2 * theta);

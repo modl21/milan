@@ -7,7 +7,7 @@ trap {
 Import-Module (Join-Path $PSScriptRoot "WindowsDev.psm1") -Force -DisableNameChecking
 
 Assert-WindowsHost
-Set-Location (Get-BerdRepoRoot)
+Set-Location (Get-MilanRepoRoot)
 Update-SessionPathFromRegistry
 
 $script:Failures = 0
@@ -61,7 +61,7 @@ function Check-Python {
     Pass "python" "$($python.Path) ($($python.Version))"
 }
 
-Write-WindowsDevSection "Berd Windows doctor"
+Write-WindowsDevSection "Milan Windows doctor"
 
 $prereqs = Get-WindowsPrerequisiteSnapshot
 
@@ -200,7 +200,7 @@ try {
     Fail "Managed Goose" "$($_.Exception.Message). Run: just setup-windows"
 }
 
-Warn "Native sign-in" "Berd native provider sign-in is not supported on Windows yet. Sign in on macOS or use explicit local credential/file storage for Windows verification."
+Warn "Native sign-in" "Milan native provider sign-in is not supported on Windows yet. Sign in on macOS or use explicit local credential/file storage for Windows verification."
 
 Write-Host ""
 if ($script:Failures -gt 0) {

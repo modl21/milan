@@ -52,11 +52,11 @@ async function fixture() {
     writeFile(join(repo, "package.json"), '{"version":"0.4.12"}\n'),
     writeFile(
       join(repo, "src-tauri/tauri.conf.json"),
-      '{"productName":"Berd","version":"0.4.12"}\n',
+      '{"productName":"Milan","version":"0.4.12"}\n',
     ),
     writeFile(
       join(repo, "src-tauri/Cargo.toml"),
-      '[package]\nname = "Berd"\nversion = "0.4.12"\nedition = "2021"\n',
+      '[package]\nname = "Milan"\nversion = "0.4.12"\nedition = "2021"\n',
     ),
     writeFile(
       join(repo, "src-tauri/crates/berdctl/Cargo.toml"),
@@ -68,7 +68,7 @@ async function fixture() {
     ),
     writeFile(
       join(repo, "src-tauri/Cargo.lock"),
-      `version = 4\n\n[[package]]\nname = "Berd"\nversion = "0.4.12"\n\n[[package]]\nname = "berdctl"\nversion = "0.4.12"\n\n[[package]]\nname = "tauri-plugin-berdctl"\nversion = "0.4.12"\n`,
+      `version = 4\n\n[[package]]\nname = "Milan"\nversion = "0.4.12"\n\n[[package]]\nname = "berdctl"\nversion = "0.4.12"\n\n[[package]]\nname = "tauri-plugin-berdctl"\nversion = "0.4.12"\n`,
     ),
     writeFile(join(repo, "CHANGELOG.md"), "# Changelog\n"),
     writeFile(

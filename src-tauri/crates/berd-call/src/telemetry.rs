@@ -1,6 +1,6 @@
 //! Usage telemetry for standalone calls: one start and one end event per call,
-//! in Berd's voice-conversation shape under berd-call's own service and scope,
-//! so CLI calls stay distinguishable from in-app calls. Consent is Berd's
+//! in Milan's voice-conversation shape under berd-call's own service and scope,
+//! so CLI calls stay distinguishable from in-app calls. Consent is Milan's
 //! shared preference (`berd_call::telemetry_store`), forced on only in builds
 //! with `telemetry-enforced`. A build without a compiled-in environment never
 //! touches the network. Sending is best effort and never fails a call; the
@@ -49,7 +49,7 @@ fn build() -> Option<Build> {
     })
 }
 
-/// Berd.app's data dir (Tauri's app-data dir for `xyz.block.berd`), which
+/// Milan.app's data dir (Tauri's app-data dir for `xyz.block.berd`), which
 /// holds the shared consent and installation id.
 fn berd_dir() -> Option<PathBuf> {
     let home = std::env::var_os("HOME").map(PathBuf::from);
@@ -74,7 +74,7 @@ fn ensure_consent(dir: &Path) -> Result<(), String> {
 
 /// `berd-call telemetry [status|enable|disable]`.
 pub(crate) fn command(args: &[String]) -> Result<Value, String> {
-    let dir = berd_dir().ok_or("cannot locate Berd's settings: HOME is unset")?;
+    let dir = berd_dir().ok_or("cannot locate Milan's settings: HOME is unset")?;
     command_in(&dir, &args.iter().map(String::as_str).collect::<Vec<_>>())
 }
 
@@ -92,7 +92,7 @@ fn command_in(dir: &Path, args: &[&str]) -> Result<Value, String> {
     Ok(json!({"enabled": consented(dir), "enforced": ENFORCED}))
 }
 
-/// The call's audio setup, as Berd's voice events report it.
+/// The call's audio setup, as Milan's voice events report it.
 #[derive(Clone, Debug, PartialEq)]
 struct Context {
     input: &'static str,
@@ -321,7 +321,7 @@ struct Bootstrap {
 }
 
 /// Bootstraps an upload token and posts one record, re-reading consent before
-/// each request so a revocation (from the CLI or Berd.app) stops the next one.
+/// each request so a revocation (from the CLI or Milan.app) stops the next one.
 async fn export(
     client: &reqwest::Client,
     build: Build,

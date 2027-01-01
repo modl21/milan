@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "Berd"
+name = "Milan"
 version = "0.6.5"
 dependencies = [
  "anyhow",

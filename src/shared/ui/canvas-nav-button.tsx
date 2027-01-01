@@ -14,7 +14,7 @@ import { Button, type ButtonProps } from "@/shared/ui/button";
  *   instead of reading as part of it
  * - `select-none` so rapid clicks never select an icon or label
  *
- * The solid primary fill is deliberate (design direction, Berd-Updates
+ * The solid primary fill is deliberate (design direction, Milan-Updates
  * 704-3688): quiet glass controls disappeared against the takeover's
  * dot-grid canvas, so takeover navigation uses the high-contrast filled
  * treatment. This wrapper exists so that treatment is a named product

@@ -195,7 +195,7 @@ describe("message search transport", () => {
     }
   });
 
-  it("uses only Berd's native command for local indexed search, passing filters and page cursor", async () => {
+  it("uses only Milan's native command for local indexed search, passing filters and page cursor", async () => {
     mocks.invoke.mockResolvedValue({
       matches: [match],
       complete: true,

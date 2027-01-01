@@ -1,5 +1,5 @@
 name: Feature request
-description: You want Berd to do something it doesn't, or to do something existing noticeably better
+description: You want Milan to do something it doesn't, or to do something existing noticeably better
 labels: ["enhancement"]
 body:
   - type: markdown
@@ -41,8 +41,8 @@ body:
     attributes:
       label: Is this new, or an improvement?
       options:
-        - New capability — Berd can't do this at all today
-        - Improvement — Berd does this, but badly
+        - New capability — Milan can't do this at all today
+        - Improvement — Milan does this, but badly
     validations:
       required: true
 
@@ -77,9 +77,9 @@ body:
   - type: textarea
     id: why-core
     attributes:
-      label: Why this belongs in Berd itself
+      label: Why this belongs in Milan itself
       description: |
-        Berd is extensible on purpose. Could this be a
+        Milan is extensible on purpose. Could this be a
         [skill](https://github.com/block/berd/tree/main/.agents/skills), an
         agent, an extension, or an automation instead? If it could and you still
         think it should be built in, say why. If it genuinely can't be done from

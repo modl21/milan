@@ -40,7 +40,7 @@ archive_url() {
     "$(release_archive_name "$VERSION" "$platform")"
 }
 
-LATEST_MACOS_DMG_NAME="Berd-latest-darwin-aarch64.dmg"
+LATEST_MACOS_DMG_NAME="Milan-latest-darwin-aarch64.dmg"
 LATEST_MACOS_DMG_PATH="$WORK_DIR/$LATEST_MACOS_DMG_NAME"
 LATEST_MACOS_DMG_URL="https://github.com/${REPOSITORY}/releases/download/${ROLLING_TAG}/${LATEST_MACOS_DMG_NAME}"
 LATEST_MACOS_DMG_DIGEST=""
@@ -52,7 +52,7 @@ staged_digest() {
 
 MANIFEST_ARGS=(
   "$VERSION"
-  "Berd v$VERSION. Windows and Linux payloads lack native code signatures; their updater archives are minisign-authenticated."
+  "Milan v$VERSION. Windows and Linux payloads lack native code signatures; their updater archives are minisign-authenticated."
 )
 SUMMARY_LINES=()
 for PLATFORM in "${RELEASE_PLATFORMS[@]}"; do
@@ -74,7 +74,7 @@ for PLATFORM in "${RELEASE_PLATFORMS[@]}"; do
   "$REPO_ROOT/scripts/release/verify-updater-signature.sh" "$WORK_DIR/$ARCHIVE_NAME" "$WORK_DIR/$ARCHIVE_NAME.sig" "$BERD_UPDATER_PUBLIC_KEY"
   case "$PLATFORM" in
     darwin-*)
-      tar -tzf "$WORK_DIR/$ARCHIVE_NAME" | grep -Fxq 'Berd.app/'
+      tar -tzf "$WORK_DIR/$ARCHIVE_NAME" | grep -Fxq 'Milan.app/'
       ;;
     windows-*)
       unzip -Z1 "$WORK_DIR/$ARCHIVE_NAME" \
@@ -90,7 +90,7 @@ for PLATFORM in "${RELEASE_PLATFORMS[@]}"; do
   MANIFEST_ARGS+=("$PLATFORM" "$WORK_DIR/$ARCHIVE_NAME.sig" "$ARCHIVE_URL")
   SUMMARY_LINES+=("- $PLATFORM updater SHA-256: \`$EXPECTED_DIGEST\`" "- $PLATFORM updater URL: $ARCHIVE_URL")
   if [[ "$PLATFORM" == "darwin-aarch64" ]]; then
-    VERSIONED_DMG_NAME="Berd_${VERSION}_${PLATFORM}.dmg"
+    VERSIONED_DMG_NAME="Milan_${VERSION}_${PLATFORM}.dmg"
     gh release download "$TAG" --repo "$REPOSITORY" --dir "$WORK_DIR" \
       --pattern "$VERSIONED_DMG_NAME"
     if [[ ! -s "$WORK_DIR/$VERSIONED_DMG_NAME" ]]; then
@@ -181,7 +181,7 @@ fi
 
 if ! gh release view "$ROLLING_TAG" --repo "$REPOSITORY" >/dev/null 2>&1; then
   gh release create "$ROLLING_TAG" --repo "$REPOSITORY" --target "$SOURCE_SHA" --prerelease --latest=false \
-    --title "Berd Desktop Auto-Update" --notes "Rolling release for the Tauri auto-updater. Use versioned releases for manual downloads."
+    --title "Milan Desktop Auto-Update" --notes "Rolling release for the Tauri auto-updater. Use versioned releases for manual downloads."
 fi
 UPLOADS=()
 for PLATFORM in "${RELEASE_PLATFORMS[@]}"; do

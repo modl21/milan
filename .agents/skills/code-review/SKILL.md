@@ -90,7 +90,7 @@ Run these as passes, then consolidate findings before presenting them. A finding
 - If a component creates a new visual pattern with repeated light/dark behavior, flag it as a design-system issue unless it is implemented as a shared variant or tokenized component pattern.
 - Treat missing dark-mode support, raw light/dark colors, and new tokens without dark-mode mapping as [Must Fix] design-system findings unless the PR includes an explicit approved exception.
 - New token names must describe product meaning, anatomy, property, and state, not the literal color or implementation. Use names shaped like `--<scope>-<role>-<property>` or `--<scope>-<role>-<property>-<state>`, such as `--app-top-bar-control-fg-disabled`; reject names like `--black-icon`, `--gray-hover`, `--light-button`, or broad aliases that duplicate shadcn tokens.
-- Use shadcn token names first for shared anatomy (`background`, `foreground`, `card`, `popover`, `muted`, `accent`, `primary`, `destructive`, `border`, `input`, `ring`). Berd extension tokens are allowed only for narrow product-specific surfaces or identities that do not map honestly to shadcn.
+- Use shadcn token names first for shared anatomy (`background`, `foreground`, `card`, `popover`, `muted`, `accent`, `primary`, `destructive`, `border`, `input`, `ring`). Milan extension tokens are allowed only for narrow product-specific surfaces or identities that do not map honestly to shadcn.
 - Shared component APIs must carry reusable visual behavior. Add or extend a `variant` when the component needs a reusable visual treatment, intent, or product-surface role. Add or extend `size` when only spatial scale changes. Add a named prop when the component owns a semantic behavior or state, such as `loading`, `selected`, `invalid`, `open`, `feedbackState`, or `leftIcon`.
 - Do not add boolean props that only toggle arbitrary class bundles. If a prop would mean "make it black", "add the special hover", or "use this one-off layout", require a semantic variant, size, token, or small composed wrapper instead.
 - `className` in feature code may handle local layout and positioning. It must not be the primary home for repeated color, typography, radius, shadow, icon sizing, hover, active, selected, disabled, or focus behavior. Flag repeated `className` styling as a design-system issue.
@@ -116,8 +116,8 @@ Run these as passes, then consolidate findings before presenting them. A finding
 
 #### Goose Backend Ownership
 - Treat checked-in patches against the Goose backend, patch registrations in `goose-backend.lock.json`, and scripts that apply or maintain local Goose patches as **P0 [Must Fix]** findings.
-- Do not accept a local patch as an interim or expedient implementation. If Berd needs different Goose backend behavior, require the change to be contributed to the Goose backend/upstream repository, then update Berd's pinned backend commit after that change lands.
-- Keep Berd-side changes limited to genuine client integration around backend capabilities. Flag backend behavior copied, overridden, or reimplemented in Berd when the durable ownership belongs in Goose.
+- Do not accept a local patch as an interim or expedient implementation. If Milan needs different Goose backend behavior, require the change to be contributed to the Goose backend/upstream repository, then update Milan's pinned backend commit after that change lands.
+- Keep Milan-side changes limited to genuine client integration around backend capabilities. Flag backend behavior copied, overridden, or reimplemented in Milan when the durable ownership belongs in Goose.
 - When reporting the finding, explain the build and maintenance risk: local patches can drift from the pinned backend, fail during backend upgrades or packaging, and create a second unsupported implementation path.
 
 #### Code Cleanliness

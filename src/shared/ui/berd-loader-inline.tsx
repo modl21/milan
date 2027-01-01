@@ -1,7 +1,7 @@
 /**
- * In-app variant of the Berd loader used for session activity (left nav,
+ * In-app variant of the Milan loader used for session activity (left nav,
  * responding pill). Unlike the startup `berd-loader.tsx` (which morphs the
- * whole mark), this renders the settled Berd mark and only spins the diamond
+ * whole mark), this renders the settled Milan mark and only spins the diamond
  * nose/beak cutout with an ease-in/ease-out rotation, then rests.
  *
  * Tunable values live in the SPIN_* constants below.
@@ -44,7 +44,7 @@ function idPart(value: string) {
 }
 
 export interface BerdLoaderInlineProps extends ComponentProps<"svg"> {
-  /** When false, renders the settled Berd mark without the nose spin. */
+  /** When false, renders the settled Milan mark without the nose spin. */
   animated?: boolean;
   /**
    * When true, marks the loader as purely decorative:

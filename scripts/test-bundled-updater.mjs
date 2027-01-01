@@ -16,7 +16,7 @@ if (
   consent !== "--trust-localhost"
 ) {
   throw new Error(
-    "Usage (macOS): node scripts/test-bundled-updater.mjs /absolute/isolated/Berd.app --trust-localhost. Temporarily trusts a generated localhost certificate and removes it on exit.",
+    "Usage (macOS): node scripts/test-bundled-updater.mjs /absolute/isolated/Milan.app --trust-localhost. Temporarily trusts a generated localhost certificate and removes it on exit.",
   );
 }
 const execute = (bin, args, env = {}) =>
@@ -45,14 +45,14 @@ const runRoot = path.join(root, runId);
 fs.mkdirSync(runRoot);
 const applications = path.join(os.homedir(), "Applications");
 fs.mkdirSync(applications, { recursive: true });
-const parent = fs.mkdtempSync(path.join(applications, "Berd-updater-test."));
-const app = path.join(parent, "Berd.app");
+const parent = fs.mkdtempSync(path.join(applications, "Milan-updater-test."));
+const app = path.join(parent, "Milan.app");
 const targetParent = path.join(root, "target");
 fs.mkdirSync(targetParent);
-const target = path.join(targetParent, "Berd.app");
+const target = path.join(targetParent, "Milan.app");
 const version = "99.0.0";
 const platform = process.arch === "arm64" ? "darwin-aarch64" : "darwin-x86_64";
-const archive = path.join(root, `Berd_${version}_${platform}.app.tar.gz`);
+const archive = path.join(root, `Milan_${version}_${platform}.app.tar.gz`);
 const cert = path.join(root, "cert.pem");
 let server,
   lock,
@@ -159,7 +159,7 @@ try {
     "signed replacement payload\n",
   );
   execute("codesign", ["--force", "--deep", "--sign", "-", target]);
-  execute("tar", ["-C", targetParent, "-czf", archive, "Berd.app"], {
+  execute("tar", ["-C", targetParent, "-czf", archive, "Milan.app"], {
     COPYFILE_DISABLE: "1",
   });
   const signing = {
@@ -231,7 +231,7 @@ try {
   });
   const lockPath = path.join(
     os.homedir(),
-    "Library/Caches/Berd/berd-call-app-update.lock",
+    "Library/Caches/Milan/berd-call-app-update.lock",
   );
   fs.mkdirSync(path.dirname(lockPath), { recursive: true });
   lock = spawn(

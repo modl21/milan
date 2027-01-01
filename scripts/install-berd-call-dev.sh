@@ -21,7 +21,7 @@ case "$action" in
             existing_target="$(readlink "$command_link")"
             if [[ "$existing_target" != "$dev_binary" ]]; then
                 case "$existing_target" in
-                    /*/Berd.app/Contents/MacOS/berd-call)
+                    /*/Milan.app/Contents/MacOS/berd-call)
                         mkdir -p "$libexec_dir"
                         [[ ! -e "$restore_link" && ! -L "$restore_link" ]] || {
                             echo "Existing restoration link at $restore_link; refusing to overwrite it" >&2
@@ -50,19 +50,19 @@ case "$action" in
         ;;
     uninstall)
         [[ -L "$command_link" && "$(readlink "$command_link")" == "$dev_binary" ]] || {
-            echo "No Berd Call development link found at $command_link" >&2
+            echo "No Milan Call development link found at $command_link" >&2
             exit 1
         }
         rm "$command_link"
         if [[ -L "$restore_link" ]]; then
             ln -s "$(readlink "$restore_link")" "$command_link"
             rm "$restore_link"
-            echo "Restored $command_link to its original Berd app"
-        elif [[ -x /Applications/Berd.app/Contents/MacOS/berd-call ]]; then
-            ln -s /Applications/Berd.app/Contents/MacOS/berd-call "$command_link"
-            echo "Restored $command_link to the installed Berd app"
+            echo "Restored $command_link to its original Milan app"
+        elif [[ -x /Applications/Milan.app/Contents/MacOS/berd-call ]]; then
+            ln -s /Applications/Milan.app/Contents/MacOS/berd-call "$command_link"
+            echo "Restored $command_link to the installed Milan app"
         else
-            echo "Removed development link; no released Berd Call CLI is installed"
+            echo "Removed development link; no released Milan Call CLI is installed"
         fi
         rm -f "$dev_binary"
         ;;

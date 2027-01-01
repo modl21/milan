@@ -1,7 +1,7 @@
 # App test driver development
 
 A build with the `app-test-driver` feature preserves the legacy local-driver
-behavior by default: it uses the regular Berd/Goose profile and Keychain,
+behavior by default: it uses the regular Milan/Goose profile and Keychain,
 listens on `APP_TEST_DRIVER_PORT` (default `9999`), and accepts the existing
 loopback protocol. `just dev` and `just dev-e2e` both use this mode.
 
@@ -35,7 +35,7 @@ just dev-e2e isolated=1
 
 The producer writes the credential only to
 `<run-root>/goose/config/secrets.yaml`, while keyring access is disabled. It
-never copies a regular Berd/Goose profile. The outer controller remains
+never copies a regular Milan/Goose profile. The outer controller remains
 responsible for minting/revoking the short-lived credential, terminating the
 process tree, collecting screenshots, and deleting the run root and per-run app
 identity directories on every exit path.

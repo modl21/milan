@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Berd",
+  "productName": "Milan",
   "version": "0.6.5",
   "identifier": "xyz.block.berd",
   "build": {
@@ -16,7 +16,7 @@
   "app": {
     "windows": [
       {
-        "title": "Berd",
+        "title": "Milan",
         "width": 800,
         "height": 600,
         "minWidth": 608,

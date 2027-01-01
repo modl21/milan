@@ -125,7 +125,7 @@ function idPart(value: string) {
 }
 
 export interface BerdLoaderProps extends ComponentProps<"svg"> {
-  /** When false, renders the settled Berd mark without looping animation. */
+  /** When false, renders the settled Milan mark without looping animation. */
   animated?: boolean;
   /**
    * When true, marks the loader as purely decorative:

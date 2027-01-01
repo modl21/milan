@@ -2474,7 +2474,7 @@ describe("sessions.send", () => {
         session_id: "session-1",
         prompt: "[monitor: checks] complete",
         if_running: "queue",
-        from: "the Berd session handling berd-monitor implementation",
+        from: "the Milan session handling berd-monitor implementation",
         delivery_id: "monitor-event-1",
       },
       ctx,
@@ -2488,13 +2488,13 @@ describe("sessions.send", () => {
       userMessageMetadata: {
         origin: "berdctl_cross_session",
         berdSenderLabel:
-          "the Berd session handling berd-monitor implementation",
+          "the Milan session handling berd-monitor implementation",
         berdDeliveryId: "monitor-event-1",
       },
       acpGooseMetadata: {
         origin: "berdctl_cross_session",
         berdSenderLabel:
-          "the Berd session handling berd-monitor implementation",
+          "the Milan session handling berd-monitor implementation",
         berdDeliveryId: "monitor-event-1",
       },
     });
@@ -2762,7 +2762,7 @@ describe("sessions.notify", () => {
         session_id: "session-1",
         prompt: "[monitor: checks] complete",
         if_running: "queue",
-        from: "the Berd session handling berd-monitor implementation",
+        from: "the Milan session handling berd-monitor implementation",
         delivery_id: "monitor-event-1",
       },
       ctx,
@@ -2777,14 +2777,14 @@ describe("sessions.notify", () => {
         origin: "berdctl_cross_session",
         berdEventType: "notification",
         berdSenderLabel:
-          "the Berd session handling berd-monitor implementation",
+          "the Milan session handling berd-monitor implementation",
         berdDeliveryId: "monitor-event-1",
       },
       acpGooseMetadata: {
         origin: "berdctl_cross_session",
         berdEventType: "notification",
         berdSenderLabel:
-          "the Berd session handling berd-monitor implementation",
+          "the Milan session handling berd-monitor implementation",
         berdDeliveryId: "monitor-event-1",
       },
     });

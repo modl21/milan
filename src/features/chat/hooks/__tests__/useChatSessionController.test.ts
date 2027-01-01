@@ -1664,18 +1664,18 @@ describe("useChatSessionController", () => {
     expect(result.current.fileMentionProjectDirs).toEqual(["/tmp/project"]);
   });
 
-  it("passes Berd app skills to normal single-workspace chats", async () => {
+  it("passes Milan app skills to normal single-workspace chats", async () => {
     setMultiWorkspaceEnabled(false);
     mockListBerdAppSkills.mockResolvedValue([
       {
         id: "app:/app-data/skills/goose-help",
         name: "goose-help",
-        description: "Help with Berd",
-        instructions: "Use Berd help.",
+        description: "Help with Milan",
+        instructions: "Use Milan help.",
         path: "/app-data/skills/goose-help",
         fileLocation: "/app-data/skills/goose-help/SKILL.md",
         sourceKind: "app",
-        sourceLabel: "Berd app",
+        sourceLabel: "Milan app",
         projectLinks: [],
         readonly: true,
         color: null,
@@ -1687,7 +1687,7 @@ describe("useChatSessionController", () => {
     await waitFor(() => {
       const systemPrompt = mockUseChatHook.mock.calls.at(-1)?.[2] ?? "";
       expect(systemPrompt).toContain("<available-skills>");
-      expect(systemPrompt).toContain("goose-help: Help with Berd");
+      expect(systemPrompt).toContain("goose-help: Help with Milan");
     });
     expect(mockListBerdAppSkills).toHaveBeenCalled();
     expect(mockListSkills).not.toHaveBeenCalled();
@@ -2157,10 +2157,10 @@ describe("useChatSessionController", () => {
 
     expect(latestMessageQueueArgs()[1]).toBe("thinking");
     act(() => {
-      expect(result.current.handleSend("help me with Berd")).toBe(true);
+      expect(result.current.handleSend("help me with Milan")).toBe(true);
     });
     expect(enqueue).toHaveBeenCalledWith(
-      "help me with Berd",
+      "help me with Milan",
       undefined,
       undefined,
       { telemetrySourceSurface: CHAT_SOURCE_SURFACE.MAIN_CHAT },

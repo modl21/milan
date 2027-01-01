@@ -87,14 +87,14 @@ pub fn state_base_dir() -> PathBuf {
     }
     #[cfg(target_os = "windows")]
     if let Some(local) = env::var_os("LOCALAPPDATA") {
-        return PathBuf::from(local).join("Berd").join("monitor");
+        return PathBuf::from(local).join("Milan").join("monitor");
     }
     #[cfg(target_os = "macos")]
     if let Some(home) = env::var_os("HOME") {
         return PathBuf::from(home)
             .join("Library")
             .join("Caches")
-            .join("Berd")
+            .join("Milan")
             .join("monitor");
     }
     #[cfg(all(unix, not(target_os = "macos")))]

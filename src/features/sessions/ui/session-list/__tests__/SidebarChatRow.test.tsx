@@ -1138,7 +1138,7 @@ describe("SidebarChatRow", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("uses the native clipboard for an encoded chat link in Berd", async () => {
+  it("uses the native clipboard for an encoded chat link in Milan", async () => {
     Object.defineProperty(window, "__TAURI_INTERNALS__", {
       configurable: true,
       value: {},

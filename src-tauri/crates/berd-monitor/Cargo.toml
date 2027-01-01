@@ -1,7 +1,7 @@
 [package]
 name = "berd-monitor"
 version = "0.6.2"
-description = "Detached command monitor for Berd sessions"
+description = "Detached command monitor for Milan sessions"
 authors = ["Block, Inc."]
 edition = "2021"
 

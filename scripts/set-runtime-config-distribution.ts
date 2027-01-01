@@ -1,4 +1,4 @@
-// Release-time injector for the distribution-owned provider values Berd
+// Release-time injector for the distribution-owned provider values Milan
 // accepts. The application owns the runtime-config schema; a distribution owns
 // the Databricks workspace hostname it packages and the fast model its gateway
 // serves. Both are optional: an official public build supplies neither and

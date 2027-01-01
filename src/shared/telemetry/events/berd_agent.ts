@@ -17,7 +17,7 @@ export interface BerdAgentCreateCompletedParams {
  *
  * Tracks when the agent/persona creation flow completes.
  *
- * Feature: Events related to user agent/persona management in the Berd desktop app
+ * Feature: Events related to user agent/persona management in the Milan desktop app
  * Action: Events related to creating agents or personas
  */
 export function berdAgentCreateCompleted(
@@ -47,7 +47,7 @@ export interface BerdAgentEditCompletedParams {
  *
  * Tracks when the agent/persona edit flow completes.
  *
- * Feature: Events related to user agent/persona management in the Berd desktop app
+ * Feature: Events related to user agent/persona management in the Milan desktop app
  * Action: Events related to editing agents or personas
  */
 export function berdAgentEditCompleted(
@@ -76,7 +76,7 @@ export function berdAgentEditCompleted(
  * creations is net agent adoption per install, derivable from nothing else
  * (see the policy comment in ./index.ts).
  *
- * Feature: Events related to user agent/persona management in the Berd desktop app
+ * Feature: Events related to user agent/persona management in the Milan desktop app
  * Action: Events related to deleting agents or personas
  */
 export function berdAgentDeleteCompleted(): Event {

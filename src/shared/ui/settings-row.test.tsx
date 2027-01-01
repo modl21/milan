@@ -18,7 +18,7 @@ describe("SettingsRow", () => {
     rerender(
       <SettingsRow
         label="Language"
-        description={<span data-testid="description">Used across Berd</span>}
+        description={<span data-testid="description">Used across Milan</span>}
         action={<input aria-label="Language picker" />}
       />,
     );

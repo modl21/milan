@@ -1,5 +1,5 @@
 name: Bug report
-description: Berd does something other than what it says it does
+description: Milan does something other than what it says it does
 labels: ["bug"]
 body:
   - type: markdown
@@ -51,11 +51,11 @@ body:
     attributes:
       label: Steps to reproduce
       description: |
-        Numbered, starting from a freshly launched Berd. Include the model and
+        Numbered, starting from a freshly launched Milan. Include the model and
         provider, whether the chat had prior history, and anything about your
         setup that might matter.
       value: |
-        1. Launch Berd
+        1. Launch Milan
         2.
         3.
     validations:
@@ -90,8 +90,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Berd version
-      description: 'Settings → About. If Berd will not launch, write "cannot launch".'
+      label: Milan version
+      description: 'Settings → About. If Milan will not launch, write "cannot launch".'
       placeholder: "0.6.0"
     validations:
       required: true

@@ -1,8 +1,8 @@
-//! Berd-managed ACP tool installs.
+//! Milan-managed ACP tool installs.
 //!
-//! Berd owns both sides of every npm-backed agent install: the managed Node
+//! Milan owns both sides of every npm-backed agent install: the managed Node
 //! runtime (`managed_node`) supplies `node`/`npm`, and everything npm writes
-//! lands in Berd-private directories under `<app-data>/packages` instead of
+//! lands in Milan-private directories under `<app-data>/packages` instead of
 //! the host's global prefix. Two install families live here:
 //!
 //! - **Private npm prefix** (`packages/npm-prefix`): the doctor crate's
@@ -24,7 +24,7 @@
 //!   PATH required) and records the installed version in `packages/state.json`.
 //!   The startup reconciler (`acp_tools_reconciler`) runs this for every
 //!   managed bridge on launch, so a new bridge release ships to users — after
-//!   a pin bump — the next time Berd starts. A publisher/registry compromise
+//!   a pin bump — the next time Milan starts. A publisher/registry compromise
 //!   cannot substitute any package, root or transitive, without failing npm's
 //!   own integrity check against the checked-in lockfile.
 //!
@@ -66,7 +66,7 @@ const NPM_INSTALL_TIMEOUT: Duration = Duration::from_secs(15 * 60);
 /// changed version on any bump; nothing here is hand-editable.
 const ACP_TOOLS_LOCK_JSON: &str = include_str!("../../../acp-tools.lock.json");
 
-/// `<app-data>/packages` — the root every Berd-managed npm asset (node
+/// `<app-data>/packages` — the root every Milan-managed npm asset (node
 /// runtime, npm prefix, managed bridge installs, and bin shims) lives under.
 /// Named `packages` rather than `acp` because npm pulls in dependencies that
 /// are not themselves ACP bridges (and the Node runtime lives here too).
@@ -77,7 +77,7 @@ pub fn managed_packages_root<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> Op
         .map(|dir| dir.join("packages"))
 }
 
-/// The Berd-private npm global prefix, `<app-data>/packages/npm-prefix`.
+/// The Milan-private npm global prefix, `<app-data>/packages/npm-prefix`.
 pub fn npm_prefix_dir<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> Option<PathBuf> {
     managed_packages_root(app).map(|dir| dir.join("npm-prefix"))
 }
@@ -100,7 +100,7 @@ pub fn npm_global_bin_dir(prefix: &Path) -> PathBuf {
     }
 }
 
-/// `<app-data>/packages/bin` — the Berd-written shims for managed bridges.
+/// `<app-data>/packages/bin` — the Milan-written shims for managed bridges.
 /// `None` when this build does not manage bridges or while the
 /// `BERD_ACP_TOOLS_DIR` dev override is active, so stale managed shims cannot
 /// resolve in either posture.
@@ -202,14 +202,14 @@ fn managed_prepend_dirs_from_parts(
 
 /// The directory whose binaries the doctor crate labels `Bundled` (no
 /// registry install/update fix): the dev override dir when active, otherwise
-/// the managed shim dir the bridge installer writes into. Berd upgrades these
+/// the managed shim dir the bridge installer writes into. Milan upgrades these
 /// bridges itself on launch, so the crate must not nag the user to update
 /// them manually.
 pub fn bundled_tools_dir_for_checks(app: &tauri::AppHandle) -> Option<PathBuf> {
     dev_tools_override_dir().or_else(|| managed_shim_bin_dir(app))
 }
 
-/// Env pairs steering every npm invocation Berd spawns into the private
+/// Env pairs steering every npm invocation Milan spawns into the private
 /// prefix. Both spellings are set: npm canonically reads the lowercase
 /// `npm_config_*` form, but tooling conventionally exports the uppercase one.
 /// `sanitize_shell_env` already strips user-shell values for these keys from
@@ -253,7 +253,7 @@ pub fn is_npm_backed_command(command: &str) -> bool {
 // The managed bridge set — installed and upgraded from the private npm registry
 // ---------------------------------------------------------------------------
 
-/// A Berd-managed ACP bridge: installed by replaying its checked-in npm
+/// A Milan-managed ACP bridge: installed by replaying its checked-in npm
 /// documents (`acp-tools.lock.json`, see [`install_managed_tool`]) rather than
 /// floating on `@latest` or bundled.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -272,7 +272,7 @@ pub struct ManagedTool {
     pub version: &'static str,
 }
 
-/// The ACP bridges Berd installs and upgrades on every launch. Both vendor
+/// The ACP bridges Milan installs and upgrades on every launch. Both vendor
 /// their agent's full CLI (Claude Code, `codex`) inside the npm package, so
 /// no separate main-CLI install is needed. This table pins each bridge's
 /// package and immutable version; `acp-tools.lock.json` is the checked-in
@@ -432,7 +432,7 @@ impl std::fmt::Display for ManagedToolError {
                 )
             }
             Self::NotManaged(message) => {
-                write!(f, "not a Berd-managed ACP bridge: {message}")
+                write!(f, "not a Milan-managed ACP bridge: {message}")
             }
             Self::Node(error) => error.fmt(f),
             Self::NpmInstall(message) => write!(f, "npm install failed: {message}"),
@@ -474,7 +474,7 @@ pub async fn install_managed_tool(
     on_line: &InstallLineFn<'_>,
 ) -> Result<(), ManagedToolError> {
     let tool = managed_tool(provider_id).ok_or_else(|| {
-        ManagedToolError::NotManaged(format!("'{provider_id}' is not a Berd-managed ACP bridge"))
+        ManagedToolError::NotManaged(format!("'{provider_id}' is not a Milan-managed ACP bridge"))
     })?;
     let packages_root = managed_packages_root(app).ok_or_else(|| {
         ManagedToolError::AppData("app data directory is unavailable".to_string())
@@ -534,7 +534,7 @@ async fn install_npm_tool(
     })?;
 
     on_line(&format!(
-        "Installing {}@{} into Berd's app data from the checked-in lockfile",
+        "Installing {}@{} into Milan's app data from the checked-in lockfile",
         tool.package, tool.version
     ));
     let install_result = run_pinned_npm_install(
@@ -812,7 +812,7 @@ fn write_transaction_journal(
 
 fn journal_recovery_error(path: &Path, detail: impl std::fmt::Display) -> std::io::Error {
     std::io::Error::other(format!(
-        "cannot recover managed ACP transaction journal {}: {detail}. Preserve this file and any .berd-backup artifacts, restore access or repair/remove the journal after inspecting those backups, then restart Berd",
+        "cannot recover managed ACP transaction journal {}: {detail}. Preserve this file and any .berd-backup artifacts, restore access or repair/remove the journal after inspecting those backups, then restart Milan",
         path.display()
     ))
 }
@@ -965,7 +965,7 @@ struct ToolLockEntry {
     package: String,
     #[allow(dead_code)]
     version: String,
-    /// Berd target triple → the `node_modules/<path>` of the native executable
+    /// Milan target triple → the `node_modules/<path>` of the native executable
     /// that target's bridge must run. npm records every platform's optional
     /// package in `package-lock.json` but materializes only the compatible one
     /// — and an optional fetch/extract failure is non-fatal, even under
@@ -1111,7 +1111,7 @@ fn lockfile_graph(
 /// or misbehaving npm — rather than upstream drift, which the replay makes
 /// impossible to reach here.
 ///
-/// The native-executable half keeps all its teeth. `target` is the Berd target
+/// The native-executable half keeps all its teeth. `target` is the Milan target
 /// triple the install was materialized for; npm records every platform's
 /// optional package in the lockfile while materializing only the compatible
 /// one, and an optional fetch/extract failure stays non-fatal under `npm ci`,
@@ -1201,11 +1201,11 @@ fn verify_pinned_install(
     Ok(())
 }
 
-/// The npm target selectors (`--os`, `--cpu`, and Linux `--libc`) for a Berd
+/// The npm target selectors (`--os`, `--cpu`, and Linux `--libc`) for a Milan
 /// target triple. These are passed on the npm command line, which outranks
 /// both process-environment `npm_config_*` and any `os`/`cpu`/`libc` set in a
 /// user/global npmrc, so npm materializes the current target's native package
-/// regardless of inherited npm configuration. `None` for a triple Berd manages
+/// regardless of inherited npm configuration. `None` for a triple Milan manages
 /// no runtime for — a target the installer never reaches (a unit test pins
 /// this to `managed_node`'s target set, which is also the set
 /// `nativeExecutables` must cover). Pure so tests can assert the vector.
@@ -1405,13 +1405,13 @@ fn shim_contents(layout: &managed_node::RuntimeLayout, node: &Path, entrypoint: 
         // verbatim; the bare final invocation propagates node's exit code as
         // the batch script's exit code.
         format!(
-            "@echo off\r\nREM Written by Berd's managed ACP tools installer; do not edit.\r\n{} {} %*\r\n",
+            "@echo off\r\nREM Written by Milan's managed ACP tools installer; do not edit.\r\n{} {} %*\r\n",
             cmd_quote(node),
             cmd_quote(entrypoint)
         )
     } else {
         format!(
-            "#!/bin/sh\n# Written by Berd's managed ACP tools installer; do not edit.\nexec {} {} \"$@\"\n",
+            "#!/bin/sh\n# Written by Milan's managed ACP tools installer; do not edit.\nexec {} {} \"$@\"\n",
             sh_quote(node),
             sh_quote(entrypoint)
         )
@@ -1504,7 +1504,7 @@ pub(crate) fn prune_stale_managed_tools(packages_root: &Path, managed: &[Managed
     }
 
     // Tool dirs with no state entry (crashed installs) and shims for binaries
-    // no longer managed. `packages/bin` holds only Berd-written shims, so pruning
+    // no longer managed. `packages/bin` holds only Milan-written shims, so pruning
     // by name is safe.
     if let Ok(entries) = std::fs::read_dir(tools_root(packages_root)) {
         for entry in entries.flatten() {
@@ -1749,7 +1749,7 @@ mod tests {
 
         apply_managed_npm_env(
             &mut vars,
-            &managed_npm_env_at(Path::new("C:\\Berd Data\\npm-prefix")),
+            &managed_npm_env_at(Path::new("C:\\Milan Data\\npm-prefix")),
         );
 
         assert_eq!(
@@ -1762,7 +1762,7 @@ mod tests {
             vars.iter()
                 .find(|(key, _)| key.eq_ignore_ascii_case("NPM_CONFIG_PREFIX"))
                 .map(|(_, value)| value.as_str()),
-            Some("C:\\Berd Data\\npm-prefix")
+            Some("C:\\Milan Data\\npm-prefix")
         );
     }
 
@@ -1841,7 +1841,7 @@ mod tests {
     /// written into fixture install trees so verification passes on the host.
     const TEST_NATIVE_REL: &str = "node_modules/@test/native/bridge-native";
 
-    /// The Berd target triple these host-run install-flow tests execute on.
+    /// The Milan target triple these host-run install-flow tests execute on.
     fn test_target() -> &'static str {
         managed_node::current_target_triple().expect("tests run on a supported target")
     }
@@ -2623,7 +2623,7 @@ exit 0
     }
 
     /// `npm_target_selectors` and every bridge's `nativeExecutables` map must
-    /// cover exactly the targets Berd manages a Node runtime for. Adding a
+    /// cover exactly the targets Milan manages a Node runtime for. Adding a
     /// triple to one and not the others is the asymmetric failure this pins:
     /// a missing `nativeExecutables` entry rejects *every* install on that
     /// target.

@@ -1,4 +1,4 @@
-//! berdctl — thin CLI client for the Berd desktop app's control broker.
+//! berdctl — thin CLI client for the Milan desktop app's control broker.
 //!
 //! All command semantics (validation, defaults, side effects) live app-side
 //! in the berdctl command registry; this binary only maps flags onto

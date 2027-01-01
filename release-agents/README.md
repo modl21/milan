@@ -1,6 +1,6 @@
 # Custom bundled agents
 
-This directory holds agent Markdown files available to Berd release builds.
+This directory holds agent Markdown files available to Milan release builds.
 Selected files are staged into `distro/agents/` only for the duration of the
 build. Official and custom builds do not select any release-only agents by
 default. Berdy is always bundled from `distro/agents/berdy.md`.

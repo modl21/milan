@@ -38,7 +38,7 @@ export function filterDiscoveredModelIds(
 
 /**
  * Runtime model providers define provider policy and curated model metadata.
- * An empty list is the public/BYO contract: Berd does not own provider
+ * An empty list is the public/BYO contract: Milan does not own provider
  * selection. A non-empty list is a provider allowlist; its model inventory is
  * advisory. Discovered models remain unrestricted unless the provider declares
  * `allowedModelIdPrefixes`.

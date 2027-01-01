@@ -78,7 +78,7 @@ interface ListAgentSkillsResponse {
 
 export interface ListSkillsOptions {
   providerId?: string | null;
-  /** Set false when the caller already owns the Berd app-skill list (e.g. the
+  /** Set false when the caller already owns the Milan app-skill list (e.g. the
    *  chat controller's dedicated catalog effect) so it isn't fetched again
    *  only to be filtered out. Defaults to true. */
   includeAppSkills?: boolean;
@@ -469,7 +469,7 @@ export async function listSkills(
       : listBerdAppSkills({ coalesce: !options.fresh }),
   ]);
   // Goose already orders project and Personal sources by its own precedence.
-  // Append Berd app skills so a same-named Personal skill wins bare-name
+  // Append Milan app skills so a same-named Personal skill wins bare-name
   // activation while exact selection can still target either source by id.
   return [...gooseSkills, ...appSkills];
 }

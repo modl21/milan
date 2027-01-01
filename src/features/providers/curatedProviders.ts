@@ -106,6 +106,19 @@ export const CURATED_PROVIDER_CATALOG: ProviderCatalogEntry[] = [
     supportsAuth: false,
     supportsAuthStatus: false,
   },
+  {
+    id: "custom_venice",
+    displayName: "Venice.ai",
+    category: "model",
+    description: "Venice.ai models",
+    setupMethod: "config_fields",
+    group: "default",
+    aliases: ["venice", "venice.ai"],
+    customProvider: true,
+    supportsInstall: false,
+    supportsAuth: false,
+    supportsAuthStatus: false,
+  },
 ];
 
 export const CURATED_PROVIDER_CATALOG_BY_ID = new Map(

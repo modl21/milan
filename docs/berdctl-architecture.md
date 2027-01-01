@@ -1,6 +1,6 @@
 # berdctl architecture
 
-berdctl is the app-bundled CLI agents use to control the Berd desktop app:
+berdctl is the app-bundled CLI agents use to control the Milan desktop app:
 
 ```sh
 berdctl session list --json

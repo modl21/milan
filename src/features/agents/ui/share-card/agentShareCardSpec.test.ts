@@ -5,7 +5,7 @@ import {
 } from "./agentShareCardSpec";
 
 describe("agentShareCardSpec", () => {
-  it("uses Berd branding for an empty title", () => {
+  it("uses Milan branding for an empty title", () => {
     expect(truncateAgentCardTitle("  ")).toBe("BERD AGENT");
   });
 

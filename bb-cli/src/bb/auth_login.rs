@@ -506,7 +506,7 @@ mod tests {
             assert!(html.starts_with("<!doctype html>"));
             assert!(html.contains("prefers-color-scheme: dark"));
             assert!(html.contains("prefers-reduced-motion: no-preference"));
-            assert!(html.contains(">Berd</div>"));
+            assert!(html.contains(">Milan</div>"));
             assert!(!html.contains("src="));
             assert!(!html.contains("href="));
             assert!(!html.contains("@import"));

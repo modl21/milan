@@ -14,7 +14,7 @@ vi.mock("motion/react", () => ({
 }));
 
 describe("StartupLoadingView", () => {
-  it("renders the dot-grid shell and inline Berd loader", () => {
+  it("renders the dot-grid shell and inline Milan loader", () => {
     const { container } = render(<StartupLoadingView />);
 
     expect(container.firstChild).toHaveClass("bg-dot-grid");

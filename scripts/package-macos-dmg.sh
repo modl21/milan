@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Create a styled macOS DMG from a built Berd.app bundle.
+# Create a styled macOS DMG from a built Milan.app bundle.
 
 set -euo pipefail
 
 usage() {
   cat >&2 <<'USAGE'
-Usage: scripts/package-macos-dmg.sh path/to/Berd.app path/to/Berd.dmg
+Usage: scripts/package-macos-dmg.sh path/to/Milan.app path/to/Milan.dmg
 
 Creates a styled drag-to-Applications DMG with a generated background image.
 USAGE
@@ -17,9 +17,9 @@ USAGE
 app_path="$1"
 out_dmg="$2"
 app_name="$(basename "$app_path")"
-vol_name="${VOL_NAME:-Berd}"
-work_root="$(mktemp -d "${TMPDIR:-/tmp}/Berd-dmg.XXXXXX")"
-rw_dmg="$work_root/rw-Berd.dmg"
+vol_name="${VOL_NAME:-Milan}"
+work_root="$(mktemp -d "${TMPDIR:-/tmp}/Milan-dmg.XXXXXX")"
+rw_dmg="$work_root/rw-Milan.dmg"
 dmg_root="$work_root/root"
 background="$work_root/background.png"
 applescript="$work_root/style-dmg.applescript"

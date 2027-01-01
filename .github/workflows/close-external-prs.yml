@@ -1,4 +1,4 @@
-# Berd does not accept pull requests from outside authorized repository collaborators.
+# Milan does not accept pull requests from outside authorized repository collaborators.
 #
 # GitHub offers no way to stop anyone from opening a PR against a public repo,
 # so we close them politely and point back at CONTRIBUTING.md. Branch protection
@@ -58,16 +58,16 @@ jobs:
               body: [
                 `🤖 Thanks for the interest, @${author} — and sorry for the automated reply.`,
                 '',
-                "**Berd doesn't accept pull requests from outside authorized repository collaborators**, so this one is being closed automatically. It's a policy, not a judgment on your code, and we'd rather tell you now than let it sit.",
+                "**Milan doesn't accept pull requests from outside authorized repository collaborators**, so this one is being closed automatically. It's a policy, not a judgment on your code, and we'd rather tell you now than let it sit.",
                 '',
-                "Berd is early and its architecture is still moving week to week. Reviewing outside patches against a design that keeps shifting costs us more than it saves, and it isn't fair to you either.",
+                "Milan is early and its architecture is still moving week to week. Reviewing outside patches against a design that keeps shifting costs us more than it saves, and it isn't fair to you either.",
                 '',
                 '**What we do want:** a well-formed issue. A bug report with clean reproduction steps is worth more to us right now than a patch, because it\'s the part we genuinely can\'t do ourselves.',
                 '',
                 '- [How to participate](https://github.com/block/berd/blob/main/CONTRIBUTING.md)',
                 '- [Open an issue](https://github.com/block/berd/issues/new/choose)',
                 '',
-                "You're also free to fork and build on Berd however you like — it's Apache 2.0.",
+                "You're also free to fork and build on Milan however you like — it's Apache 2.0.",
               ].join('\n'),
             });
 

@@ -111,7 +111,7 @@ describe("copyImage", () => {
     expect(drawImage).not.toHaveBeenCalled();
   });
 
-  it("uses the same browser API inside Berd without native clipboard writes", async () => {
+  it("uses the same browser API inside Milan without native clipboard writes", async () => {
     window.__TAURI_INTERNALS__ = {};
     await copyImage("data:image/png;base64,abc");
     expect(write).toHaveBeenCalledOnce();

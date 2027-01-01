@@ -1,42 +1,42 @@
 # berd-call
 
-Berd's reusable voice-call runtime and standalone CLI.
+Milan's reusable voice-call runtime and standalone CLI.
 
 This Cargo package contains the reusable `berd_call` library and the
-`berd-call` command. Desktop Berd links the library directly. Together they
+`berd-call` command. Desktop Milan links the library directly. Together they
 provide the voice-call lifecycle, speech backends, local speech-model
-management, synthesis and benchmark tools described below. Desktop Berd keeps
+management, synthesis and benchmark tools described below. Desktop Milan keeps
 its persisted settings and user interface. The standalone command includes a
 small macOS host for default-device capture, playback, and transcript delivery.
 
 ## Command-line interface
 
-On macOS, install [Berd](https://github.com/block/berd/releases) first. Its
+On macOS, install [Milan](https://github.com/block/berd/releases) first. Its
 application bundle includes `berd-call`; link that binary into a directory on
-your `PATH` so Berd app updates also update the CLI:
+your `PATH` so Milan app updates also update the CLI:
 
 ```sh
 mkdir -p "$HOME/.local/bin"
-ln -s "/Applications/Berd.app/Contents/MacOS/berd-call" "$HOME/.local/bin/berd-call"
+ln -s "/Applications/Milan.app/Contents/MacOS/berd-call" "$HOME/.local/bin/berd-call"
 ```
 
-Make sure `$HOME/.local/bin` is on your `PATH`. If Berd is installed somewhere
+Make sure `$HOME/.local/bin` is on your `PATH`. If Milan is installed somewhere
 other than `/Applications`, replace the app path above. A standalone binary
-built with Cargo is for development and does not receive Berd app updates.
-When started from Berd's bundle, the CLI asks Berd to check for an update in
+built with Cargo is for development and does not receive Milan app updates.
+When started from Milan's bundle, the CLI asks Milan to check for an update in
 the background. Download can continue during the call; installation waits
 until the call ends. An unavailable update service does not prevent the call.
 
-For a local development binary, run `just install-berd-call-dev` from the Berd
+For a local development binary, run `just install-berd-call-dev` from the Milan
 checkout. This builds the debug CLI, installs a copy at
 `~/.local/libexec/berd-call-dev`, and links `~/.local/bin/berd-call` to it. The
-installer accepts an existing link to Berd's bundled CLI and remembers its exact target, but refuses to overwrite an unrelated command. Run `just uninstall-berd-call-dev` to remove the development copy and restore the original app link, including a custom app location. If there was no original link, it links to a released bundled CLI in `/Applications` when available. Ensure `~/.local/bin` is on your `PATH`.
+installer accepts an existing link to Milan's bundled CLI and remembers its exact target, but refuses to overwrite an unrelated command. Run `just uninstall-berd-call-dev` to remove the development copy and restore the original app link, including a custom app location. If there was no original link, it links to a released bundled CLI in `/Applications` when available. Ensure `~/.local/bin` is on your `PATH`.
 
 The standalone command exposes the host-facing runtime protocol plus speech,
 model-management, synthesis, and diagnostic tools. `berd-call start` runs a
 foreground call on macOS using the default input and output devices. Its
 loopback-only control endpoint supports `speak`, `status`, and `stop`. The CLI
-uses Berd's updater when it runs from the app bundle; it does not implement a
+uses Milan's updater when it runs from the app bundle; it does not implement a
 second updater or call runtime.
 
 ```text
@@ -113,19 +113,19 @@ blocking policy, mute state, and input-during-TTS policy; the stream emits a lif
 transcript cursors restart with the new session.
 
 This crate owns the neutral PCM output contract and backend-neutral TTS stream
-used by Berd, plus the April ONNX runtime and text chunking used by Berd's native
+used by Milan, plus the April ONNX runtime and text chunking used by Milan's native
 voice commands. It also owns the concrete Parakeet model loader and complete
 16 kHz utterance recognizer, plus the OpenAI Realtime transcription websocket
-client and macOS SpeechTranscriber engine used by Berd's existing native STT
+client and macOS SpeechTranscriber engine used by Milan's existing native STT
 workers. The concrete voice-input runtime accepts bounded 20 ms, 48 kHz mono
-Float32 frames and owns Berd's adaptive VAD, resampling, utterance boundaries,
+Float32 frames and owns Milan's adaptive VAD, resampling, utterance boundaries,
 logical mute/reset epochs, recognition-pending state, stale-result rejection,
 and bounded engine shutdown. Hosts retain capture devices, optional physical
 mute effects, engine configuration resolution, transcript storage and delivery,
 and UI projection. Logical host mute and assistant input suppression compose
 inside the shared runtime. OpenAI emits 24 kHz mono Float32 PCM. On macOS, the shared
 Siri bridge emits normalized 48 kHz mono Float32 PCM without opening an audio
-device; the existing Berd Siri player and the CLI use the same decoder.
+device; the existing Milan Siri player and the CLI use the same decoder.
 
 `berd-call session` exposes the development voice-session protocol documented
 in [PROTOCOL.md](PROTOCOL.md). The host supplies persisted status-sound settings
@@ -182,20 +182,20 @@ Pocket rendering supports only rate `1.0`: its other rates are a host playback t
 Success emits one schema-version-one JSON line with the public backend identity, requested rate, and WAV encoding, sample rate, channels, bit depth, source frames, duration, and byte count. It never serializes the prompt, credential, endpoint, Pocket bundle path, or temporary path. Operation failure emits one sanitized error line and exits 1; usage failure emits no JSON and exits 2. Stdout is reserved for this machine-readable terminal record, not audio data.
 
 The public `berd_call::siri` management API is also the single native boundary
-used by Berd for Siri catalog discovery, represented languages, exact installed
+used by Milan for Siri catalog discovery, represented languages, exact installed
 voice validation, and download. A voice identity is its case-sensitive catalog
 name plus a normalized BCP-47 language tag; private Apple identifiers are never
 persisted or exposed. Download is a blocking terminal success/error operation
 with a validated availability-polling bound and no invented byte progress.
 Native validation and subscription have separate bounded waits before that
-polling deadline. Berd continues to own persisted selection, fallback policy,
+polling deadline. Milan continues to own persisted selection, fallback policy,
 settings/UI events, and in-app preview playback. There is intentionally no
 host settings or fallback policy in the standalone management commands.
 
 ## Voice and model management
 
 The standalone commands are thin projections of the same shared management
-APIs used by Berd:
+APIs used by Milan:
 
 ```sh
 berd-call voices list
@@ -233,7 +233,7 @@ does not promise a terminal JSON line. None opens an audio device, starts a
 voice session, applies host settings, chooses fallbacks, or emits Tauri events.
 
 Pocket and Parakeet require an explicit absolute coordination root; there is no
-default and no coupling to Berd's app cache. The CLI derives the closed portable
+default and no coupling to Milan's app cache. The CLI derives the closed portable
 layout `<store-root>/native-voice-v2`, with Parakeet nested at `stt`. Status does
 not create a missing store. Install is per engine, is idempotent when that
 engine is already Ready, and preserves the other Ready engine through the
@@ -243,7 +243,7 @@ and total download bytes. A successful result identifies `alreadyReady` or
 path is diagnostic stderr data, never JSON.
 
 The public `pocket_assets` and `parakeet_assets` modules define the immutable
-asset catalogs used by Berd and inspect an explicit portable bundle root as
+asset catalogs used by Milan and inspect an explicit portable bundle root as
 `Missing`, `Invalid`, or `Ready { verified_bytes }`. Verification opens each
 file, checks that it is a regular file with the pinned size, and streams its
 SHA-256 through a bounded buffer. Pocket exposes its model files and twelve
@@ -258,13 +258,13 @@ publication with model-loading readers and host-owned removal; interrupted
 publication is recovered from one unambiguous verified backup, while ambiguous
 or failed rollback state is returned with recovery paths. Downloads and archive
 preparation remain outside that lock. Progress describes concrete phases plus
-monotonic downloaded bytes; it does not invent extraction progress. Berd keeps
+monotonic downloaded bytes; it does not invent extraction progress. Milan keeps
 root selection, Tauri queue/revisions/events, settings and fallback policy,
 live-stop policy, and removal UI.
 
 Once the new combined tree passes final verification it is authoritative. If
 deleting the retired backup then fails, installation still returns success with
-`cleanup_pending`; Berd logs the retained path and the next locked preflight
+`cleanup_pending`; Milan logs the retained path and the next locked preflight
 retries cleanup. This avoids reporting a failed install after the model has
 already been applied.
 
@@ -306,7 +306,7 @@ required inherited `--pcm-output-fd` carries independently framed synthesized
 PCM records so device backpressure cannot block stdout lifecycle events or
 stdin cancellation. The child retains source-frame delivery, drain, partial
 delivery, and terminal authority through correlated acceptance, played,
-drained, failed, and cancelled acknowledgements. The shared runtime owns Berd's
+drained, failed, and cancelled acknowledgements. The shared runtime owns Milan's
 adaptive VAD, recognition-pending state, final-token storage, admission, and
 barge-in. Omitting `--stt-backend` selects macOS speech recognition.
 
@@ -323,10 +323,10 @@ The session also projects a separately revisioned `input_during_tts` snapshot.
 Live policy updates apply to the next admission; host mute remains an
 independent reason, so neither state can accidentally clear the other.
 
-Pocket's model path is the exact portable bundle directory, not a Berd cache
+Pocket's model path is the exact portable bundle directory, not a Milan cache
 root. The CLI resolves an exact voice ID through the shared
 `voices/<id>.wav` bundle layout and validates both model and voice before
-`ready`; callers may point it at a Berd-downloaded bundle explicitly, but no
+`ready`; callers may point it at a Milan-downloaded bundle explicitly, but no
 application-specific cache path is assumed.
 
 ## TTS benchmarks
@@ -394,7 +394,7 @@ a structured initialization error without making a request.
 ## STT benchmarks
 
 `benchmark stt` feeds a small, immutable LibriSpeech `test-clean` fixture pack
-through the same `VoiceInputRuntime` used by Berd and the voice session. It does
+through the same `VoiceInputRuntime` used by Milan and the voice session. It does
 not open an input device:
 
 ```text
