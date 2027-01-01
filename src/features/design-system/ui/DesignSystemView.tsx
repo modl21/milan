@@ -262,7 +262,7 @@ const componentPageDescriptions: Partial<Record<string, string>> = {
     "A layout primitive for fixed-ratio media and previews that should resize predictably across containers.",
   Avatar:
     "Compact identity marks for people, agents, and entities, including fallback behavior.",
-  "Milan Loader":
+  "Berd Loader":
     "Branded Milan activity mark for startup, active sessions, and agent work states.",
   Breadcrumb:
     "Hierarchy trails for wayfinding through nested pages and object detail surfaces.",
@@ -293,7 +293,7 @@ const componentPageDescriptions: Partial<Record<string, string>> = {
   "File Context Menu":
     "File-specific action menu composition for copying paths and related file operations.",
   Form: "Form composition primitives that connect fields, labels, descriptions, and validation messages.",
-  "Milan Logo":
+  "Berd Logo":
     "Animated Milan brand mark wrapper around the shared icon asset. The sidebar uses the icon directly, so this wrapper currently has no product imports.",
   "Hover Card":
     "Hover-triggered supporting information with popover surface and motion tokens.",
@@ -2329,8 +2329,8 @@ const componentPreviewRenderers: Record<string, () => React.ReactNode> = {
       <AvatarFallback>MG</AvatarFallback>
     </Avatar>
   ),
-  "Milan Loader": () => <BerdLoader size={70} />,
-  "Milan Loader Inline": () => <BerdLoaderInline size={70} />,
+  "Berd Loader": () => <BerdLoader size={70} />,
+  "Berd Loader Inline": () => <BerdLoaderInline size={70} />,
   Breadcrumb: () => (
     <Breadcrumb>
       <BreadcrumbList>
@@ -2511,7 +2511,7 @@ const componentPreviewRenderers: Record<string, () => React.ReactNode> = {
       </p>
     </FormItem>
   ),
-  "Milan Logo": () => <BerdLogo />,
+  "Berd Logo": () => <BerdLogo />,
   "Hover Card": () => (
     <HoverCard>
       <HoverCardTrigger asChild>
@@ -3626,10 +3626,10 @@ function BerdLoaderPage() {
   return (
     <>
       <PageIntro
-        title="Milan Loader"
+        title="Berd Loader"
         description="Branded Milan activity mark for startup, active sessions, and agent work states."
       />
-      <ComponentSpec name="Milan Loader" />
+      <ComponentSpec name="Berd Loader" />
 
       <ComponentPlayground
         description="Inspect the inline SVG loader in its animated, reduced-motion, decorative, and labeled states. The mark inherits currentColor from its surrounding context."
@@ -3744,10 +3744,10 @@ function BerdLoaderInlinePage() {
   return (
     <>
       <PageIntro
-        title="Milan Loader Inline"
+        title="Berd Loader Inline"
         description="In-app activity mark for running sessions — left nav rows, the quick switcher, and the responding pill. A separate copy of Milan Loader so its animation can be tuned for small, repeated, in-app placements without changing the startup loader."
       />
-      <ComponentSpec name="Milan Loader Inline" />
+      <ComponentSpec name="Berd Loader Inline" />
 
       <ComponentPlayground
         description="Inspect the in-app inline loader at the small sizes it actually renders in product. The mark inherits currentColor from its surrounding context."
@@ -4755,7 +4755,7 @@ function FormPage() {
 }
 
 function BerdLogoPage() {
-  return <GenericComponentPage name="Milan Logo" />;
+  return <GenericComponentPage name="Berd Logo" />;
 }
 
 function HoverCardPage() {
