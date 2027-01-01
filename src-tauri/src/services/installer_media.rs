@@ -322,7 +322,9 @@ fn location_note(location: RunLocation) -> &'static str {
         RunLocation::Translocated => {
             "\n\nmacOS is running this copy from a temporary, read-only location."
         }
-        RunLocation::ReadOnlyVolume => "\n\nYou're currently running Milan from a read-only volume.",
+        RunLocation::ReadOnlyVolume => {
+            "\n\nYou're currently running Milan from a read-only volume."
+        }
         RunLocation::OtherNonInstalled => {
             "\n\nYou're currently running Milan from outside your Applications folder."
         }
