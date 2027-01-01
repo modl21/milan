@@ -481,7 +481,7 @@ mod tests {
         ];
         assert_eq!(
             delivery_prompt(&records, Some("guidance")),
-            "[3 USER]\nTell me a story.\n\n[4 USER]\nExplain the lifecycle.\n\n[LIFECYCLE]\nBerd Call stopped.\n\nguidance"
+            "[3 USER]\nTell me a story.\n\n[4 USER]\nExplain the lifecycle.\n\n[LIFECYCLE]\nMilan Call stopped.\n\nguidance"
         );
         assert_eq!(
             delivery_prompt(&records[..1], None),
