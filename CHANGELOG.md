@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.6.6](https://github.com/modl21/milan/releases/tag/v0.6.6) - 2027-01-01
+
+First Milan release, forked from Berd (Apache-2.0).
+
+- **Venice.ai only:** Venice is the single model provider. Connect with a Venice API key and Milan discovers available Venice models automatically.
+- **Simple onboarding:** one Venice API key field with a link to create a Venice account.
+- **Milan branding:** app name, metadata, and user-facing strings updated throughout.
+
 ## [v0.6.5](https://github.com/block/berd/releases/tag/v0.6.5) - 2026-11-04
 
 This release makes it easier to find past messages, reuse images, and keep track of ongoing work. Voice conversations also gain new controls and smoother playback.
