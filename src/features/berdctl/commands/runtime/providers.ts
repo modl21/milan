@@ -2,6 +2,7 @@ import {
   readinessFromReport,
   type AgentProviderReadiness,
 } from "@/features/providers/hooks/useAgentProviderStatus";
+import { isVeniceProvider } from "@/features/providers/lib/veniceProvider";
 import { filterModelProvidersForRuntimeConfig } from "@/features/providers/runtimeProviderConstraints";
 import { getProviderModelSelectionHint } from "@/features/providers/modelSelectionHints";
 import { getModelProviders } from "@/features/providers/providerCatalog";
@@ -75,7 +76,9 @@ export async function gooseModelOptions(): Promise<ModelEntry[]> {
   const providerIds = filterModelProvidersForRuntimeConfig(
     getModelProviders(),
     useRuntimeConfigStore.getState().config,
-  ).map((provider) => provider.id);
+  )
+    .filter(isVeniceProvider)
+    .map((provider) => provider.id);
   const store = useProviderModelCacheStore.getState();
   await store.refreshAllModelProviders(providerIds);
   return providerIds.flatMap((providerId) =>

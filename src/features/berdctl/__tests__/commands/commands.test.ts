@@ -1436,7 +1436,7 @@ describe("sessions.create", () => {
   });
 
   it("creates the session and leaves the accepted first prompt in the shared queue", async () => {
-    seedModelCache("databricks_v2", ["model-9"]);
+    seedModelCache("custom_venice", ["model-9"]);
     mocks.listPersonas.mockResolvedValue([
       {
         id: "agent-7",
@@ -1479,7 +1479,7 @@ describe("sessions.create", () => {
 
     expect(mocks.resolveSessionCwd).toHaveBeenCalledWith(null);
     expect(mocks.acpCreateSession).toHaveBeenCalledWith(
-      "databricks_v2",
+      "custom_venice",
       "/resolved/cwd",
       {
         personaId: "agent-7",
@@ -1582,7 +1582,7 @@ describe("sessions.create", () => {
   });
 
   it("resolves a goose model to its owning model provider", async () => {
-    const modelProvider = getModelProviders()[0].id;
+    const modelProvider = "custom_venice";
     seedModelCache(modelProvider, ["model-a"]);
 
     await dispatchCommand(
@@ -5998,9 +5998,10 @@ describe("info", () => {
     });
   });
 
-  it("list_models aggregates the goose harness across model providers", async () => {
-    const modelProvider = getModelProviders()[0].id;
+  it("list_models aggregates only Venice models for the goose harness", async () => {
+    const modelProvider = "custom_venice";
     seedModelCache(modelProvider, ["model-a"]);
+    seedModelCache("databricks_v2", ["hidden-model"]);
 
     const result = await dispatchCommand(
       "info",

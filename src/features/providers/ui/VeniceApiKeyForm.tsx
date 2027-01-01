@@ -110,8 +110,10 @@ export function VeniceApiKeyForm({
       useProviderCatalogStore
         .getState()
         .mergeEntries([veniceCustomProviderToCatalogEntry(connectedProvider)]);
-      await saveDefaultProviderSelection(providerId);
+      // Remember a successful create/update even if model discovery fails so
+      // retrying updates the same Venice provider instead of creating another.
       setExistingProvider(connectedProvider);
+      await saveDefaultProviderSelection(providerId);
       setApiKey("");
       onConnected?.(providerId);
     } catch (nextError) {

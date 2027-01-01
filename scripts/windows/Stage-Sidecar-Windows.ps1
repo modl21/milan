@@ -24,7 +24,7 @@ trap {
 Import-Module (Join-Path $PSScriptRoot "WindowsDev.psm1") -Force -DisableNameChecking
 
 Assert-WindowsHost
-Set-Location (Get-BerdRepoRoot)
+Set-Location (Get-MilanRepoRoot)
 Update-SessionPathFromRegistry
 Assert-MsvcEnvironment
 
@@ -42,7 +42,7 @@ if ($null -eq (Get-WindowsTripleMachine -Triple $Triple)) {
 }
 Write-WindowsDevInfo "Staging Windows sidecars for target: $Triple"
 
-$binDir = Join-Path (Join-Path (Get-BerdRepoRoot) "src-tauri") "binaries"
+$binDir = Join-Path (Join-Path (Get-MilanRepoRoot) "src-tauri") "binaries"
 
 # ── goosed ───────────────────────────────────────────────────
 # Reuse the same pinned managed Goose binary dev/release already build; a
@@ -82,7 +82,7 @@ if (-not [string]::IsNullOrWhiteSpace($hostTriple) -and $Triple -ne $hostTriple)
     $berdctlReleaseDir = Join-Path $tauriTargetDir "release"
 }
 Invoke-CheckedCommand -FilePath "cargo" -ArgumentList $cargoArgs `
-    -WorkingDirectory (Join-Path (Get-BerdRepoRoot) "src-tauri") -Label "cargo build -p berdctl -p berd-monitor --release"
+    -WorkingDirectory (Join-Path (Get-MilanRepoRoot) "src-tauri") -Label "cargo build -p berdctl -p berd-monitor --release"
 $berdctlSource = Join-Path $berdctlReleaseDir (Get-WindowsExeName "berdctl")
 $staged = Stage-WindowsSidecar -SourcePath $berdctlSource -Triple $Triple -Stem "berdctl" -BinDir $binDir
 Write-WindowsDevInfo "Staged berdctl sidecar: $staged"

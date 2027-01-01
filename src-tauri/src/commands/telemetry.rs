@@ -250,7 +250,7 @@ impl TelemetryAuthState {
 /// Whether this build enforces telemetry ON, skipping the user setting (the
 /// renderer also hides the toggle). Mapped from `VITE_TELEMETRY_ENFORCED=1` by
 /// every gate resolver — `scripts/block-feature-gates.sh` (dev and Unix
-/// bundles), `Get-BerdAppFeatures` in `scripts/windows/WindowsDev.psm1`, and
+/// bundles), `Get-MilanAppFeatures` in `scripts/windows/WindowsDev.psm1`, and
 /// `scripts/release/build-macos.sh` — so the renderer's build flag and this
 /// Cargo feature always move together. The resolvers are pinned equal by
 /// `scripts/release/tests/release-scripts.test.mjs`; a build that set only the

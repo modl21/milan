@@ -10,9 +10,9 @@ body:
         asked for.
 
         Before you start, please read
-        [the feature request section of CONTRIBUTING.md](https://github.com/block/berd/blob/main/CONTRIBUTING.md#feature-requests).
+        [the feature request section of CONTRIBUTING.md](https://github.com/modl21/milan/blob/main/CONTRIBUTING.md#feature-requests).
         You're welcome to have an agent help you fill this in — see
-        [Using an agent](https://github.com/block/berd/blob/main/CONTRIBUTING.md#using-an-agent).
+        [Using an agent](https://github.com/modl21/milan/blob/main/CONTRIBUTING.md#using-an-agent).
 
   - type: checkboxes
     id: preflight
@@ -20,9 +20,9 @@ body:
       label: Before filing
       description: All three are required. Please actually do them.
       options:
-        - label: I searched [open and closed issues](https://github.com/block/berd/issues?q=is%3Aissue) for duplicates.
+        - label: I searched [open and closed issues](https://github.com/modl21/milan/issues?q=is%3Aissue) for duplicates.
           required: true
-        - label: I am using a recent [release](https://github.com/block/berd/releases) and this doesn't already exist.
+        - label: I am using a recent [release](https://github.com/modl21/milan/releases) and this doesn't already exist.
           required: true
         - label: This is one request, not several bundled together.
           required: true
@@ -80,7 +80,7 @@ body:
       label: Why this belongs in Milan itself
       description: |
         Milan is extensible on purpose. Could this be a
-        [skill](https://github.com/block/berd/tree/main/.agents/skills), an
+        [skill](https://github.com/modl21/milan/tree/main/.agents/skills), an
         agent, an extension, or an automation instead? If it could and you still
         think it should be built in, say why. If it genuinely can't be done from
         outside, say that — it's a strong argument.

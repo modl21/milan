@@ -4,11 +4,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions about using Milan
-    url: https://github.com/block/berd/blob/main/README.md
+    url: https://github.com/modl21/milan/blob/main/README.md
     about: The README covers setup, building, and how Milan is put together. The issue tracker is not a support channel.
   - name: Security vulnerabilities
-    url: https://github.com/block/berd/blob/main/SECURITY.md
+    url: https://github.com/modl21/milan/blob/main/SECURITY.md
     about: Please report privately — never as a public issue.
   - name: How to participate
-    url: https://github.com/block/berd/blob/main/CONTRIBUTING.md
+    url: https://github.com/modl21/milan/blob/main/CONTRIBUTING.md
     about: What we accept, what makes a good issue, and why we don't take outside pull requests.

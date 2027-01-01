@@ -11,7 +11,7 @@ exist before recommending one, and use the first that applies:
    (labeled "Send feedback"). If it's visible, point the user there —
    don't assume it's present.
 3. Otherwise, the fallback is the public issue tracker:
-   https://github.com/block/berd/issues. You may help the user draft a
+   https://github.com/modl21/milan/issues. You may help the user draft a
    report (title, description, steps to reproduce, app version, OS), but
    the user reviews and files it themselves. Never file on their behalf,
    and never invent another URL or email for reports.

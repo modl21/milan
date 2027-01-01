@@ -1587,7 +1587,7 @@ describe("ensure-versioned-release", () => {
     await mkdir(bin);
     await writeFile(
       changelog,
-      `# Changelog\n\n## [v1.2.3](https://github.com/block/berd/releases/tag/v1.2.3) - 2026-08-12\n\nstable notes\n\n## [v1.2.3-rc.1](https://github.com/block/berd/releases/tag/v1.2.3-rc.1) - 2026-08-11\n\nrc notes\n`,
+      `# Changelog\n\n## [v1.2.3](https://github.com/modl21/milan/releases/tag/v1.2.3) - 2026-08-12\n\nstable notes\n\n## [v1.2.3-rc.1](https://github.com/modl21/milan/releases/tag/v1.2.3-rc.1) - 2026-08-11\n\nrc notes\n`,
     );
     const expectedBody = `stable notes\n\n---\n\nSource commit: \`${"a".repeat(40)}\`\n\nThe Windows NSIS installer and Linux packages lack platform-native code signatures; their updater archives remain minisign-authenticated.`;
     releaseJson ??= JSON.stringify({
@@ -1635,7 +1635,7 @@ fi
   function ensure(f, version = "1.2.3") {
     return run(
       "scripts/release/github/ensure-versioned-release.sh",
-      ["block/berd", `v${version}`, version, "a".repeat(40)],
+      ["modl21/milan", `v${version}`, version, "a".repeat(40)],
       {
         PATH: `${f.bin}:${process.env.PATH}`,
         CALLS: f.calls,

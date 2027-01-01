@@ -250,7 +250,7 @@ default_bundled_agents() {
 
   case "$build_kind" in
     official|custom)
-      # Milany already lives under distro/agents and is bundled on every
+      # Berdy already lives under distro/agents and is bundled on every
       # platform. Release-only agents must be selected explicitly.
       return 0
       ;;

@@ -19,14 +19,14 @@ exactly what "well-formed" means.
 - [What happens next](#what-happens-next)
 - [Why we don't take outside PRs](#why-we-dont-take-outside-prs)
 - [Security issues](#security-issues)
-- [Building Milan yourself](#building-berd-yourself)
+- [Building Milan yourself](#building-milan-yourself)
 - [For maintainers](#for-maintainers)
 
 ---
 
 ## Filing an issue
 
-Open issues at **https://github.com/block/berd/issues/new/choose**.
+Open issues at **https://github.com/modl21/milan/issues/new/choose**.
 
 There are two supported submission paths, and their forms require the fields
 we need to triage:
@@ -47,7 +47,7 @@ issue. It's good at gathering version numbers, trimming logs, and writing crisp
 repro steps. Paste this to your agent of choice:
 
 ```
-Read https://raw.githubusercontent.com/block/berd/main/CONTRIBUTING.md
+Read https://raw.githubusercontent.com/modl21/milan/main/CONTRIBUTING.md
 and help me file a Milan issue. Interview me for anything the guide
 requires that I haven't given you, and tell me if what I'm reporting
 is actually two separate issues.
@@ -70,13 +70,13 @@ kind gets closed.
 Every issue must clear these three bars. The forms ask you to confirm each one.
 
 **1. Search first.** Look through
-[open and closed issues](https://github.com/block/berd/issues?q=is%3Aissue).
+[open and closed issues](https://github.com/modl21/milan/issues?q=is%3Aissue).
 Link the closest thing you found, or say "none found". If someone already
 reported it, add your details to that thread — a second data point on an
 existing bug is more useful than a duplicate.
 
 **2. Reproduce on the current version.** Update to the
-[latest release](https://github.com/block/berd/releases) and confirm the problem
+[latest release](https://github.com/modl21/milan/releases) and confirm the problem
 is still there. We can't act on reports against builds we've already moved past.
 
 **3. One issue per issue.** If your report has an "and also", split it. Bundled
@@ -142,7 +142,7 @@ gave up". This tells us how much the gap actually costs you.
 
 **Why it belongs in Milan** — Milan is extensible on purpose. Before asking for
 core surface area, consider whether it could be a
-[skill](https://github.com/block/berd/tree/main/.agents/skills), an agent, an
+[skill](https://github.com/modl21/milan/tree/main/.agents/skills), an agent, an
 extension, or an automation. If it could and you still think it should be
 built in, say why. If it genuinely can't be done from outside, say that — it's
 a strong argument.

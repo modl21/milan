@@ -16,7 +16,7 @@ trap {
 Import-Module (Join-Path $PSScriptRoot "WindowsDev.psm1") -Force -DisableNameChecking
 
 Assert-WindowsHost
-Set-Location (Get-BerdRepoRoot)
+Set-Location (Get-MilanRepoRoot)
 Update-SessionPathFromRegistry
 Assert-MsvcEnvironment
 Initialize-FnmEnvironment | Out-Null
@@ -41,7 +41,7 @@ Invoke-CheckedCommand -FilePath $pnpm -ArgumentList @(
 ) -Label "pnpm install"
 
 Write-WindowsDevSection "Build SDK"
-Invoke-CheckedCommand -FilePath $pnpm -ArgumentList @("build") -WorkingDirectory (Join-Path (Get-BerdRepoRoot) "sdk") -Label "sdk pnpm build"
+Invoke-CheckedCommand -FilePath $pnpm -ArgumentList @("build") -WorkingDirectory (Join-Path (Get-MilanRepoRoot) "sdk") -Label "sdk pnpm build"
 
 Write-WindowsDevSection "Install hooks"
 $lefthook = Get-CommandSource "lefthook"

@@ -16,7 +16,7 @@ Import-Module (Join-Path $PSScriptRoot "WindowsDev.psm1") -Force -DisableNameChe
 Assert-WindowsHost
 Update-SessionPathFromRegistry
 Assert-MsvcEnvironment
-Set-Location (Join-Path (Get-BerdRepoRoot) "src-tauri")
+Set-Location (Join-Path (Get-MilanRepoRoot) "src-tauri")
 
 $env:CARGO_TARGET_DIR = Get-TauriCargoTargetDir
 $env:TAURI_CONFIG = '{"bundle":{"externalBin":[],"resources":[]}}'
@@ -69,7 +69,7 @@ Invoke-CargoCheck -ArgumentList @(
     "clippy", "--", "-D", "warnings"
 ) -Label "cargo clippy"
 Invoke-CargoCheck -ArgumentList @(
-    "clippy", "--features", (Get-BerdAppFeatures), "--", "-D", "warnings"
+    "clippy", "--features", (Get-MilanAppFeatures), "--", "-D", "warnings"
 ) -Label "cargo clippy app features"
 
 Write-Host ""

@@ -9,14 +9,14 @@ Import-Module (Join-Path $PSScriptRoot "WindowsDev.psm1") -Force -DisableNameChe
 Assert-WindowsHost
 Update-SessionPathFromRegistry
 Assert-MsvcEnvironment
-Set-Location (Join-Path (Get-BerdRepoRoot) "src-tauri")
+Set-Location (Join-Path (Get-MilanRepoRoot) "src-tauri")
 
 $env:CARGO_TARGET_DIR = Get-TauriCargoTargetDir
 $env:TAURI_CONFIG = '{"bundle":{"externalBin":[],"resources":[]}}'
 Write-WindowsDevInfo "Using Tauri Cargo target dir: $env:CARGO_TARGET_DIR"
 
 Invoke-CheckedCommand -FilePath "cargo" -ArgumentList @("check") -Label "cargo check"
-Invoke-CheckedCommand -FilePath "cargo" -ArgumentList @("check", "--features", (Get-BerdAppFeatures)) -Label "cargo check app features"
+Invoke-CheckedCommand -FilePath "cargo" -ArgumentList @("check", "--features", (Get-MilanAppFeatures)) -Label "cargo check app features"
 Invoke-CheckedCommand -FilePath "cargo" -ArgumentList @("check", "-p", "berdctl") -Label "cargo check -p berdctl"
 
 Write-Host ""
