@@ -165,26 +165,26 @@
   --color-white: #ffffff;
   --color-black: #000000;
 
-  /* monochromatic gray scale */
-  --color-gray-50: #f5f5f5;
-  --color-gray-75: #f1f1f1;
-  --color-gray-100: #f0f0f0;
-  --color-gray-200: #e8e8e8;
-  --color-gray-300: #e5e5e5;
-  --color-gray-400: #cccccc;
-  --color-gray-500: #999999;
-  --color-gray-600: #666666;
-  --color-gray-700: #333333;
-  --color-gray-800: #232323;
-  --color-gray-900: #1a1a1a;
+  /* Milan × Venice.ai warm alabaster → deep obsidian-slate scale */
+  --color-gray-50: #f7f5ee;
+  --color-gray-75: #f1eee5;
+  --color-gray-100: #ebe8de;
+  --color-gray-200: #e2ddd0;
+  --color-gray-300: #d5cfc0;
+  --color-gray-400: #bea989;
+  --color-gray-500: #9e9b90;
+  --color-gray-600: #666258;
+  --color-gray-700: #1d232d;
+  --color-gray-800: #141920;
+  --color-gray-900: #0e1217;
 
   /* Utility hues — pair per hue. 100 = lighter (used on dark bg),
      200 = denser (used on light bg). Keeps contrast consistent across themes. */
   --color-red-100: #ff6b6b;
   --color-red-200: #f94b4b;
 
-  --color-blue-100: #7cacff;
-  --color-blue-200: #5c98f9;
+  --color-blue-100: #4898e6;
+  --color-blue-200: #125da3;
 
   --color-green-100: #a3d795;
   --color-green-200: #91cb80;
@@ -265,31 +265,31 @@
      from drifting; dark mode diverging is exactly how black-blob controls
      appeared on gray-800 cards. */
   --background: var(--card);
-  --foreground: #242424;
-  --card: var(--color-white);
+  --foreground: #14130f;
+  --card: #fcfbf7;
   --card-foreground: var(--foreground);
   /* Surface ladder: canvas (window backdrop) → card (opaque container) →
      card-glass (translucent container floating over the canvas) → muted
      (fills inside a card). card-glass derives from card so both themes keep
      the same elevation relationships; the alpha is the only per-theme knob. */
-  --card-glass: color-mix(in srgb, var(--card) 78%, transparent);
-  --backdrop-panel: blur(18px) saturate(180%) brightness(1.02);
-  --popover: var(--color-white);
+  --card-glass: color-mix(in srgb, var(--card) 82%, transparent);
+  --backdrop-panel: blur(18px) saturate(160%) brightness(1.02);
+  --popover: #fcfbf7;
   --popover-foreground: var(--foreground);
-  --primary: var(--color-gray-900);
-  --primary-foreground: var(--color-white);
-  --secondary: var(--color-gray-400);
+  --primary: #14130f;
+  --primary-foreground: #eeede4;
+  --secondary: var(--color-gray-200);
   --secondary-foreground: var(--foreground);
   --muted: var(--color-gray-100);
   --muted-foreground: var(--color-gray-600);
-  --accent: var(--color-gray-50);
+  --accent: var(--color-gray-75);
   --accent-hover: var(--color-gray-100);
   --accent-foreground: var(--foreground);
   --destructive: var(--color-red-600);
   --destructive-foreground: var(--color-white);
   --border: var(--color-gray-200);
   --input: var(--color-gray-300);
-  --ring: var(--color-gray-400);
+  --ring: #9a8462;
   --text-selection-bg: color-mix(in oklab, var(--primary) 18%, transparent);
   --text-selection-fg: var(--foreground);
   --scrollbar-size: 12px;
@@ -343,8 +343,8 @@
   --sidebar-section-action-bg-hover: var(--foreground);
   --sidebar-section-action-fg-hover: var(--background);
 
-  /* Goose canvas + composer extensions. */
-  --canvas-base: #f5f5f5;
+  /* Milan light canvas (warm Italian alabaster) + composer extensions. */
+  --canvas-base: #f4f2ea;
   --surface-composer: rgba(255, 255, 255, 0.2);
   --surface-composer-hover: rgba(255, 255, 255, 0.45);
   /* Floating chat composer — muted gray tint; keep translucent for backdrop blur. */
@@ -691,32 +691,32 @@
      "black blob" controls: outline buttons, file chips, kbd, and every other
      paper-intent `bg-background` consumer now tracks the card surface. */
   --background: var(--card);
-  --foreground: var(--color-white);
-  --card: var(--color-gray-800);
+  --foreground: #eeede4;
+  --card: #141920;
   --card-foreground: var(--foreground);
-  --card-glass: color-mix(in srgb, var(--card) 82%, transparent);
-  --backdrop-panel: blur(18px) saturate(160%) brightness(1.08);
+  --card-glass: color-mix(in srgb, var(--card) 84%, transparent);
+  --backdrop-panel: blur(18px) saturate(150%) brightness(1.06);
   /* Overflow menus and other floating popovers sit one step darker than
      cards so they read as distinct surfaces against dark content (BOT-1600). */
-  --popover: var(--color-gray-900);
+  --popover: #10141b;
   --popover-foreground: var(--foreground);
-  --primary: var(--color-white);
-  --primary-foreground: var(--color-black);
-  --secondary: var(--color-gray-700);
+  --primary: #eeede4;
+  --primary-foreground: #0d0c08;
+  --secondary: #1d232d;
   --secondary-foreground: var(--foreground);
   /* Keep quiet and interactive fills one step lighter than card/popover so
      selected tabs, hover rows, and active picker items do not disappear in dark
      surfaces. */
-  --muted: var(--color-gray-700);
-  --muted-foreground: var(--color-gray-500);
-  --accent: var(--color-gray-700);
-  --accent-hover: var(--color-gray-600);
+  --muted: #1d232d;
+  --muted-foreground: #9e9b90;
+  --accent: #1d232d;
+  --accent-hover: #262e3a;
   --accent-foreground: var(--foreground);
   --destructive: var(--color-red-400);
-  --destructive-foreground: var(--color-black);
-  --border: var(--color-gray-700);
-  --input: var(--color-gray-700);
-  --ring: var(--color-gray-400);
+  --destructive-foreground: #0d0c08;
+  --border: rgba(238, 237, 228, 0.12);
+  --input: rgba(238, 237, 228, 0.16);
+  --ring: #bea989;
   --text-selection-bg: color-mix(in oklab, var(--primary) 30%, transparent);
   --text-selection-fg: var(--foreground);
   --scrollbar-thumb-alpha: 16%;
@@ -762,11 +762,11 @@
     transparent
   );
 
-  /* Goose canvas + composer extensions — inverted. */
-  --canvas-base: var(--color-gray-900);
-  --surface-composer: rgba(255, 255, 255, 0.06);
-  --surface-composer-hover: rgba(255, 255, 255, 0.14);
-  --surface-chat-composer: var(--color-gray-700);
+  /* Milan dark canvas (Venice.ai obsidian-slate) + composer extensions. */
+  --canvas-base: #0e1217;
+  --surface-composer: rgba(238, 237, 228, 0.05);
+  --surface-composer-hover: rgba(238, 237, 228, 0.11);
+  --surface-chat-composer: #1a2029;
   --chat-search-match-bg: color-mix(
     in oklab,
     var(--color-yellow-500) 35%,

@@ -18,6 +18,7 @@ import { useProviderModelCacheStore } from "@/features/providers/stores/provider
 import { formatAcpErrorMessage } from "@/shared/api/acpErrors";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
+import { BerdIcon } from "@/shared/ui/icons/BerdIcon";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
 import { Spinner } from "@/shared/ui/spinner";
@@ -95,17 +96,24 @@ export function VeniceApiKeyForm({
   return (
     <div
       className={cn(
-        "w-full max-w-[420px] space-y-4",
+        "w-full max-w-[440px] space-y-5",
         variant === "card" &&
-          "rounded-2xl border border-border bg-card p-8 text-center shadow-sm",
+          "rounded-2xl border border-border bg-card p-8 text-center shadow-lg",
       )}
     >
-      <div className="space-y-2">
+      <div className="space-y-3">
+        {variant === "card" ? (
+          <div className="mx-auto flex size-12 items-center justify-center rounded-xl border border-border bg-muted text-foreground">
+            <BerdIcon className="size-7" />
+          </div>
+        ) : null}
         <div className="flex items-center justify-center gap-2">
           <h2
             className={cn(
-              "font-semibold text-foreground",
-              variant === "card" ? "text-xl" : "text-base",
+              "text-foreground",
+              variant === "card"
+                ? "font-serif text-2xl font-normal tracking-tight"
+                : "text-base font-semibold",
             )}
           >
             {t("providers.venice.title")}
@@ -117,7 +125,7 @@ export function VeniceApiKeyForm({
             />
           ) : null}
         </div>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           {t("providers.venice.body")}
         </p>
       </div>

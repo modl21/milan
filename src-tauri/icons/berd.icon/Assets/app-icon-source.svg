@@ -1,6 +1,12 @@
-<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="631.081" height="631.081" rx="82.8417" transform="matrix(-1 0 0 1 914.813 274.098)" fill="white"/>
-  <circle cx="54.4446" cy="54.4446" r="54.4446" transform="matrix(-1 0 0 1 855.199 335.648)" fill="black"/>
-  <circle cx="54.4446" cy="54.4446" r="54.4446" transform="matrix(-1 0 0 1 452.227 335.648)" fill="black"/>
-  <rect width="257.519" height="257.519" rx="17.5927" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 781.43 588.871)" fill="black"/>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Milan architectural "M" silhouette (pure white on transparent for mask / Liquid Glass) -->
+  <path
+    d="M210 800V356C210 272 274 220 352 220C426 220 482 272 494 348L512 486L530 348C542 272 598 220 672 220C750 220 814 272 814 356V800H718V360C718 326 696 306 668 306C638 306 618 328 612 364L554 704H470L412 364C406 328 386 306 356 306C328 306 306 326 306 360V800H210Z"
+    fill="white"
+  />
+  <path
+    d="M512 146L548 182L512 218L476 182L512 146Z"
+    fill="white"
+  />
+  <circle cx="512" cy="778" r="24" fill="white"/>
 </svg>

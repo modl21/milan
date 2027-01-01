@@ -20,24 +20,24 @@
       "backHome": "Back to Home",
       "backToList": "Back to starter tasks",
       "taskDetails": {
-        "connectProvider": "Connect any provider to chat with it in Milan.\n\nYou can switch between models or providers anytime, even mid-chat.",
+        "connectProvider": "Connect your Venice.ai API key to start chatting in Milan.\n\nYou can switch between Venice models anytime, even mid-chat.",
         "createProject": "Link projects to a folder or repo, and that context is there in every chat.\n\nChats, files, and history stay together, not scattered across sessions.",
         "addWidget": "Right-click to add sticky notes, checklists, or photos.\n\nPin them alongside your agents and projects to make Home feel like yours.",
-        "startChat": "Want something more specialized? @mention an agent to call them in.\n\n@Berdy and ask them about your agents."
+        "startChat": "Want something more specialized? @mention an agent to call them in.\n\nStart a chat and ask your agents for help."
       },
       "markDone": "Mark as done",
       "startChat": "Start a chat",
       "closeTaskDetails": "Close task details"
     },
     "callout": {
-      "avatarLabel": "Berdy",
-      "avatarAlt": "Berdy, your onboarding buddy",
-      "agentUnavailable": "Berdy couldn't start a chat. Try again.",
+      "avatarLabel": "Milan",
+      "avatarAlt": "Milan, your onboarding guide",
+      "agentUnavailable": "Milan couldn't start a chat. Try again.",
       "dismiss": "Dismiss onboarding",
-      "title": "Welcome!",
-      "body": "I’m Berdy – your built-in Milan assistant. I’m here to help you get stuff done.",
+      "title": "Welcome to Milan",
+      "body": "Your private desktop workspace powered by Venice.ai.",
       "action": "Take a tour",
-      "openHelp": "Ask Berdy"
+      "openHelp": "Ask Milan"
     },
     "tour": {
       "progress": "{{current}} of {{total}}",

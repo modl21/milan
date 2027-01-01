@@ -1,6 +1,6 @@
 {
   "fill": {
-    "automatic-gradient": "extended-srgb:0.00000,0.00000,0.00000,1.00000"
+    "automatic-gradient": "extended-srgb:0.05490,0.07059,0.09020,1.00000"
   },
   "groups": [
     {
@@ -8,8 +8,8 @@
         {
           "fill": {
             "linear-gradient": [
-              "display-p3:1.00000,1.00000,1.00000,1.00000",
-              "display-p3:0.88000,0.88000,0.88000,1.00000"
+              "display-p3:0.96471,0.96078,0.93333,1.00000",
+              "display-p3:0.85098,0.83529,0.78039,1.00000"
             ],
             "orientation": {
               "start": {
@@ -35,7 +35,7 @@
           "image-name": "app-icon.png",
           "name": "app-icon",
           "position": {
-            "scale": 1.35,
+            "scale": 0.92,
             "translation-in-points": [0, 0]
           }
         }

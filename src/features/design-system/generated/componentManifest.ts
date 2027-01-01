@@ -461,7 +461,7 @@ export const designSystemComponentManifest = [
     name: "Berd Loader Inline",
     source: "src/shared/ui/berd-loader-inline.tsx",
     description:
-      "In-app variant of the Milan loader used for session activity (left nav,\nresponding pill). Unlike the startup `berd-loader.tsx` (which morphs the\nwhole mark), this renders the settled Milan mark and only spins the diamond\nnose/beak cutout with an ease-in/ease-out rotation, then rests.\n\nTunable values live in the SPIN_* constants below.",
+      'In-app variant of the Milan loader used for session activity (left nav,\nresponding pill). Renders the Milan architectural "M" monogram and spins\nthe crown diamond with an ease-in/ease-out rotation, then rests.\n\nTunable values live in the SPIN_* constants below.',
     exports: ["BerdLoaderInline", "BerdLoaderInlineProps"],
     slots: ["berd-loader-inline"],
     cva: [],
