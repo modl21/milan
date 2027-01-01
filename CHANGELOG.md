@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.6.7](https://github.com/modl21/milan/releases/tag/v0.6.7) - 2027-01-01
+
+- **Venice.ai connection fix:** Save the Venice API key directly to Goose's built-in `venice` provider instead of creating a custom provider (fixes `missing field 'toolshim'` error on connect).
+
 ## [v0.6.6](https://github.com/modl21/milan/releases/tag/v0.6.6) - 2027-01-01
 
 First Milan release, forked from Berd (Apache-2.0).
