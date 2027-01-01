@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.7.0](https://github.com/modl21/milan/releases/tag/v0.7.0) - 2027-01-01
+
+- **New Milan App Icon:** Replaced all Berd app icons across macOS (`.icns`, `macos-icon.png`, macOS Liquid Glass `.icon` bundle), Windows, Linux, and in-app masks with the new Milan architectural "M" monogram on deep obsidian with champagne-gold accents.
+- **Venice.ai-Inspired UI Overhaul:** Replaced Berd's cold flat gray palette with Milan's obsidian-slate (`#0E1217`), warm ivory (`#EEEDE4`), champagne-gold (`#BEA989`), and Venice cobalt (`#4898E6`) design system across dark and light modes.
+- **Milan Loaders & Branding:** Replaced Berd bird/beak animated loaders, share-card logo, and remaining Berdy onboarding copy with Milan monogram loaders and copy; upgraded the Venice API key welcome card with the Milan mark and editorial typography.
+
 ## [v0.6.7](https://github.com/modl21/milan/releases/tag/v0.6.7) - 2027-01-01
 
 - **Venice.ai connection fix:** Save the Venice API key directly to Goose's built-in `venice` provider instead of creating a custom provider (fixes `missing field 'toolshim'` error on connect).
