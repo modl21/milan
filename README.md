@@ -17,6 +17,18 @@ Milan is a native desktop app built around [Venice.ai](https://venice.ai) for ma
 
 If you also use Claude Code, Codex, Copilot, Cursor Agent, Amp, or Pi, you can connect those in **Settings > AI Providers**.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/welcome.png" alt="Milan first launch welcome screen" width="85%" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/venice-gate.png" alt="Connect Venice.ai API key screen" width="48%" />
+  &nbsp;
+  <img src="docs/screenshots/providers.png" alt="AI Providers settings with Venice.ai connected" width="48%" />
+</p>
+
 ## What you get
 
 - **Venice.ai out of the box:** One API key field on first launch. Milan pulls your available Venice models automatically.
