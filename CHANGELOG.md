@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.7.1](https://github.com/modl21/milan/releases/tag/v0.7.1) - 2027-01-01
+
+- **Medieval Classical Milan Icon & Loaders:** Redesigned the Milan app icon, Liquid Glass bundle, silhouette mask, and animated loaders with a Duomo di Milano–inspired carved Gothic-arch "M" facade, fluted pillars, and spinning rose quatrefoil.
+- **Prominent Venice.ai Provider Card:** Promoted **Connect Venice.ai** to a full-width hero card at the top of **Settings → AI Providers** with clear **Connected** / **Not connected** status badges and an unmistakable confirmation banner after connecting.
+- **Milan Home Screen & Performance:** Replaced the Berd/Gloopy Home mascot video with the Milan emblem medallion, added a subtle Gothic-arch Milan backdrop to the Home canvas, removed duplicate provider status IPC calls on mount, and shrank the favicon asset by 98%.
+- **Release & Docs:** Automated per-release changelogs in GitHub Releases from `CHANGELOG.md` and updated `README.md` to reflect Venice-first positioning with optional external agent harnesses.
+
 ## [v0.7.0](https://github.com/modl21/milan/releases/tag/v0.7.0) - 2027-01-01
 
 - **New Milan App Icon:** Replaced all Berd app icons across macOS (`.icns`, `macos-icon.png`, macOS Liquid Glass `.icon` bundle), Windows, Linux, and in-app masks with the new Milan architectural "M" monogram on deep obsidian with champagne-gold accents.
