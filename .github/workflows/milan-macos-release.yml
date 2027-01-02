@@ -71,7 +71,7 @@ jobs:
           VERSION: ${{ needs.resolve.outputs.version }}
           BUILD_KIND: official
           BERD_RELEASE_CHANNEL: public
-          BERD_UPDATER_ENDPOINT: ${{ env.UPDATER_ENDPOINT }}
+          BERD_UPDATER_ENDPOINT: https://github.com/modl21/milan/releases/download/milan-desktop-latest/latest.json
           BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
@@ -111,10 +111,7 @@ jobs:
       VERSION: ${{ needs.resolve.outputs.version }}
       PLATFORM: linux-x86_64
       BERD_RELEASE_CHANNEL: public
-      BERD_UPDATER_ENDPOINT: ${{ env.UPDATER_ENDPOINT }}
-      BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
-      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
+      BERD_UPDATER_ENDPOINT: https://github.com/modl21/milan/releases/download/milan-desktop-latest/latest.json
       BERD_TAURI_CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
       NODE_OPTIONS: --max-old-space-size=4096
       CMAKE_DISABLE_FIND_PACKAGE_OpenSSL: "TRUE"
@@ -140,6 +137,8 @@ jobs:
             librsvg2-dev
 
       - name: Set up dependencies and build Linux packages
+        env:
+          BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
         run: |
           set -euo pipefail
           pnpm install --frozen-lockfile
@@ -161,6 +160,10 @@ jobs:
             --config src-tauri/tauri.release.conf.json
 
       - name: Package and sign Linux artifacts
+        env:
+          BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
         run: |
           set -euo pipefail
           bundle_dir="$BERD_TAURI_CARGO_TARGET_DIR/release/bundle"
@@ -193,10 +196,7 @@ jobs:
       VERSION: ${{ needs.resolve.outputs.version }}
       PLATFORM: windows-x86_64
       BERD_RELEASE_CHANNEL: public
-      BERD_UPDATER_ENDPOINT: ${{ env.UPDATER_ENDPOINT }}
-      BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
-      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
+      BERD_UPDATER_ENDPOINT: https://github.com/modl21/milan/releases/download/milan-desktop-latest/latest.json
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Check out tagged source
@@ -227,6 +227,8 @@ jobs:
 
       - name: Generate updater-enabled Tauri configuration
         shell: pwsh
+        env:
+          BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
         run: pnpm tauri:release:config
 
       - name: Build Windows NSIS installer
@@ -245,6 +247,10 @@ jobs:
 
       - name: Package and sign Windows updater archive
         shell: bash
+        env:
+          BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
         run: |
           set -euo pipefail
           INSTALLER_NAME="Milan_${VERSION}_${PLATFORM}-setup.exe"
@@ -287,7 +293,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.resolve.outputs.tag }}
           VERSION: ${{ needs.resolve.outputs.version }}
-          ROLLING_TAG: ${{ env.UPDATER_ROLLING_TAG }}
+          ROLLING_TAG: milan-desktop-latest
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
