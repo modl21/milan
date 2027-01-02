@@ -374,7 +374,8 @@ jobs:
               gh release create "$ROLLING_TAG" "$RUNNER_TEMP/latest.json" \
                 --title "Milan Latest Update Feed" \
                 --notes "Rolling Tauri updater manifest for Milan." \
-                --prerelease=false
+                --prerelease \
+                --latest=false
             else
               gh release upload "$ROLLING_TAG" "$RUNNER_TEMP/latest.json" --clobber
             fi
