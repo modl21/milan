@@ -3,9 +3,12 @@
     "goBack": "Go back"
   },
   "welcome": {
+    "eyebrow": "Milan × Venice.ai",
     "title": "Welcome to Milan.",
-    "subtitle": "Your place for doing.",
-    "getStarted": "Let’s go",
+    "subtitle": "Private AI on your desktop.",
+    "description": "Powered by Venice.ai. Paste your API key to chat with 450+ models and run local agents right on your machine.",
+    "getStarted": "Get started",
+    "privacyNote": "Analytics are off by default. Your conversations stay on your device.",
     "usageConsent": "Share anonymous usage data to help improve Milan.",
     "learnMore": "Learn more"
   },

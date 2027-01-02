@@ -12,10 +12,6 @@ const mockUpdateTelemetryEnabled = vi.hoisted(() =>
   vi.fn(async () => undefined),
 );
 
-vi.mock("@/features/projects/artifact/ProjectArtifactPreview", () => ({
-  ProjectArtifactPreview: () => <div data-testid="project-cube" />,
-}));
-
 vi.mock("@/shared/telemetry/consent", () => ({
   updateTelemetryEnabled: mockUpdateTelemetryEnabled,
   telemetryConsentEnforced: () => false,
@@ -40,37 +36,22 @@ describe("OnboardingFlow", () => {
     resetOnboardingStoreForTests();
   });
 
-  it("completes first-run onboarding directly from the landing page", async () => {
+  it("completes first-run onboarding directly from the Milan welcome screen with telemetry disabled", async () => {
     renderFlow();
 
-    await userEvent.click(screen.getByRole("button", { name: "Let’s go" }));
-
-    expect(getOnboardingSnapshot()).toMatchObject({
-      lifecycle: "completed",
-      step: "complete",
-    });
-    expect(
-      screen.queryByRole("heading", {
-        name: "What type of work will you use Milan for?",
-      }),
-    ).not.toBeInTheDocument();
-    expect(mockUpdateTelemetryEnabled).toHaveBeenCalledWith(true);
-  });
-
-  it("records an explicit usage-data opt-out before completing", async () => {
-    renderFlow();
-    const user = userEvent.setup();
-
-    await user.click(
-      screen.getByRole("checkbox", { name: /share anonymous usage data/i }),
-    );
-    await user.click(screen.getByRole("button", { name: "Let’s go" }));
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Get started" }));
 
     expect(getOnboardingSnapshot()).toMatchObject({
       lifecycle: "completed",
       step: "complete",
       shareUsageData: false,
     });
+    expect(
+      screen.queryByRole("heading", {
+        name: "What type of work will you use Milan for?",
+      }),
+    ).not.toBeInTheDocument();
     expect(mockUpdateTelemetryEnabled).toHaveBeenCalledWith(false);
   });
 });
