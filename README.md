@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="src-tauri/icons/128x128@2x.png" alt="Milan app icon" width="128" height="128" />
+
 # Milan
 
 **A native desktop workshop for [Venice.ai](https://venice.ai).**
@@ -8,7 +10,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Platform: macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple_Silicon-black?logo=apple)](https://github.com/modl21/milan/releases)
-[![Provider: Venice.ai](https://img.shields.io/badge/Provider-Venice.ai-111111)](https://venice.ai)
+[![Provider: Venice.ai](https://img.shields.io/badge/Provider-Venice.ai-0E1217)](https://venice.ai)
 [![Releases: PGP Signed](https://img.shields.io/badge/Releases-PGP_Signed-2e7d32)](KEYS.asc)
 
 </div>
