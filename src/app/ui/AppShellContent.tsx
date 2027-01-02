@@ -208,9 +208,7 @@ export function AppShellContent({
     ? () => onNavigateAutomations({ surface: "overview" })
     : undefined;
   const setupRequiredContent = homeProviderSetupRequired ? (
-    <div className="flex h-full w-full items-center justify-center p-6">
-      <ProviderSetupRequired />
-    </div>
+    <ProviderSetupRequired />
   ) : null;
   const homeContent = setupRequiredContent ?? (
     <HomeView
