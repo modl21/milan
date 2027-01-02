@@ -1,4 +1,4 @@
-name: Milan macOS Release
+name: Milan Release
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing v<semver> tag to build and publish (e.g. v0.6.6)
+        description: Existing v<semver> tag to build and publish (e.g. v0.7.2)
         required: true
         type: string
 
@@ -15,14 +15,20 @@ permissions:
   contents: write
 
 concurrency:
-  group: milan-macos-release-${{ inputs.tag || github.ref_name }}
+  group: milan-release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
+env:
+  UPDATER_ROLLING_TAG: milan-desktop-latest
+  UPDATER_ENDPOINT: https://github.com/modl21/milan/releases/download/milan-desktop-latest/latest.json
+
 jobs:
-  build-macos:
-    name: Build and publish macOS arm64 DMG
-    runs-on: macos-latest
-    timeout-minutes: 240
+  resolve:
+    name: Resolve release metadata
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      version: ${{ steps.release.outputs.version }}
     steps:
       - name: Resolve release tag
         id: release
@@ -44,25 +50,32 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
 
+  build-macos:
+    name: Build macOS arm64 (DMG + updater)
+    needs: resolve
+    runs-on: macos-latest
+    timeout-minutes: 240
+    steps:
       - name: Check out tagged source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ steps.release.outputs.tag }}
+          ref: ${{ needs.resolve.outputs.tag }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Activate Hermit
         uses: cashapp/activate-hermit@cea9af7913204a965fd488637a8d1811bba2e616 # v1
 
-      - name: Build macOS arm64 app and DMG
+      - name: Build macOS arm64 app, DMG, and signed updater archive
         env:
-          VERSION: ${{ steps.release.outputs.version }}
+          VERSION: ${{ needs.resolve.outputs.version }}
           BUILD_KIND: official
-          BERD_RELEASE_CHANNEL: disabled
+          BERD_RELEASE_CHANNEL: public
+          BERD_UPDATER_ENDPOINT: ${{ env.UPDATER_ENDPOINT }}
+          BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
           NODE_OPTIONS: --max-old-space-size=4096
-          # GitHub's macos-latest runner ships OpenSSL 4, whose const-correct
-          # X509 API breaks llama.cpp's vendored cpp-httplib. Goose's embedded
-          # llama helper does not require OpenSSL.
           CMAKE_DISABLE_FIND_PACKAGE_OpenSSL: "TRUE"
         run: |
           set -euo pipefail
@@ -70,20 +83,217 @@ jobs:
           codesign --force --deep --sign - release/macos/Milan.app
           codesign --verify --deep --strict --verbose=2 release/macos/Milan.app
 
+          mkdir -p "$RUNNER_TEMP/out"
           DMG_NAME="Milan_${VERSION}_darwin-aarch64.dmg"
-          scripts/package-macos-dmg.sh release/macos/Milan.app "release/macos/${DMG_NAME}"
-          hdiutil verify "release/macos/${DMG_NAME}"
-          (cd release/macos && shasum -a 256 "${DMG_NAME}" > "${DMG_NAME}.sha256")
-          echo "dmg_name=${DMG_NAME}" >> "$GITHUB_ENV"
+          scripts/package-macos-dmg.sh release/macos/Milan.app "$RUNNER_TEMP/out/${DMG_NAME}"
+          hdiutil verify "$RUNNER_TEMP/out/${DMG_NAME}"
+          (cd "$RUNNER_TEMP/out" && shasum -a 256 "${DMG_NAME}" > "${DMG_NAME}.sha256")
 
-      - name: Publish macOS DMG to GitHub Release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ steps.release.outputs.tag }}
-          VERSION: ${{ steps.release.outputs.version }}
-          DMG_NAME: ${{ env.dmg_name }}
+          ARCHIVE_NAME="Milan_${VERSION}_darwin-aarch64.app.tar.gz"
+          COPYFILE_DISABLE=1 tar -czf "$RUNNER_TEMP/out/${ARCHIVE_NAME}" -C release/macos Milan.app
+          pnpm exec tauri signer sign "$RUNNER_TEMP/out/${ARCHIVE_NAME}"
+          [[ -s "$RUNNER_TEMP/out/${ARCHIVE_NAME}.sig" ]]
+          (cd "$RUNNER_TEMP/out" && shasum -a 256 "${ARCHIVE_NAME}" > "${ARCHIVE_NAME}.sha256")
+
+      - name: Upload macOS build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
+          path: ${{ runner.temp }}/out/*
+          if-no-files-found: error
+
+  build-linux:
+    name: Build Linux x86_64 (AppImage + deb + updater)
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      VERSION: ${{ needs.resolve.outputs.version }}
+      PLATFORM: linux-x86_64
+      BERD_RELEASE_CHANNEL: public
+      BERD_UPDATER_ENDPOINT: ${{ env.UPDATER_ENDPOINT }}
+      BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
+      BERD_TAURI_CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
+      NODE_OPTIONS: --max-old-space-size=4096
+      CMAKE_DISABLE_FIND_PACKAGE_OpenSSL: "TRUE"
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.resolve.outputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Activate Hermit
+        uses: cashapp/activate-hermit@cea9af7913204a965fd488637a8d1811bba2e616 # v1
+
+      - name: Install Linux Tauri packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev
+
+      - name: Set up dependencies and build Linux packages
         run: |
           set -euo pipefail
+          pnpm install --frozen-lockfile
+          GOOSE_BUILD_PROFILE=release just setup
+          pnpm tauri:release:config
+          tmp=$(mktemp)
+          jq --arg version "$VERSION" \
+            '.version = $version | del(.bundle.createUpdaterArtifacts)' \
+            src-tauri/tauri.release.conf.json > "$tmp"
+          mv "$tmp" src-tauri/tauri.release.conf.json
+          GOOSE_BUILD_PROFILE=release scripts/prepare-goose-sidecar.sh
+          CARGO_TARGET_DIR="$BERD_TAURI_CARGO_TARGET_DIR" scripts/prepare-berdctl-sidecar.sh x86_64-unknown-linux-gnu
+          scripts/prepare-catch-sidecar.sh x86_64-unknown-linux-gnu
+          CARGO_FEATURES="$(scripts/block-feature-gates.sh berdctl)"
+          BERD_APP_VERSION="$VERSION" \
+          VITE_APP_VERSION="$VERSION" \
+          VITE_UPDATER_ENABLED=true \
+          pnpm tauri build --bundles appimage,deb --features "$CARGO_FEATURES" \
+            --config src-tauri/tauri.release.conf.json
+
+      - name: Package and sign Linux artifacts
+        run: |
+          set -euo pipefail
+          bundle_dir="$BERD_TAURI_CARGO_TARGET_DIR/release/bundle"
+          built_appimage=$(find "$bundle_dir/appimage" -maxdepth 1 -type f -name '*.AppImage' -print -quit)
+          built_deb=$(find "$bundle_dir/deb" -maxdepth 1 -type f -name '*.deb' -print -quit)
+          : "${built_appimage:?Linux build produced no AppImage}"
+          : "${built_deb:?Linux build produced no deb}"
+          mkdir -p "$RUNNER_TEMP/out"
+          deb_name="Milan_${VERSION}_${PLATFORM}.deb"
+          cp "$built_deb" "$RUNNER_TEMP/out/$deb_name"
+          (cd "$RUNNER_TEMP/out" && shasum -a 256 "$deb_name" > "${deb_name}.sha256")
+          scripts/release/package-signed-updater-linux.sh \
+            --appimage "$built_appimage" \
+            --version "$VERSION" \
+            --output-dir "$RUNNER_TEMP/out"
+
+      - name: Upload Linux build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: ${{ runner.temp }}/out/*
+          if-no-files-found: error
+
+  build-windows:
+    name: Build Windows x86_64 (NSIS installer + updater)
+    needs: resolve
+    runs-on: windows-latest
+    timeout-minutes: 240
+    env:
+      VERSION: ${{ needs.resolve.outputs.version }}
+      PLATFORM: windows-x86_64
+      BERD_RELEASE_CHANNEL: public
+      BERD_UPDATER_ENDPOINT: ${{ env.UPDATER_ENDPOINT }}
+      BERD_UPDATER_PUBLIC_KEY: ${{ secrets.BERD_UPDATER_PUBLIC_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.resolve.outputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install just
+        uses: taiki-e/install-action@7f4eb899022d8fe70b20c4f3de697aa85c309026 # v2.85.11
+        with:
+          tool: just@1.48.0
+
+      - name: Install pinned Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24.10.0
+          package-manager-cache: false
+
+      - name: Install pinned pnpm
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          corepack enable
+          corepack prepare pnpm@10.33.0 --activate
+          if ((pnpm --version) -ne '10.33.0') { throw 'pnpm 10.33.0 was not activated' }
+
+      - name: Generate updater-enabled Tauri configuration
+        shell: pwsh
+        run: pnpm tauri:release:config
+
+      - name: Build Windows NSIS installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:BERD_APP_VERSION_OVERRIDE = $env:VERSION
+          $env:VITE_UPDATER_ENABLED = 'true'
+          just bundle-windows nsis
+          Import-Module "$env:GITHUB_WORKSPACE/scripts/windows/WindowsDev.psm1" -Force -DisableNameChecking
+          $targetDir = Get-TauriCargoTargetDir
+          $nsisDir = Join-Path $targetDir 'x86_64-pc-windows-msvc/release/bundle/nsis'
+          $installer = Get-ChildItem -LiteralPath $nsisDir -Filter '*-setup.exe' | Select-Object -First 1
+          if (-not $installer) { throw "Windows bundle produced no NSIS installer under $nsisDir" }
+          "BUILT_INSTALLER=$($installer.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Package and sign Windows updater archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          INSTALLER_NAME="Milan_${VERSION}_${PLATFORM}-setup.exe"
+          : "${BUILT_INSTALLER:?Windows build did not export BUILT_INSTALLER}"
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$BUILT_INSTALLER" "$RUNNER_TEMP/out/$INSTALLER_NAME"
+          scripts/release/package-signed-updater-windows.sh \
+            --installer "$RUNNER_TEMP/out/$INSTALLER_NAME" \
+            --version "$VERSION" \
+            --output-dir "$RUNNER_TEMP/out"
+
+      - name: Upload Windows build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: ${{ runner.temp }}/out/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release & update manifest
+    needs: [resolve, build-macos, build-linux, build-windows]
+    if: always() && needs.resolve.result == 'success' && (needs.build-macos.result == 'success' || needs.build-linux.result == 'success' || needs.build-windows.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.resolve.outputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/artifacts
+          merge-multiple: true
+
+      - name: Publish versioned GitHub Release & latest.json updater manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.resolve.outputs.tag }}
+          VERSION: ${{ needs.resolve.outputs.version }}
+          ROLLING_TAG: ${{ env.UPDATER_ROLLING_TAG }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          ASSETS_DIR="$RUNNER_TEMP/artifacts"
+          ls -la "$ASSETS_DIR"
+
           CHANGELOG_SECTION="$(awk -v tag="$TAG" '
             $0 ~ "^## \\[" tag "\\]" { in_section=1; next }
             in_section && /^## / { exit }
@@ -95,15 +305,15 @@ jobs:
 
           NOTES_FILE="$(mktemp)"
           cat > "$NOTES_FILE" <<EOF
-          ## Milan ${TAG} (macOS Apple Silicon)
+          ## Milan ${TAG}
 
           ### What's Changed
           ${CHANGELOG_SECTION}
 
-          ### Installing (unsigned build)
-          This release is ad-hoc signed (not notarized through Apple's Developer Program). After dragging **Milan.app** into \`/Applications\`, if macOS Gatekeeper blocks it on first launch:
-          1. Run in Terminal: \`xattr -cr /Applications/Milan.app\`
-          2. Or open **System Settings → Privacy & Security** and click **Open Anyway**.
+          ### Installing
+          - **macOS (Apple Silicon):** Download \`Milan_${VERSION}_darwin-aarch64.dmg\`, drag **Milan.app** into \`/Applications\`, and run \`xattr -cr /Applications/Milan.app\` (unsigned build).
+          - **Linux (x86_64):** Download \`Milan_${VERSION}_linux-x86_64.AppImage\` or \`Milan_${VERSION}_linux-x86_64.deb\`.
+          - **Windows (x86_64):** Download and run \`Milan_${VERSION}_windows-x86_64-setup.exe\`.
 
           ### Verifying this release (PGP)
           Releases are signed with the Milan Releases PGP key (\`7DD6E6D90F3F1DBA6C441F35437B1F2EBD0DE191\`, published in [\`KEYS.asc\`](https://github.com/modl21/milan/blob/main/KEYS.asc)):
@@ -112,23 +322,47 @@ jobs:
           gpg --verify SHA256SUMS.asc SHA256SUMS
           shasum -a 256 --ignore-missing -c SHA256SUMS
           \`\`\`
-
-          ### Checksum
-          \`\`\`
-          $(cat "release/macos/${DMG_NAME}.sha256")
-          \`\`\`
           EOF
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "Milan ${TAG}" --notes-file "$NOTES_FILE"
-            gh release upload "$TAG" \
-              "release/macos/${DMG_NAME}" \
-              "release/macos/${DMG_NAME}.sha256" \
-              --clobber
+            gh release upload "$TAG" "$ASSETS_DIR"/* --clobber
           else
-            gh release create "$TAG" \
-              "release/macos/${DMG_NAME}" \
-              "release/macos/${DMG_NAME}.sha256" \
+            gh release create "$TAG" "$ASSETS_DIR"/* \
               --title "Milan ${TAG}" \
               --notes-file "$NOTES_FILE"
+          fi
+
+          # Generate Tauri latest.json manifest for all built platforms and publish to milan-desktop-latest
+          MANIFEST_ARGS=()
+          for platform in darwin-aarch64 linux-x86_64 windows-x86_64; do
+            case "$platform" in
+              darwin-aarch64) archive="Milan_${VERSION}_darwin-aarch64.app.tar.gz" ;;
+              linux-x86_64)   archive="Milan_${VERSION}_linux-x86_64.AppImage" ;;
+              windows-x86_64) archive="Milan_${VERSION}_windows-x86_64-setup.exe" ;;
+            esac
+            if [[ -s "$ASSETS_DIR/${archive}.sig" ]]; then
+              MANIFEST_ARGS+=(
+                "$platform"
+                "$ASSETS_DIR/${archive}.sig"
+                "https://github.com/${REPO}/releases/download/${TAG}/${archive}"
+              )
+            fi
+          done
+
+          if [[ "${#MANIFEST_ARGS[@]}" -gt 0 ]]; then
+            scripts/release/generate-latest-json.sh \
+              "$VERSION" \
+              "Milan ${TAG}" \
+              "${MANIFEST_ARGS[@]}" > "$RUNNER_TEMP/latest.json"
+            cat "$RUNNER_TEMP/latest.json"
+
+            if ! gh release view "$ROLLING_TAG" >/dev/null 2>&1; then
+              gh release create "$ROLLING_TAG" "$RUNNER_TEMP/latest.json" \
+                --title "Milan Latest Update Feed" \
+                --notes "Rolling Tauri updater manifest for Milan." \
+                --prerelease=false
+            else
+              gh release upload "$ROLLING_TAG" "$RUNNER_TEMP/latest.json" --clobber
+            fi
           fi

@@ -7,28 +7,31 @@
 **A native desktop app for [Venice.ai](https://venice.ai).**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Platform: macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple_Silicon-black?logo=apple)](https://github.com/modl21/milan/releases)
+[![Platforms: macOS | Linux | Windows](https://img.shields.io/badge/Platforms-macOS_%7C_Linux_%7C_Windows-black)](https://github.com/modl21/milan/releases)
 [![Provider: Venice.ai](https://img.shields.io/badge/Provider-Venice.ai-0E1217)](https://venice.ai)
 [![Releases: PGP Signed](https://img.shields.io/badge/Releases-PGP_Signed-2e7d32)](KEYS.asc)
 
 </div>
 
-Milan is a native macOS desktop app built around [Venice.ai](https://venice.ai). Paste your Venice API key on first launch and start chatting with 450+ Venice models right away, with full local agent tools powered by [Goose](https://github.com/aaif-goose/goose).
+Milan is a native desktop app built around [Venice.ai](https://venice.ai) for macOS, Linux, and Windows. Paste your Venice API key on first launch and start chatting with 450+ Venice models right away, with full local agent tools powered by [Goose](https://github.com/aaif-goose/goose).
 
 If you also use Claude Code, Codex, Copilot, Cursor Agent, Amp, or Pi, you can connect those in **Settings > AI Providers**.
 
 ## What you get
 
 - **Venice.ai out of the box:** One API key field on first launch. Milan pulls your available Venice models automatically.
-- **Native macOS app:** Built with Tauri 2 and React 19 so it stays fast and light on your machine.
+- **Native desktop app:** Built with Tauri 2 and React 19 for macOS (Apple Silicon), Linux, and Windows so it stays fast and light on your machine.
 - **Local agents and tools:** Backed by the upstream Goose runtime (`goose serve`) so agents can work directly with your files, repos, and skills.
-- **Open source and verifiable:** Licensed under Apache 2.0, with PGP signed release checksums on every release.
+- **Private and verifiable:** Analytics are off by default, licensed under Apache 2.0, with PGP signed release checksums and built in updates from this repo.
 
-## Install (macOS Apple Silicon)
+## Install
 
-1. Grab the latest `.dmg` from [**Releases**](https://github.com/modl21/milan/releases).
-2. Open the DMG and drag **Milan.app** into `/Applications`.
-3. Milan is not notarized through Apple's Developer Program, so macOS Gatekeeper will block it until you clear quarantine:
+Download the installer for your platform from [**Releases**](https://github.com/modl21/milan/releases):
+
+### macOS (Apple Silicon)
+
+1. Download `Milan_<version>_darwin-aarch64.dmg`, open it, and drag **Milan.app** into `/Applications`.
+2. Milan is not notarized through Apple's Developer Program, so macOS Gatekeeper will block it until you clear quarantine:
 
 ```bash
 xattr -cr /Applications/Milan.app
@@ -36,9 +39,16 @@ xattr -cr /Applications/Milan.app
 
 Or open **System Settings > Privacy & Security** and click **Open Anyway**.
 
-4. Open Milan and paste your Venice API key. If you do not have one yet, you can create an account at [venice.ai](https://venice.ai).
+### Linux (x86_64)
 
-Linux and Windows builds are planned once macOS is solid.
+- **AppImage:** Download `Milan_<version>_linux-x86_64.AppImage`, make it executable (`chmod +x`), and run it.
+- **Debian / Ubuntu:** Download `Milan_<version>_linux-x86_64.deb` and install with `sudo apt install ./Milan_<version>_linux-x86_64.deb`.
+
+### Windows (x86_64)
+
+Download and run `Milan_<version>_windows-x86_64-setup.exe`. Because the installer is unsigned, Windows SmartScreen may ask you to click **More info > Run anyway**.
+
+Once installed, open Milan and paste your Venice API key. If you do not have one yet, you can create an account at [venice.ai](https://venice.ai).
 
 ## Verify releases (PGP)
 
