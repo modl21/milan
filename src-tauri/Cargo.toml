@@ -1,6 +1,6 @@
 [package]
 name = "Milan"
-version = "0.7.1"
+version = "0.7.2"
 description = "Milan desktop app"
 authors = ["Block, Inc."]
 edition = "2021"

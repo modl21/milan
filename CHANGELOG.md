@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.7.2](https://github.com/modl21/milan/releases/tag/v0.7.2) - 2027-01-01
+
+- **Multi-Platform Releases & Milan Auto-Updater:** Added Linux (`x86_64` `.AppImage` and `.deb`) and Windows (`x86_64` NSIS `.exe`) builds alongside macOS Apple Silicon, and enabled in-app update checks pointing to `modl21/milan` (`milan-desktop-latest/latest.json`).
+- **Privacy & Identity Isolation:** Removed the first-run analytics opt-in checkbox and defaulted telemetry off, stripped Block's `otel.berd.xyz` domains from the WebView CSP, and switched the bundle identifier (`io.github.modl21.milan`) and deep-link scheme (`milan://`) off Block's `xyz.block.berd`.
+- **Milan × Venice.ai Polish:** Rebranded the first-launch Welcome screen and Venice API key gate with Milan's Gothic-arch backdrop, defaulted fresh installs to Dark Mode, added a one-click **Get API key** link, live connected model count, and **Disconnect** button on the Venice card, updated the Onboarding Tour to feature Venice.ai, and cleaned up leftover Goose copy.
+
 ## [v0.7.1](https://github.com/modl21/milan/releases/tag/v0.7.1) - 2027-01-01
 
 - **Medieval Classical Milan Icon & Loaders:** Redesigned the Milan app icon, Liquid Glass bundle, silhouette mask, and animated loaders with a Duomo di Milano–inspired carved Gothic-arch "M" facade, fluted pillars, and spinning rose quatrefoil.
