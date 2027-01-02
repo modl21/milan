@@ -16,13 +16,10 @@ import {
   useSpring,
   type MotionValue,
 } from "motion/react";
-import { selectAvatarImageUrl } from "@/shared/api/artifacts";
 import { useHomePinLabelsPreference } from "@/features/home/lib/homePinLabelPreference";
-import { useArtifacts } from "@/shared/hooks/useArtifacts";
-import { useAvatarMedia } from "@/shared/hooks/useAvatarSrc";
 import { cn } from "@/shared/lib/cn";
-import { AvatarMedia } from "@/shared/ui/avatar-media";
 import { Button } from "@/shared/ui/button";
+import { BerdIcon } from "@/shared/ui/icons/BerdIcon";
 import { useAgentStore } from "@/features/agents/stores/agentStore";
 import { findBerdyPersonaId } from "@/features/onboarding/berdyAgent";
 import type { WidgetRenderProps } from "./types";
@@ -175,10 +172,6 @@ const BerdyContent = memo(function BerdyContent({
   const personas = useAgentStore((state) => state.personas);
   const personasLoading = useAgentStore((state) => state.personasLoading);
   const berdyPersonaId = findBerdyPersonaId(personas);
-  const gloopyPoster = useArtifacts({
-    select: (artifacts) => selectAvatarImageUrl(artifacts, "gloopies-22"),
-  });
-  const gloopyMedia = useAvatarMedia("app-avatar:gloopies-22");
   const start = useWidgetActivationGuard(shouldIgnoreActivation, () => {
     onStartOnboardingTour?.(() => {
       onUpdateState({ welcomeDismissed: true });
@@ -234,7 +227,7 @@ const BerdyContent = memo(function BerdyContent({
         <button
           type="button"
           data-onboarding-tour-avatar=""
-          className="pointer-events-auto relative z-10 size-full cursor-pointer overflow-visible border-0 bg-transparent p-0 drop-shadow-[0_12px_12px_rgba(0,0,0,0.05)] outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default"
+          className="pointer-events-auto relative z-10 flex size-full cursor-pointer items-center justify-center overflow-visible rounded-full border border-border bg-card p-7 text-foreground shadow-md outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default"
           aria-label={t("onboarding.callout.openHelp")}
           disabled={
             !welcomeDismissed ||
@@ -244,24 +237,7 @@ const BerdyContent = memo(function BerdyContent({
           }
           onClick={activateBerdy}
         >
-          {gloopyMedia ? (
-            <AvatarMedia
-              media={gloopyMedia}
-              poster={gloopyPoster.data}
-              alt={t("onboarding.callout.avatarAlt")}
-              loadingStrategy="eager"
-              playbackMode="occasional"
-              className="size-full object-contain"
-            />
-          ) : gloopyPoster.data ? (
-            <img
-              src={gloopyPoster.data}
-              alt={t("onboarding.callout.avatarAlt")}
-              className="size-full object-contain"
-            />
-          ) : (
-            <div className="size-full rounded-full bg-accent/60" />
-          )}
+          <BerdIcon className="size-full" />
         </button>
         <span
           aria-hidden="true"

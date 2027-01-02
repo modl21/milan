@@ -265,9 +265,9 @@ export function ProvidersSettings({
       <section className="mb-8">
         <VeniceApiKeyForm
           variant="hero"
+          initialConnected={veniceConnected}
           onConnected={(providerId) => {
             handleProviderConnected(providerId);
-            void refreshCustomProviders();
           }}
         />
       </section>

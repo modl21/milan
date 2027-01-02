@@ -12,37 +12,17 @@ import { useAgentStore } from "@/features/agents/stores/agentStore";
 import type { WidgetRenderProps } from "./types";
 import { OnboardingTourWidget } from "./OnboardingTourWidget";
 
-vi.mock("@/shared/hooks/useArtifacts", () => ({
-  useArtifacts: () => ({ data: null }),
-}));
+const berdIconRenderMock = vi.hoisted(() => vi.fn());
 
-vi.mock("@/shared/hooks/useAvatarSrc", () => ({
-  useAvatarMedia: () => ({
-    src: "asset://localhost/gloopies-22.webm",
-    mediaType: "video",
-  }),
-}));
-
-const avatarMediaRenderMock = vi.hoisted(() => vi.fn());
-
-vi.mock("@/shared/ui/avatar-media", () => ({
-  AvatarMedia: ({
-    alt,
-    loadingStrategy,
-    playbackMode,
-  }: {
-    alt: string;
-    loadingStrategy: string;
-    playbackMode: string;
-  }) => {
-    avatarMediaRenderMock();
+vi.mock("@/shared/ui/icons/BerdIcon", () => ({
+  BerdIcon: ({ className }: { className?: string }) => {
+    berdIconRenderMock();
     return (
       <div
         role="img"
-        aria-label={alt}
+        aria-label="Milan"
         data-testid="animated-berdy"
-        data-loading-strategy={loadingStrategy}
-        data-playback-mode={playbackMode}
+        className={className}
       />
     );
   },
@@ -62,7 +42,7 @@ const baseProps: WidgetRenderProps = {
 describe("OnboardingTourWidget", () => {
   beforeEach(() => {
     localStorage.clear();
-    avatarMediaRenderMock.mockClear();
+    berdIconRenderMock.mockClear();
     useAgentStore.setState({
       personas: [
         {
@@ -82,23 +62,16 @@ describe("OnboardingTourWidget", () => {
     });
   });
 
-  it("uses 14px type and grows a gloopy bubble from the avatar", () => {
+  it("renders the Milan emblem and grows a welcome bubble from the avatar", () => {
     render(<OnboardingTourWidget {...baseProps} />);
 
-    expect(screen.getByTestId("animated-berdy")).toHaveAttribute(
-      "data-loading-strategy",
-      "eager",
-    );
-    expect(screen.getByTestId("animated-berdy")).toHaveAttribute(
-      "data-playback-mode",
-      "occasional",
-    );
+    expect(screen.getByRole("img", { name: "Milan" })).toBeInTheDocument();
     expect(document.querySelector("[data-onboarding-tour-avatar]")).toHaveClass(
       "overflow-visible",
-      "drop-shadow-[0_12px_12px_rgba(0,0,0,0.05)]",
+      "rounded-full",
     );
     expect(screen.getByTestId("onboarding-tour-hover-label")).toHaveTextContent(
-      "Berdy",
+      "Milan",
     );
     expect(screen.getByTestId("onboarding-tour-hover-label")).toHaveClass(
       "opacity-0",
@@ -115,7 +88,7 @@ describe("OnboardingTourWidget", () => {
       "translate-y-2",
     );
     const bubble = screen
-      .getByText("Welcome!")
+      .getByText("Welcome to Milan")
       .closest("[data-onboarding-tour-bubble]");
 
     expect(bubble).toHaveClass("absolute", "bottom-24", "left-36", "text-sm");
@@ -146,7 +119,7 @@ describe("OnboardingTourWidget", () => {
       "drop-shadow-[0_12px_18px_rgba(0,0,0,0.14)]",
       "dark:drop-shadow-[0_12px_18px_rgba(0,0,0,0.32)]",
     );
-    expect(screen.getByText("Welcome!")).toHaveClass("pr-5");
+    expect(screen.getByText("Welcome to Milan")).toHaveClass("pr-5");
     expect(
       bubble?.querySelector(".onboarding-tour-bubble-content"),
     ).not.toHaveClass("pr-10");
@@ -169,7 +142,7 @@ describe("OnboardingTourWidget", () => {
     render(<OnboardingTourWidget {...baseProps} />);
 
     const label = screen.getByTestId("onboarding-tour-hover-label");
-    expect(label).toHaveTextContent("Berdy");
+    expect(label).toHaveTextContent("Milan");
     expect(label).toHaveClass("opacity-100");
     expect(label).not.toHaveClass("opacity-0", "group-hover:opacity-100");
   });
@@ -194,7 +167,7 @@ describe("OnboardingTourWidget", () => {
     expect(onStartOnboardingTour).toHaveBeenCalledOnce();
     expect(onUpdateState).not.toHaveBeenCalled();
     expect(onRemoveWidget).not.toHaveBeenCalled();
-    expect(screen.getByText("Welcome!")).toBeInTheDocument();
+    expect(screen.getByText("Welcome to Milan")).toBeInTheDocument();
 
     const completeTour = onStartOnboardingTour.mock.calls[0]?.[0];
     act(() => completeTour?.());
@@ -216,10 +189,10 @@ describe("OnboardingTourWidget", () => {
       />,
     );
 
-    expect(screen.queryByText("Welcome!")).not.toBeInTheDocument();
+    expect(screen.queryByText("Welcome to Milan")).not.toBeInTheDocument();
     expect(screen.getByTestId("animated-berdy")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Ask Berdy" }));
+    await user.click(screen.getByRole("button", { name: "Ask Milan" }));
 
     expect(onTagAgentInComposer).toHaveBeenCalledOnce();
     expect(onTagAgentInComposer).toHaveBeenCalledWith(
@@ -235,7 +208,7 @@ describe("OnboardingTourWidget", () => {
         canvasDragPosition={{ x: 0, y: 0 }}
       />,
     );
-    expect(avatarMediaRenderMock).toHaveBeenCalledOnce();
+    expect(berdIconRenderMock).toHaveBeenCalledOnce();
 
     rerender(
       <OnboardingTourWidget
@@ -250,7 +223,7 @@ describe("OnboardingTourWidget", () => {
       />,
     );
 
-    expect(avatarMediaRenderMock).toHaveBeenCalledOnce();
+    expect(berdIconRenderMock).toHaveBeenCalledOnce();
   });
 
   it("keeps Berdy disabled while personas are loading", () => {
@@ -265,7 +238,7 @@ describe("OnboardingTourWidget", () => {
       />,
     );
 
-    expect(screen.getByRole("button", { name: "Ask Berdy" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Ask Milan" })).toBeDisabled();
 
     act(() => {
       useAgentStore.setState({
@@ -297,7 +270,7 @@ describe("OnboardingTourWidget", () => {
       />,
     );
 
-    expect(screen.getByRole("button", { name: "Ask Berdy" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Ask Milan" })).toBeEnabled();
   });
 
   it("repairs a missing Berdy persona before tagging it", async () => {
@@ -318,7 +291,7 @@ describe("OnboardingTourWidget", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Ask Berdy" }));
+    await user.click(screen.getByRole("button", { name: "Ask Milan" }));
 
     expect(onResolveBerdyAgent).toHaveBeenCalledOnce();
     await waitFor(() => {
@@ -349,7 +322,7 @@ describe("OnboardingTourWidget", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Ask Berdy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ask Milan" }));
     unmount();
     await act(async () => resolveBerdy("late-berdy"));
 
@@ -379,12 +352,12 @@ describe("OnboardingTourWidget", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Ask Berdy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ask Milan" }));
     rerender(<OnboardingTourWidget {...baseProps} />);
     await act(async () => resolveBerdy("late-berdy"));
 
     expect(onTagAgentInComposer).not.toHaveBeenCalled();
-    expect(screen.getByText("Welcome!")).toBeInTheDocument();
+    expect(screen.getByText("Welcome to Milan")).toBeInTheDocument();
   });
 
   it("contains a rejected Berdy repair and enables retry", async () => {
@@ -411,7 +384,7 @@ describe("OnboardingTourWidget", () => {
       />,
     );
 
-    const berdyButton = screen.getByRole("button", { name: "Ask Berdy" });
+    const berdyButton = screen.getByRole("button", { name: "Ask Milan" });
     await user.click(berdyButton);
     await waitFor(() => expect(berdyButton).toBeEnabled());
     expect(onTagAgentInComposer).not.toHaveBeenCalled();
@@ -436,7 +409,7 @@ describe("OnboardingTourWidget", () => {
       />,
     );
 
-    expect(screen.getByRole("button", { name: "Ask Berdy" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Ask Milan" })).toBeDisabled();
   });
 
   it("dismisses only the welcome tooltip from its close control", async () => {
@@ -471,7 +444,7 @@ describe("OnboardingTourWidget", () => {
     );
 
     await waitFor(() => {
-      expect(screen.queryByText("Welcome!")).not.toBeInTheDocument();
+      expect(screen.queryByText("Welcome to Milan")).not.toBeInTheDocument();
     });
     expect(screen.getByTestId("animated-berdy")).toBeInTheDocument();
   });

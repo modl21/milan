@@ -25,21 +25,27 @@ import { Spinner } from "@/shared/ui/spinner";
 
 interface VeniceApiKeyFormProps {
   onConnected?: (providerId: string) => void;
+  initialConnected?: boolean;
   variant?: "card" | "hero" | "inline";
 }
 
 export function VeniceApiKeyForm({
   onConnected,
+  initialConnected,
   variant = "card",
 }: VeniceApiKeyFormProps) {
   const { t } = useTranslation("settings");
   const [apiKey, setApiKey] = useState("");
-  const [connected, setConnected] = useState(false);
+  const [connected, setConnected] = useState(Boolean(initialConnected));
   const [justConnected, setJustConnected] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (initialConnected !== undefined) {
+      setConnected(initialConnected);
+      return;
+    }
     let cancelled = false;
     void checkAllProviderStatus({ coalesce: true })
       .then((statuses) => {
@@ -56,7 +62,7 @@ export function VeniceApiKeyForm({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [initialConnected]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

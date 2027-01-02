@@ -644,6 +644,55 @@ export function WidgetCanvas({
       onWheel={handleCanvasWheel}
       className="relative h-full w-full overflow-hidden bg-dot-grid select-none touch-none"
     >
+      {/* Subtle Milan architectural Gothic-arch & rose-window canvas backdrop */}
+      <svg
+        aria-hidden="true"
+        data-milan-canvas-backdrop="true"
+        viewBox="0 0 1200 800"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 size-full text-foreground opacity-[0.045] dark:opacity-[0.06]"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          cx="600"
+          cy="400"
+          r="340"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <circle
+          cx="600"
+          cy="400"
+          r="292"
+          stroke="currentColor"
+          strokeWidth="0.75"
+          strokeDasharray="6 10"
+        />
+        <circle
+          cx="600"
+          cy="400"
+          r="220"
+          stroke="currentColor"
+          strokeWidth="0.75"
+        />
+        <path
+          d="M360 760 V360 C360 220 465 130 600 72 C735 130 840 220 840 360 V760"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M410 760 V376 C410 258 494 180 600 132 C706 180 790 258 790 376 V760"
+          stroke="currentColor"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M460 760 V420 C460 355 505 310 558 292 C585 304 596 334 600 372 C604 334 615 304 642 292 C695 310 740 355 740 420 V760"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <path d="M600 42 L614 82 L600 112 L586 82 Z" fill="currentColor" />
+      </svg>
       <div className="absolute left-0 top-0 size-0">
         {renderedInstances.map((instance) => {
           const catalogEntry = HOME_WIDGET_CATALOG_BY_ID[instance.type];
