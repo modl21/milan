@@ -107,4 +107,15 @@ describe("VeniceApiKeyForm", () => {
 
     expect(mocks.openUrl).toHaveBeenCalledWith("https://venice.ai");
   });
+
+  it("opens the Venice API key creation page in one click", async () => {
+    const user = userEvent.setup();
+    render(<VeniceApiKeyForm />);
+
+    await user.click(screen.getByRole("button", { name: "Get API key" }));
+
+    expect(mocks.openUrl).toHaveBeenCalledWith(
+      "https://venice.ai/settings/api?create_key=true",
+    );
+  });
 });

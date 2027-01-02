@@ -10,6 +10,7 @@ import { saveDefaultProviderSelection } from "@/features/providers/defaultProvid
 import {
   VENICE_ACCOUNT_URL,
   VENICE_API_KEY_FIELD,
+  VENICE_API_KEY_URL,
   VENICE_PROVIDER_CATALOG_ENTRY,
   VENICE_PROVIDER_ID,
 } from "@/features/providers/lib/veniceProvider";
@@ -206,9 +207,19 @@ export function VeniceApiKeyForm({
 
       <form className="space-y-3 text-left" onSubmit={handleSubmit}>
         <div className="space-y-1.5">
-          <Label htmlFor={`venice-api-key-${variant}`}>
-            {t("providers.venice.apiKeyLabel")}
-          </Label>
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor={`venice-api-key-${variant}`}>
+              {t("providers.venice.apiKeyLabel")}
+            </Label>
+            <Button
+              type="button"
+              variant="link"
+              className="h-auto p-0 text-xs"
+              onClick={() => void openUrl(VENICE_API_KEY_URL)}
+            >
+              {t("providers.venice.getApiKey")}
+            </Button>
+          </div>
           <Input
             id={`venice-api-key-${variant}`}
             type="password"

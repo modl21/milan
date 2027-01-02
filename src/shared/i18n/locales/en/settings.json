@@ -732,6 +732,7 @@
         "connectFailed": "Couldn't connect Venice.ai. Check your API key and try again."
       },
       "eyebrow": "Model provider",
+      "getApiKey": "Get API key",
       "notConnectedBadge": "Not connected",
       "title": "Connect Venice.ai",
       "updateKey": "Update API key"

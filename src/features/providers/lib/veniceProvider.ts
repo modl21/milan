@@ -6,6 +6,8 @@ export const VENICE_API_KEY_FIELD = "VENICE_API_KEY";
 export const VENICE_PROVIDER_DISPLAY_NAME = "Venice.ai";
 export const VENICE_API_URL = "https://api.venice.ai/api/v1";
 export const VENICE_ACCOUNT_URL = "https://venice.ai";
+export const VENICE_API_KEY_URL =
+  "https://venice.ai/settings/api?create_key=true";
 
 export const VENICE_PROVIDER_CATALOG_ENTRY: ProviderCatalogEntry = {
   id: VENICE_PROVIDER_ID,
