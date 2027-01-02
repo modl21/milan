@@ -524,7 +524,7 @@
     "agents": {
       "applyUpdates": "Update",
       "collapseLabel": "Collapse {{name}} details",
-      "description": "Connect a model provider to use Goose, or connect another agent harness.",
+      "description": "Connect Venice.ai as your primary model provider, or optionally connect external agent harnesses.",
       "errors": {
         "genericSetupFailure": "Setup hit a snag.",
         "installStart": "Couldn’t start installation",
@@ -667,7 +667,7 @@
       "checkingStatus": "Checking provider status...",
       "configured": "Configured",
       "connectPrompt": "Connect a model provider",
-      "description": "Goose requires an AI model to run.",
+      "description": "Connect your Venice.ai API key to power Milan.",
       "details": {
         "configuredUrl": "Configured URL"
       },
@@ -724,12 +724,17 @@
       "connect": "Connect Venice.ai",
       "connected": "Venice.ai is connected.",
       "connectedBadge": "Connected",
+      "connectedBadgeWithCount": "Connected · {{count}} models",
       "connectedConfirmation": "Venice.ai connected! Your Venice models are ready to use.",
       "connecting": "Connecting...",
       "createAccount": "Don't have a Venice account? Create one",
+      "disconnect": "Disconnect",
+      "disconnectedConfirmation": "Venice.ai disconnected.",
+      "disconnecting": "Disconnecting...",
       "errors": {
         "apiKeyRequired": "Enter your Venice API key.",
-        "connectFailed": "Couldn't connect Venice.ai. Check your API key and try again."
+        "connectFailed": "Couldn't connect Venice.ai. Check your API key and try again.",
+        "disconnectFailed": "Couldn't disconnect Venice.ai. Try again."
       },
       "eyebrow": "Model provider",
       "getApiKey": "Get API key",

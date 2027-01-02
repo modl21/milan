@@ -200,14 +200,15 @@ export function ProvidersSettings({
     [configuredIds, catalogEntries, runtimeManagedIds],
   );
 
-  const [veniceConnectedOverride, setVeniceConnectedOverride] = useState(false);
+  const [veniceConnectedOverride, setVeniceConnectedOverride] = useState<
+    boolean | null
+  >(null);
   const activeCustomProviders = customProviders.filter(
     (provider) => provider.configured,
   );
   const veniceConnected =
-    veniceConnectedOverride ||
-    configuredIds.has(VENICE_PROVIDER_ID) ||
-    activeCustomProviders.length > 0;
+    veniceConnectedOverride ??
+    (configuredIds.has(VENICE_PROVIDER_ID) || activeCustomProviders.length > 0);
   const modelProviderStatusLoading = credentialStatusLoading;
   const showSetupDetourReturn =
     Boolean(onReturnToAgentDraft) && Boolean(setupDetourReadyProviderId);
@@ -268,6 +269,9 @@ export function ProvidersSettings({
           initialConnected={veniceConnected}
           onConnected={(providerId) => {
             handleProviderConnected(providerId);
+          }}
+          onDisconnected={() => {
+            setVeniceConnectedOverride(false);
           }}
         />
       </section>

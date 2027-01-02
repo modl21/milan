@@ -60,9 +60,9 @@
           "visual": "A preview of the Milan home canvas"
         },
         "2": {
-          "title": "All your AI providers in one place",
-          "body": "Whichever provider you use, you can chat with it here. Connect more than one and switch between them anytime, even mid-chat.",
-          "visual": "A collection of AI provider icons"
+          "title": "Powered by Venice.ai",
+          "body": "Paste your Venice API key to chat with 450+ private models, or optionally connect Claude Code, Codex, and other agent harnesses in Settings.",
+          "visual": "Venice.ai and optional agent harness icons"
         },
         "3": {
           "title": "Ask Milan anything",

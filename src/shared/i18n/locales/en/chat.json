@@ -451,7 +451,7 @@
     "create": "Create agent...",
     "clearActive": "Clear active assistant",
     "removeSelected": "Remove {{agent}} agent",
-    "defaultDescription": "No agent selected - chat directly with Goose"
+    "defaultDescription": "No agent selected - chat directly with Milan"
   },
   "skill": {
     "clearSelected": "Remove {{skill}} skill"

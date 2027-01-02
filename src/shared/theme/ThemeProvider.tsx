@@ -122,7 +122,7 @@ function readInitialThemeMode(): ThemeMode {
     return storedThemeMode;
   }
 
-  return "system";
+  return "dark";
 }
 
 function applyPrimaryOverride(color: string | null) {

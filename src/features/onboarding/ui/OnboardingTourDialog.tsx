@@ -25,9 +25,9 @@ import {
   AmpIcon,
   ClaudeIcon,
   CodexIcon,
-  GoogleGeminiIcon,
-  OpenAIIcon,
+  CursorIcon,
 } from "@/shared/ui/icons/ProviderIcons";
+import { BerdIcon } from "@/shared/ui/icons/BerdIcon";
 
 const TOUR_STEP_COUNT = 5;
 const PROVIDER_EASE = [0.16, 1, 0.3, 1] as const;
@@ -313,19 +313,22 @@ function ChatPreview() {
 function ProviderPreview() {
   const shouldReduceMotion = useReducedMotion();
   const providers = [
-    { id: "openai", label: "OpenAI", Icon: OpenAIIcon },
-    { id: "claude", label: "Claude", Icon: ClaudeIcon },
-    { id: "codex", label: "Codex", Icon: CodexIcon },
-    { id: "gemini", label: "Gemini", Icon: GoogleGeminiIcon },
-    { id: "amp", label: "Amp", Icon: AmpIcon },
+    { id: "venice", label: "Venice.ai", Icon: BerdIcon, featured: true },
+    { id: "claude", label: "Claude", Icon: ClaudeIcon, featured: false },
+    { id: "codex", label: "Codex", Icon: CodexIcon, featured: false },
+    { id: "cursor", label: "Cursor", Icon: CursorIcon, featured: false },
+    { id: "amp", label: "Amp", Icon: AmpIcon, featured: false },
   ];
   return (
     <div className="absolute left-1/2 top-0 z-10 flex h-full w-max -translate-x-1/2 items-center gap-6">
-      {providers.map(({ id, label, Icon }, index) => (
+      {providers.map(({ id, label, Icon, featured }, index) => (
         <motion.div
           key={id}
           data-onboarding-tour-provider=""
-          className="flex size-24 shrink-0 items-center justify-center rounded-2xl bg-background shadow-sm"
+          className={cn(
+            "flex size-24 shrink-0 items-center justify-center rounded-2xl bg-background shadow-sm",
+            featured && "border border-border ring-2 ring-ring/40",
+          )}
           initial={shouldReduceMotion ? false : { opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={
@@ -338,7 +341,7 @@ function ProviderPreview() {
                 }
           }
         >
-          <Icon className="size-12" />
+          <Icon className="size-12 text-foreground" />
           <span className="sr-only">{label}</span>
         </motion.div>
       ))}

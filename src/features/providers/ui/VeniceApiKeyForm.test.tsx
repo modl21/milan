@@ -5,6 +5,7 @@ import { VeniceApiKeyForm } from "./VeniceApiKeyForm";
 
 const mocks = vi.hoisted(() => ({
   checkAllProviderStatus: vi.fn(),
+  deleteProviderConfig: vi.fn(),
   saveProviderConfig: vi.fn(),
   saveDefaultProviderSelection: vi.fn(),
   openUrl: vi.fn(),
@@ -18,6 +19,7 @@ vi.mock("@/features/providers/api/credentials", async (importOriginal) => {
   return {
     ...actual,
     checkAllProviderStatus: mocks.checkAllProviderStatus,
+    deleteProviderConfig: mocks.deleteProviderConfig,
     saveProviderConfig: mocks.saveProviderConfig,
   };
 });
@@ -116,6 +118,33 @@ describe("VeniceApiKeyForm", () => {
 
     expect(mocks.openUrl).toHaveBeenCalledWith(
       "https://venice.ai/settings/api?create_key=true",
+    );
+  });
+
+  it("disconnects Venice.ai from the hero card", async () => {
+    const user = userEvent.setup();
+    const onDisconnected = vi.fn();
+    mocks.deleteProviderConfig.mockResolvedValue({
+      status: { providerId: "venice", isConfigured: false },
+      refresh: { started: [] },
+    });
+
+    render(
+      <VeniceApiKeyForm
+        variant="hero"
+        initialConnected={true}
+        onDisconnected={onDisconnected}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Disconnect" }));
+
+    await waitFor(() => {
+      expect(mocks.deleteProviderConfig).toHaveBeenCalledWith("venice");
+    });
+    expect(onDisconnected).toHaveBeenCalledWith("venice");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Venice.ai disconnected.",
     );
   });
 });

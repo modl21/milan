@@ -95,7 +95,7 @@ describe("ThemeProvider", () => {
     document.documentElement.removeAttribute("style");
   });
 
-  it("defaults to system mode and resolves through the OS preference", async () => {
+  it("defaults to dark mode on fresh installs and supports switching to system mode", async () => {
     createMediaQueryList(false);
 
     render(
@@ -104,7 +104,16 @@ describe("ThemeProvider", () => {
       </ThemeProvider>,
     );
 
-    expect(screen.getByTestId("theme-mode")).toHaveTextContent("system");
+    expect(screen.getByTestId("theme-mode")).toHaveTextContent("dark");
+
+    await waitFor(() => {
+      expect(screen.getByTestId("resolved-theme")).toHaveTextContent("dark");
+    });
+
+    expect(document.documentElement).toHaveClass("dark");
+    expect(localStorage.getItem("goose-theme-mode")).toBe("dark");
+
+    await userEvent.click(screen.getByRole("button", { name: "Use System" }));
 
     await waitFor(() => {
       expect(screen.getByTestId("resolved-theme")).toHaveTextContent("light");
@@ -116,6 +125,7 @@ describe("ThemeProvider", () => {
 
   it("reacts to system theme changes while in system mode", async () => {
     const media = createMediaQueryList(false);
+    localStorage.setItem("goose-theme-mode", "system");
 
     render(
       <ThemeProvider>

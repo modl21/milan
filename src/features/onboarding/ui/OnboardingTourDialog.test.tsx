@@ -88,7 +88,7 @@ describe("OnboardingTourDialog", () => {
     );
     await user.click(nextButton);
     const secondStepHeading = screen.getByRole("heading", {
-      name: "All your AI providers in one place",
+      name: "Powered by Venice.ai",
     });
     expect(secondStepHeading).toHaveFocus();
     expect(artwork).toContainElement(

@@ -4,6 +4,7 @@ import { type FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   checkAllProviderStatus,
+  deleteProviderConfig,
   saveProviderConfig,
 } from "@/features/providers/api/credentials";
 import { saveDefaultProviderSelection } from "@/features/providers/defaultProviderConfig";
@@ -26,21 +27,27 @@ import { Spinner } from "@/shared/ui/spinner";
 
 interface VeniceApiKeyFormProps {
   onConnected?: (providerId: string) => void;
+  onDisconnected?: (providerId: string) => void;
   initialConnected?: boolean;
   variant?: "card" | "hero" | "inline";
 }
 
 export function VeniceApiKeyForm({
   onConnected,
+  onDisconnected,
   initialConnected,
   variant = "card",
 }: VeniceApiKeyFormProps) {
   const { t } = useTranslation("settings");
   const [apiKey, setApiKey] = useState("");
   const [connected, setConnected] = useState(Boolean(initialConnected));
-  const [justConnected, setJustConnected] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const [disconnecting, setDisconnecting] = useState(false);
   const [error, setError] = useState("");
+  const veniceModelCount = useProviderModelCacheStore(
+    (state) => state.providers.get(VENICE_PROVIDER_ID)?.models.length ?? 0,
+  );
 
   useEffect(() => {
     if (initialConnected !== undefined) {
@@ -75,7 +82,7 @@ export function VeniceApiKeyForm({
 
     setSaving(true);
     setError("");
-    setJustConnected(false);
+    setStatusMessage("");
     try {
       await saveProviderConfig(VENICE_PROVIDER_ID, [
         { key: VENICE_API_KEY_FIELD, value: trimmedKey },
@@ -88,7 +95,7 @@ export function VeniceApiKeyForm({
         .invalidateProvider(VENICE_PROVIDER_ID);
       await saveDefaultProviderSelection(VENICE_PROVIDER_ID);
       setConnected(true);
-      setJustConnected(true);
+      setStatusMessage(t("providers.venice.connectedConfirmation"));
       setApiKey("");
       onConnected?.(VENICE_PROVIDER_ID);
     } catch (nextError) {
@@ -103,8 +110,39 @@ export function VeniceApiKeyForm({
     }
   }
 
+  async function handleDisconnect() {
+    setDisconnecting(true);
+    setError("");
+    setStatusMessage("");
+    try {
+      await deleteProviderConfig(VENICE_PROVIDER_ID);
+      useProviderModelCacheStore
+        .getState()
+        .invalidateProvider(VENICE_PROVIDER_ID);
+      setConnected(false);
+      setApiKey("");
+      setStatusMessage(t("providers.venice.disconnectedConfirmation"));
+      onDisconnected?.(VENICE_PROVIDER_ID);
+    } catch (nextError) {
+      setError(
+        formatAcpErrorMessage(
+          nextError,
+          t("providers.venice.errors.disconnectFailed"),
+        ),
+      );
+    } finally {
+      setDisconnecting(false);
+    }
+  }
+
   const isHero = variant === "hero";
   const isCard = variant === "card";
+  const connectedBadgeLabel =
+    veniceModelCount > 0
+      ? t("providers.venice.connectedBadgeWithCount", {
+          count: veniceModelCount,
+        })
+      : t("providers.venice.connectedBadge");
 
   return (
     <div
@@ -167,7 +205,7 @@ export function VeniceApiKeyForm({
                     aria-label={t("providers.venice.connected")}
                     className="size-3.5"
                   />
-                  {t("providers.venice.connectedBadge")}
+                  {connectedBadgeLabel}
                 </span>
               ) : null}
             </div>
@@ -184,7 +222,7 @@ export function VeniceApiKeyForm({
                 aria-label={t("providers.venice.connected")}
                 className="size-3.5"
               />
-              {t("providers.venice.connectedBadge")}
+              {connectedBadgeLabel}
             </span>
           ) : (
             <span className="inline-flex shrink-0 items-center rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
@@ -194,14 +232,14 @@ export function VeniceApiKeyForm({
         ) : null}
       </div>
 
-      {justConnected ? (
+      {statusMessage ? (
         <div
           role="status"
           aria-live="polite"
           className="flex items-center gap-2.5 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-left text-sm font-medium text-success"
         >
           <IconCheck className="size-4 shrink-0" />
-          <span>{t("providers.venice.connectedConfirmation")}</span>
+          <span>{statusMessage}</span>
         </div>
       ) : null}
 
@@ -251,18 +289,37 @@ export function VeniceApiKeyForm({
               : "space-y-3",
           )}
         >
-          <Button
-            type="submit"
-            className={cn(isHero ? "min-w-[180px]" : "w-full")}
-            disabled={saving || !apiKey.trim()}
+          <div
+            className={cn(isHero ? "flex flex-wrap items-center gap-2" : "")}
           >
-            {saving ? <Spinner className="size-3.5 text-current" /> : null}
-            {saving
-              ? t("providers.venice.connecting")
-              : connected
-                ? t("providers.venice.updateKey")
-                : t("providers.venice.connect")}
-          </Button>
+            <Button
+              type="submit"
+              className={cn(isHero ? "min-w-[180px]" : "w-full")}
+              disabled={saving || disconnecting || !apiKey.trim()}
+            >
+              {saving ? <Spinner className="size-3.5 text-current" /> : null}
+              {saving
+                ? t("providers.venice.connecting")
+                : connected
+                  ? t("providers.venice.updateKey")
+                  : t("providers.venice.connect")}
+            </Button>
+            {isHero && connected ? (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={saving || disconnecting}
+                onClick={() => void handleDisconnect()}
+              >
+                {disconnecting ? (
+                  <Spinner className="size-3.5 text-current" />
+                ) : null}
+                {disconnecting
+                  ? t("providers.venice.disconnecting")
+                  : t("providers.venice.disconnect")}
+              </Button>
+            ) : null}
+          </div>
           {isHero ? (
             <Button
               type="button"
