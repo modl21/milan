@@ -4,50 +4,45 @@
 
 # Milan
 
-**A native desktop workshop for [Venice.ai](https://venice.ai).**
+**A native desktop app for [Venice.ai](https://venice.ai).**
 
-*Private intelligence from Venice. Crafted for your desktop.*
-
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Platform: macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple_Silicon-black?logo=apple)](https://github.com/modl21/milan/releases)
 [![Provider: Venice.ai](https://img.shields.io/badge/Provider-Venice.ai-0E1217)](https://venice.ai)
 [![Releases: PGP Signed](https://img.shields.io/badge/Releases-PGP_Signed-2e7d32)](KEYS.asc)
 
 </div>
 
----
+Milan is a native macOS desktop app built around [Venice.ai](https://venice.ai). Paste your Venice API key on first launch and start chatting with Venice models right away, with full local agent tools powered by [Goose](https://github.com/aaif-goose/goose).
 
-Venice gave us private, uncensored AI. **Milan** is the native desktop home built around it — fast, local-first, and Venice-first.
+If you also use Claude Code, Codex, Copilot, Cursor Agent, Amp, or Pi, you can connect those in **Settings > AI Providers**.
 
-No custom endpoint gymnastics. Open Milan, paste your Venice API key, and get to work with full agentic capabilities right on your machine. If you already use external agent subscriptions like Claude Code or Codex, you can optionally connect those harnesses too.
+## What you get
 
-## Highlights
-
-- **Venice.ai, first-class and front-and-center:** One API key field on first launch. Milan connects directly to Venice as its primary model provider and discovers available models automatically.
-- **Optional agent harnesses:** Keep using existing subscriptions or CLI harnesses (Claude Code, Codex, Copilot, Cursor Agent, Amp, Pi) alongside Venice from **Settings → AI Providers**.
-- **Native speed:** Built with **Tauri 2** and **React 19** — lightweight native macOS shell, not a bloated browser tab.
-- **Real local agents:** Backed by the upstream [Goose](https://github.com/aaif-goose/goose) agent runtime over ACP (`goose serve` sidecar) — work with files, projects, tools, and skills directly on your machine.
-- **Open & verifiable:** 100% open source (Apache-2.0), with PGP-signed release manifests so you can verify every binary yourself.
+- **Venice.ai out of the box:** One API key field on first launch. Milan pulls your available Venice models automatically.
+- **Native macOS app:** Built with Tauri 2 and React 19 so it stays fast and light on your machine.
+- **Local agents and tools:** Backed by the upstream Goose runtime (`goose serve`) so agents can work directly with your files, repos, and skills.
+- **Open source and verifiable:** Licensed under Apache 2.0, with PGP signed release checksums on every release.
 
 ## Install (macOS Apple Silicon)
 
-1. Download the latest `.dmg` from [**Releases**](https://github.com/modl21/milan/releases).
+1. Grab the latest `.dmg` from [**Releases**](https://github.com/modl21/milan/releases).
 2. Open the DMG and drag **Milan.app** into `/Applications`.
-3. Because Milan is independent and not notarized through Apple's Developer Program, clear the quarantine attribute on first launch:
+3. Milan is not notarized through Apple's Developer Program, so macOS Gatekeeper will block it until you clear quarantine:
 
 ```bash
 xattr -cr /Applications/Milan.app
 ```
 
-*(Alternatively, open **System Settings → Privacy & Security** and click **Open Anyway**.)*
+Or open **System Settings > Privacy & Security** and click **Open Anyway**.
 
-4. Launch Milan and paste your **Venice API key**. Don't have an account yet? Grab one at [venice.ai](https://venice.ai).
+4. Open Milan and paste your Venice API key. If you do not have one yet, you can create an account at [venice.ai](https://venice.ai).
 
-> **Roadmap:** Starting with native **macOS (Apple Silicon)** to keep scope tight. **Linux** and **Windows** builds are planned next.
+Linux and Windows builds are planned once macOS is solid.
 
-## Verify Releases (PGP)
+## Verify releases (PGP)
 
-Every release ships with `SHA256SUMS` and a detached PGP signature `SHA256SUMS.asc`, signed locally with the Milan Releases Ed25519 key:
+Every release includes `SHA256SUMS` and a detached signature `SHA256SUMS.asc` signed with the Milan Releases Ed25519 key:
 
 - **Fingerprint:** `7DD6E6D90F3F1DBA6C441F35437B1F2EBD0DE191`
 - **Public key:** [`KEYS.asc`](KEYS.asc)
@@ -58,9 +53,9 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 shasum -a 256 --ignore-missing -c SHA256SUMS
 ```
 
-## Build from Source
+## Build from source
 
-Milan uses [Hermit](https://cashapp.github.io/hermit/) and [`just`](https://github.com/casey/just) to manage its pinned Node, pnpm, Rust, and Goose toolchain.
+Milan uses [Hermit](https://cashapp.github.io/hermit/) and [`just`](https://github.com/casey/just) for the pinned Node, pnpm, Rust, and Goose toolchain.
 
 ```bash
 git clone https://github.com/modl21/milan.git
@@ -69,32 +64,32 @@ just setup
 just dev
 ```
 
-To build a release bundle with the pinned Goose sidecar:
+To package a release bundle with the Goose sidecar:
 
 ```bash
 just bundle
 ```
 
-If you want to point at a local Goose binary instead of the pinned checkout, set `GOOSE_BIN=/path/to/goose` before running `just dev` or `just stage-sidecar`.
+To use a local Goose binary instead of the pinned checkout, set `GOOSE_BIN=/path/to/goose` before running `just dev` or `just stage-sidecar`.
 
-### Useful Commands
+### Commands
 
-| Command | Description |
+| Command | What it does |
 | --- | --- |
-| `just setup` | Install pnpm deps, build the vendored SDK, and prepare the pinned Goose backend |
-| `just dev` | Run Milan in native Tauri dev mode |
-| `just check` | Run Biome, design-system, i18n, contract, and TypeScript checks |
-| `just test` | Run the frontend unit and component test suite |
-| `just tauri-check` | Type-check the Rust/Tauri shell |
-| `just clippy` | Run Rust Clippy with warnings denied |
+| `just setup` | Install pnpm deps, build the vendored SDK, and prepare the Goose backend |
+| `just dev` | Run Milan in Tauri dev mode |
+| `just check` | Run Biome, design system, i18n, contract, and TypeScript checks |
+| `just test` | Run the frontend test suite |
+| `just tauri-check` | Typecheck the Rust and Tauri shell |
+| `just clippy` | Run Rust Clippy |
 | `just bundle` | Stage the Goose sidecar and run `pnpm tauri build` |
 
 ## Contributing
 
-Milan is maintained in the open by [modl21](https://github.com/modl21). Issues and pull requests are welcome.
+Maintained in the open by [modl21](https://github.com/modl21). Issues and PRs are welcome.
 
-For security vulnerabilities, see [SECURITY.md](SECURITY.md) — never report a security issue publicly.
+For security issues, see [SECURITY.md](SECURITY.md) instead of opening a public issue.
 
-## Attribution & License
+## Attribution and license
 
 Milan is a fork of [Berd](https://github.com/block/berd) by Block, licensed under the [Apache License 2.0](LICENSE).
