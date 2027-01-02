@@ -1,7 +1,7 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { useTranslation } from "react-i18next";
-import { openUrl } from "@tauri-apps/plugin-opener";
 import { IconCheck } from "@tabler/icons-react";
+import { openUrl } from "@tauri-apps/plugin-opener";
+import { type FormEvent, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   checkAllProviderStatus,
   saveProviderConfig,
@@ -25,7 +25,7 @@ import { Spinner } from "@/shared/ui/spinner";
 
 interface VeniceApiKeyFormProps {
   onConnected?: (providerId: string) => void;
-  variant?: "card" | "inline";
+  variant?: "card" | "hero" | "inline";
 }
 
 export function VeniceApiKeyForm({
@@ -35,6 +35,7 @@ export function VeniceApiKeyForm({
   const { t } = useTranslation("settings");
   const [apiKey, setApiKey] = useState("");
   const [connected, setConnected] = useState(false);
+  const [justConnected, setJustConnected] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -67,6 +68,7 @@ export function VeniceApiKeyForm({
 
     setSaving(true);
     setError("");
+    setJustConnected(false);
     try {
       await saveProviderConfig(VENICE_PROVIDER_ID, [
         { key: VENICE_API_KEY_FIELD, value: trimmedKey },
@@ -79,6 +81,7 @@ export function VeniceApiKeyForm({
         .invalidateProvider(VENICE_PROVIDER_ID);
       await saveDefaultProviderSelection(VENICE_PROVIDER_ID);
       setConnected(true);
+      setJustConnected(true);
       setApiKey("");
       onConnected?.(VENICE_PROVIDER_ID);
     } catch (nextError) {
@@ -93,42 +96,107 @@ export function VeniceApiKeyForm({
     }
   }
 
+  const isHero = variant === "hero";
+  const isCard = variant === "card";
+
   return (
     <div
       className={cn(
-        "w-full max-w-[440px] space-y-5",
-        variant === "card" &&
-          "rounded-2xl border border-border bg-card p-8 text-center shadow-lg",
+        "space-y-5",
+        isCard &&
+          "w-full max-w-[440px] rounded-2xl border border-border bg-card p-8 text-center shadow-lg",
+        isHero &&
+          "w-full rounded-2xl border border-border bg-card p-6 shadow-md",
+        variant === "inline" && "w-full max-w-[440px]",
       )}
     >
-      <div className="space-y-3">
-        {variant === "card" ? (
-          <div className="mx-auto flex size-12 items-center justify-center rounded-xl border border-border bg-muted text-foreground">
-            <BerdIcon className="size-7" />
-          </div>
-        ) : null}
-        <div className="flex items-center justify-center gap-2">
-          <h2
-            className={cn(
-              "text-foreground",
-              variant === "card"
-                ? "font-serif text-2xl font-normal tracking-tight"
-                : "text-base font-semibold",
-            )}
-          >
-            {t("providers.venice.title")}
-          </h2>
-          {connected ? (
-            <IconCheck
-              aria-label={t("providers.venice.connected")}
-              className="size-4 text-success"
-            />
+      <div
+        className={cn(
+          isHero
+            ? "flex flex-wrap items-start justify-between gap-4"
+            : "space-y-3",
+        )}
+      >
+        <div
+          className={cn(
+            isHero ? "flex items-start gap-4 text-left" : "space-y-3",
+          )}
+        >
+          {isCard || isHero ? (
+            <div
+              className={cn(
+                "flex shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-foreground",
+                isHero ? "size-12" : "mx-auto size-12",
+              )}
+            >
+              <BerdIcon className="size-7" />
+            </div>
           ) : null}
+          <div className="space-y-1">
+            {isHero ? (
+              <p className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+                {t("providers.venice.eyebrow")}
+              </p>
+            ) : null}
+            <div
+              className={cn(
+                "flex items-center gap-2",
+                !isHero && "justify-center",
+              )}
+            >
+              <h2
+                className={cn(
+                  "text-foreground",
+                  isCard || isHero
+                    ? "font-serif text-2xl font-normal tracking-tight"
+                    : "text-base font-semibold",
+                )}
+              >
+                {t("providers.venice.title")}
+              </h2>
+              {!isHero && connected ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-medium text-success">
+                  <IconCheck
+                    aria-label={t("providers.venice.connected")}
+                    className="size-3.5"
+                  />
+                  {t("providers.venice.connectedBadge")}
+                </span>
+              ) : null}
+            </div>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {t("providers.venice.body")}
+            </p>
+          </div>
         </div>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {t("providers.venice.body")}
-        </p>
+
+        {isHero ? (
+          connected ? (
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-success/30 bg-success/15 px-3 py-1 text-xs font-medium text-success">
+              <IconCheck
+                aria-label={t("providers.venice.connected")}
+                className="size-3.5"
+              />
+              {t("providers.venice.connectedBadge")}
+            </span>
+          ) : (
+            <span className="inline-flex shrink-0 items-center rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+              {t("providers.venice.notConnectedBadge")}
+            </span>
+          )
+        ) : null}
       </div>
+
+      {justConnected ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-center gap-2.5 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-left text-sm font-medium text-success"
+        >
+          <IconCheck className="size-4 shrink-0" />
+          <span>{t("providers.venice.connectedConfirmation")}</span>
+        </div>
+      ) : null}
 
       <form className="space-y-3 text-left" onSubmit={handleSubmit}>
         <div className="space-y-1.5">
@@ -144,7 +212,11 @@ export function VeniceApiKeyForm({
               setApiKey(event.target.value);
               setError("");
             }}
-            placeholder={t("providers.venice.apiKeyPlaceholder")}
+            placeholder={
+              connected
+                ? t("providers.venice.apiKeyUpdatePlaceholder")
+                : t("providers.venice.apiKeyPlaceholder")
+            }
             disabled={saving}
             aria-invalid={Boolean(error)}
             spellCheck={false}
@@ -155,26 +227,48 @@ export function VeniceApiKeyForm({
             {error}
           </p>
         ) : null}
-        <Button
-          type="submit"
-          className="w-full"
-          disabled={saving || !apiKey.trim()}
+        <div
+          className={cn(
+            isHero
+              ? "flex flex-wrap items-center justify-between gap-3 pt-1"
+              : "space-y-3",
+          )}
         >
-          {saving ? <Spinner className="size-3.5 text-current" /> : null}
-          {saving
-            ? t("providers.venice.connecting")
-            : t("providers.venice.connect")}
-        </Button>
+          <Button
+            type="submit"
+            className={cn(isHero ? "min-w-[180px]" : "w-full")}
+            disabled={saving || !apiKey.trim()}
+          >
+            {saving ? <Spinner className="size-3.5 text-current" /> : null}
+            {saving
+              ? t("providers.venice.connecting")
+              : connected
+                ? t("providers.venice.updateKey")
+                : t("providers.venice.connect")}
+          </Button>
+          {isHero ? (
+            <Button
+              type="button"
+              variant="link"
+              className="h-auto whitespace-normal p-0 text-xs"
+              onClick={() => void openUrl(VENICE_ACCOUNT_URL)}
+            >
+              {t("providers.venice.createAccount")}
+            </Button>
+          ) : null}
+        </div>
       </form>
 
-      <Button
-        type="button"
-        variant="link"
-        className="h-auto whitespace-normal p-0 text-xs"
-        onClick={() => void openUrl(VENICE_ACCOUNT_URL)}
-      >
-        {t("providers.venice.createAccount")}
-      </Button>
+      {!isHero ? (
+        <Button
+          type="button"
+          variant="link"
+          className="h-auto whitespace-normal p-0 text-xs"
+          onClick={() => void openUrl(VENICE_ACCOUNT_URL)}
+        >
+          {t("providers.venice.createAccount")}
+        </Button>
+      ) : null}
     </div>
   );
 }

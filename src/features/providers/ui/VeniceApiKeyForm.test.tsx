@@ -51,10 +51,12 @@ describe("VeniceApiKeyForm", () => {
 
     const input = screen.getByLabelText("Venice API key");
     expect(input).toHaveAttribute("type", "password");
-    expect(screen.getByRole("button", { name: "Connect" })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Connect Venice.ai" }),
+    ).toBeDisabled();
 
     await user.type(input, "venice-secret");
-    await user.click(screen.getByRole("button", { name: "Connect" }));
+    await user.click(screen.getByRole("button", { name: "Connect Venice.ai" }));
 
     await waitFor(() => {
       expect(mocks.saveProviderConfig).toHaveBeenCalledWith("venice", [
@@ -63,6 +65,12 @@ describe("VeniceApiKeyForm", () => {
     });
     expect(mocks.saveDefaultProviderSelection).toHaveBeenCalledWith("venice");
     expect(onConnected).toHaveBeenCalledWith("venice");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Venice.ai connected! Your Venice models are ready to use.",
+    );
+    expect(
+      screen.getByRole("button", { name: "Update API key" }),
+    ).toBeInTheDocument();
   });
 
   it("surfaces errors and allows retrying against the built-in venice provider", async () => {
@@ -77,10 +85,10 @@ describe("VeniceApiKeyForm", () => {
 
     const input = screen.getByLabelText("Venice API key");
     await user.type(input, "venice-secret");
-    await user.click(screen.getByRole("button", { name: "Connect" }));
+    await user.click(screen.getByRole("button", { name: "Connect Venice.ai" }));
     await screen.findByRole("alert");
 
-    await user.click(screen.getByRole("button", { name: "Connect" }));
+    await user.click(screen.getByRole("button", { name: "Connect Venice.ai" }));
     await waitFor(() => {
       expect(mocks.saveProviderConfig).toHaveBeenCalledTimes(2);
     });

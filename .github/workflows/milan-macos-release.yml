@@ -84,16 +84,21 @@ jobs:
           DMG_NAME: ${{ env.dmg_name }}
         run: |
           set -euo pipefail
+          CHANGELOG_SECTION="$(awk -v tag="$TAG" '
+            $0 ~ "^## \\[" tag "\\]" { in_section=1; next }
+            in_section && /^## / { exit }
+            in_section { print }
+          ' CHANGELOG.md | sed '/./,$!d')"
+          if [[ -z "$CHANGELOG_SECTION" ]]; then
+            CHANGELOG_SECTION="- Maintenance release and improvements."
+          fi
+
           NOTES_FILE="$(mktemp)"
           cat > "$NOTES_FILE" <<EOF
           ## Milan ${TAG} (macOS Apple Silicon)
 
-          Native macOS desktop app for [Venice.ai](https://venice.ai) users, forked from [Berd](https://github.com/block/berd) (Apache-2.0).
-
-          ### Highlights
-          - **Venice.ai first-class & only model provider:** paste your Venice API key on first launch and Milan discovers available Venice models automatically.
-          - **Simple onboarding:** single Venice API key input plus a direct link to create a Venice account.
-          - **Milan branding** throughout the app.
+          ### What's Changed
+          ${CHANGELOG_SECTION}
 
           ### Installing (unsigned build)
           This release is ad-hoc signed (not notarized through Apple's Developer Program). After dragging **Milan.app** into \`/Applications\`, if macOS Gatekeeper blocks it on first launch:

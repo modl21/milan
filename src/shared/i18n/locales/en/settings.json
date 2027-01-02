@@ -711,7 +711,7 @@
       "deviceCode": "Device code"
     },
     "setupRequired": {
-      "body": "Connect Venice.ai before starting a Goose chat.",
+      "body": "Connect your Venice.ai API key before starting a chat.",
       "openProviders": "Open AI providers",
       "title": "Connect Venice.ai to start chatting",
       "toast": "Connect Venice.ai before starting a chat."
@@ -719,16 +719,22 @@
     "venice": {
       "apiKeyLabel": "Venice API key",
       "apiKeyPlaceholder": "Paste your Venice API key",
-      "body": "Enter your Venice API key to use Venice.ai models in Milan.",
-      "connect": "Connect",
+      "apiKeyUpdatePlaceholder": "Paste a new Venice API key to update",
+      "body": "Paste your Venice API key to unlock private Venice.ai models in Milan.",
+      "connect": "Connect Venice.ai",
       "connected": "Venice.ai is connected.",
+      "connectedBadge": "Connected",
+      "connectedConfirmation": "Venice.ai connected! Your Venice models are ready to use.",
       "connecting": "Connecting...",
       "createAccount": "Don't have a Venice account? Create one",
       "errors": {
         "apiKeyRequired": "Enter your Venice API key.",
         "connectFailed": "Couldn't connect Venice.ai. Check your API key and try again."
       },
-      "title": "Connect Venice.ai"
+      "eyebrow": "Model provider",
+      "notConnectedBadge": "Not connected",
+      "title": "Connect Venice.ai",
+      "updateKey": "Update API key"
     },
     "showFewer": "Show fewer",
     "showMore": "Show {{count}} more providers",

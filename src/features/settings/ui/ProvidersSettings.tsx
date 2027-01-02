@@ -243,20 +243,6 @@ export function ProvidersSettings({
       ? "Venice.ai"
       : t("providers.models.connectPrompt");
 
-  // The model-provider list only powers the goose harness, so it renders
-  // inside the goose card's expandable region instead of a sibling section.
-  const modelProvidersContent = (
-    <div className="px-3 py-3">
-      <VeniceApiKeyForm
-        variant="inline"
-        onConnected={(providerId) => {
-          handleProviderConnected(providerId);
-          void refreshCustomProviders();
-        }}
-      />
-    </div>
-  );
-
   return (
     <SettingsPage title={t("nav.providers")}>
       {showSetupDetourReturn ? (
@@ -275,6 +261,16 @@ export function ProvidersSettings({
           </Button>
         </div>
       ) : null}
+
+      <section className="mb-8">
+        <VeniceApiKeyForm
+          variant="hero"
+          onConnected={(providerId) => {
+            handleProviderConnected(providerId);
+            void refreshCustomProviders();
+          }}
+        />
+      </section>
 
       <section>
         <div className="mb-3 flex items-start justify-between gap-3">
@@ -309,13 +305,7 @@ export function ProvidersSettings({
           {agents.map((agent, index) => (
             <div
               key={agent.id}
-              className={
-                agent.id === "goose"
-                  ? "border-b border-border"
-                  : index > 0 && agents[index - 1]?.id !== "goose"
-                    ? "border-t border-border"
-                    : undefined
-              }
+              className={index > 0 ? "border-t border-border" : undefined}
             >
               <AgentProviderCard
                 provider={agent}
@@ -324,25 +314,14 @@ export function ProvidersSettings({
                 statusLoading={agentStatusRefreshing}
                 onStartTroubleshootingChat={onStartTroubleshootingChat}
                 onProviderReady={handleProviderConnected}
-                expandedContent={
-                  agent.id === "goose" ? modelProvidersContent : undefined
-                }
-                expandableLabel={
-                  agent.id === "goose" ? t("providers.models.title") : undefined
-                }
                 collapsedSummary={
                   agent.id === "goose" ? gooseModelProviderSummary : undefined
                 }
                 statusIndicator={
                   agent.id === "goose" ? gooseStatusIndicator : undefined
                 }
-                statusIndicatorOpensDetails={
-                  agent.id === "goose" &&
-                  !modelProviderStatusLoading &&
-                  activeCustomProviders.length === 0
-                }
-                showDisclosure={agent.id === "goose"}
-                defaultExpanded={agent.id === "goose"}
+                showDisclosure={false}
+                defaultExpanded={false}
               />
             </div>
           ))}
