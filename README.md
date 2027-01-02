@@ -13,7 +13,7 @@
 
 </div>
 
-Milan is a native macOS desktop app built around [Venice.ai](https://venice.ai). Paste your Venice API key on first launch and start chatting with Venice models right away, with full local agent tools powered by [Goose](https://github.com/aaif-goose/goose).
+Milan is a native macOS desktop app built around [Venice.ai](https://venice.ai). Paste your Venice API key on first launch and start chatting with 450+ Venice models right away, with full local agent tools powered by [Goose](https://github.com/aaif-goose/goose).
 
 If you also use Claude Code, Codex, Copilot, Cursor Agent, Amp, or Pi, you can connect those in **Settings > AI Providers**.
 
