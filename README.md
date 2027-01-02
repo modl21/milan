@@ -15,13 +15,14 @@
 
 ---
 
-Venice gave us private, uncensored AI. **Milan** is the native desktop home built specifically for it — fast, local-first, and free of provider sprawl.
+Venice gave us private, uncensored AI. **Milan** is the native desktop home built around it — fast, local-first, and Venice-first.
 
-No multi-provider mazes. No custom endpoint gymnastics. Open Milan, paste your Venice API key, and get to work with full agentic capabilities right on your machine.
+No custom endpoint gymnastics. Open Milan, paste your Venice API key, and get to work with full agentic capabilities right on your machine. If you already use external agent subscriptions like Claude Code or Codex, you can optionally connect those harnesses too.
 
 ## Highlights
 
-- **Venice.ai, first-class and only:** One API key field on first launch. Milan connects directly to Venice and discovers available models automatically.
+- **Venice.ai, first-class and front-and-center:** One API key field on first launch. Milan connects directly to Venice as its primary model provider and discovers available models automatically.
+- **Optional agent harnesses:** Keep using existing subscriptions or CLI harnesses (Claude Code, Codex, Copilot, Cursor Agent, Amp, Pi) alongside Venice from **Settings → AI Providers**.
 - **Native speed:** Built with **Tauri 2** and **React 19** — lightweight native macOS shell, not a bloated browser tab.
 - **Real local agents:** Backed by the upstream [Goose](https://github.com/aaif-goose/goose) agent runtime over ACP (`goose serve` sidecar) — work with files, projects, tools, and skills directly on your machine.
 - **Open & verifiable:** 100% open source (Apache-2.0), with PGP-signed release manifests so you can verify every binary yourself.
